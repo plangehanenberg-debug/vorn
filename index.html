@@ -531,6 +531,43 @@
       flex-shrink: 0;
     }
 
+    .posture-transfer-bar {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .posture-transfer-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .posture-mini-btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .posture-mini-btn:active { transform: scale(0.95); }
+    .posture-mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+
     .workout-meta-row {
       display: flex;
       align-items: center;
@@ -3703,7 +3740,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v49</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v52</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3764,6 +3801,14 @@
       <div class="level-up-banner hidden" id="level-up-banner">
         <span id="level-up-text">Ready for next level?</span>
         <button class="level-up-btn" id="btn-level-up">Upgrade</button>
+      </div>
+
+      <div class="posture-transfer-bar hidden" id="posture-transfer-bar">
+        <span class="tabular" id="posture-transfer-label">Transfer: 0/2</span>
+        <div class="posture-transfer-btns">
+          <button class="posture-mini-btn" id="btn-dash-stand">🧍 Stehen</button>
+          <button class="posture-mini-btn" id="btn-dash-walk">🚶 Gehen</button>
+        </div>
       </div>
 
       <div class="program-meta-clean">
@@ -4091,6 +4136,10 @@
           <span id="stat-release-lbl">🌿 Contrast Release (Downtraining)</span>
           <span id="stat-release-val">0 total · 0 today</span>
         </div>
+        <div class="stat-balance-row tabular" id="stat-posture-balance" style="background-color:var(--surface-soft);border-color:var(--border);color:var(--text-main);">
+          <span id="stat-posture-lbl">🧍 Stand &amp; Walk Transfer</span>
+          <span id="stat-posture-val">0 stand · 0 walk</span>
+        </div>
         <div class="setting-heading" id="lbl-badges-heading" style="margin-top:4px;">Mastery Badges</div>
         <div class="badges-grid" id="badges-grid"></div>
         <div class="setting-heading" id="lbl-heatmap-heading" style="margin-top:4px;">Activity Heatmap (12 Weeks)</div>
@@ -4294,7 +4343,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v49 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v52 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4924,8 +4973,7 @@
       </div>
       <div class="overall-bar"><div class="overall-fill" id="overall-fill"></div></div>
       <div class="player-controls">
-        <button class="ctrl-btn ctrl-primary" id="btn-player-pause">Pause</button>
-        <button class="ctrl-btn ctrl-soft" id="btn-player-skip" data-i18n="nextBtn">Phase ⏭</button>
+        <button class="ctrl-btn ctrl-primary" id="btn-player-pause" style="min-width:190px;">Pause</button>
       </div>
     </div>
   </div>
@@ -5063,7 +5111,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v49',
+          updateTitle: 'Updated to v52',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5292,6 +5340,26 @@
           overtrainBtn: '🌿 Start',
           statRelLbl: '🌿 Contrast Release',
           statRelVal: '{tot} total · {day} today',
+          transferSectionTitle: 'Daily Transfer (Stand & Walk)',
+          standCardTitle: 'Standing (Current Level)',
+          standCardDesc: 'Gravity transfer with your active profile — knees soft, glutes relaxed',
+          walkCardTitle: 'Walking (Audio-Only · ~2 min)',
+          walkCardDesc: 'Simplified AirPods walk — 10× (4s lift / 6s release) + 6 pulses, no screen needed',
+          standPrefix: 'Standing',
+          walkTitle: 'Audio Walk (65%)',
+          walkTagline: '4s settle + 10× (4s lift / 6s walk) + 6 pulses',
+          standBtnShort: '🧍 Stand',
+          walkBtnShort: '🚶 Walk',
+          postureTransferLbl: 'Stand / Walk: {done}/{req}',
+          standPrepCue: 'Stand tall, knees soft — relax abs & glutes',
+          standHoldCue: 'Lift cleanly against gravity — keep glutes soft',
+          standRestCue: 'Release fully while standing — keep breathing',
+          walkPrepCue: 'Walk naturally — follow the audio cues',
+          walkHoldBadge: 'Walk · Lift',
+          walkHoldCue: 'Lift ~65% in stride — breathe steadily',
+          walkRestCue: 'Release completely while walking',
+          statPostureLbl: '🧍 Daily Transfer',
+          statPostureVal: '{stand} stand · {walk} walk',
           setWaNameLbl: 'Messenger Contact',
           setTeamsNameLbl: 'Team Chat Title',
           setReminderHead: 'Daily Reminders (iOS Calendar)',
@@ -5348,6 +5416,7 @@
             '<li><strong>Isolate the muscle:</strong> Lift gently inward and upward (as if stopping urine flow). Keep abs, glutes, and thighs relaxed.</li>' +
             '<li><strong>Full release matters:</strong> Completely relaxing during rest phases is just as important as tension — avoid chronic tightness.</li>' +
             '<li><strong>Consistency beats intensity:</strong> 2–3 short sessions (2–4 min) per day deliver far better results than occasional marathon workouts.</li>' +
+            '<li><strong>Stand &amp; Walk transfer (from Level 6):</strong> Once seated isolation feels effortless, training against gravity (Standing) and in stride (Audio Walk) locks in real-world control.</li>' +
             '</ul></div>' +
             '<div class="help-card"><h4>Realistic Timeline: What Happens When?</h4>' +
             '<ul class="help-list">' +
@@ -5479,7 +5548,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v49 aktualisiert',
+          updateTitle: 'Auf v52 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5708,6 +5777,26 @@
           overtrainBtn: '🌿 Starten',
           statRelLbl: '🌿 Kontrast-Lösen',
           statRelVal: '{tot} gesamt · {day} heute',
+          transferSectionTitle: 'Alltags-Transfer (Stehen & Gehen)',
+          standCardTitle: 'Stehen (Aktuelle Stufe)',
+          standCardDesc: 'Schwerkraft-Transfer mit deinem aktuellen Profil – Knie weich, Gesäß locker',
+          walkCardTitle: 'Gehen (Audio-Fokus · ~2 Min.)',
+          walkCardDesc: 'Vereinfacht für unterwegs (AirPods): 10× (4s anheben / 6s lösen) + 6 Pulse – ohne Display',
+          standPrefix: 'Stehen',
+          walkTitle: 'Audio-Gehen (65 %)',
+          walkTagline: '4s Vorlauf + 10× (4s anheben / 6s lösen) + 6 Pulse',
+          standBtnShort: '🧍 Stehen',
+          walkBtnShort: '🚶 Gehen',
+          postureTransferLbl: 'Stehen / Gehen: {done}/{req}',
+          standPrepCue: 'Aufrecht stehen, Knie minimal weich – Bauch & Po locker',
+          standHoldCue: 'Gegen die Schwerkraft anheben – Gesäß bleibt weich',
+          standRestCue: 'Im Stehen komplett lösen & ruhig atmen',
+          walkPrepCue: 'Locker weitergehen – einfach den Tönen folgen',
+          walkHoldBadge: 'Gehen · 65 %',
+          walkHoldCue: 'Im Schritt ~65 % anheben – ruhig weiteratmen',
+          walkRestCue: 'Beim Gehen komplett loslassen',
+          statPostureLbl: '🧍 Alltags-Transfer',
+          statPostureVal: '{stand}× Stehen · {walk}× Gehen',
           setWaNameLbl: 'Messenger-Kontakt',
           setTeamsNameLbl: 'Team-Chat-Titel',
           setReminderHead: 'Tägliche Erinnerungen (iOS Kalender)',
@@ -5764,6 +5853,7 @@
             '<li><strong>Sauber isolieren:</strong> Sanft nach innen-oben anheben (als würdest du den Urinstrahl anhalten). Bauch, Po und Oberschenkel bleiben locker.</li>' +
             '<li><strong>Vollständig lösen:</strong> Das bewusste Entspannen in den Pausen ist genauso wichtig wie die Anspannung, um Verspannungen zu vermeiden.</li>' +
             '<li><strong>Regelmäßigkeit schlägt Länge:</strong> 2–3 kurze Einheiten (2–4 Min.) pro Tag bringen deutlich mehr als seltene, lange Sitzungen.</li>' +
+            '<li><strong>Transfer ins Stehen &amp; Gehen (ab Stufe 6):</strong> Sobald die Isolation im Sitzen sicher sitzt, verankern Einheiten gegen die Schwerkraft (Stehen) und im Schritt (Audio-Gehen) die Kontrolle im Alltag.</li>' +
             '</ul></div>' +
             '<div class="help-card"><h4>Realistischer Zeitplan: Was passiert wann?</h4>' +
             '<ul class="help-list">' +
@@ -5911,7 +6001,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 49;
+      const APP_VERSION = 52;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -5950,6 +6040,8 @@
         totalSessions: 0,
         totalReleases: 0,
         levelCompletions: {},
+        levelPostureCompletions: {},
+        postureCounts: { sit: 0, stand: 0, walk: 0 },
         history: {},
         releaseHistory: {},
         soundProfile: 'soft',
@@ -5990,6 +6082,8 @@
           const merged = Object.assign({}, defaultState, parsed, {
             customWorkout: Object.assign({}, defaultState.customWorkout, parsed.customWorkout || {}),
             levelCompletions: parsed.levelCompletions || {},
+            levelPostureCompletions: parsed.levelPostureCompletions || {},
+            postureCounts: Object.assign({ sit: 0, stand: 0, walk: 0 }, parsed.postureCounts || {}),
             history: parsed.history || {},
             releaseHistory: parsed.releaseHistory || {},
             effortStreak: parsed.effortStreak || { type: null, count: 0 }
@@ -6013,6 +6107,7 @@
           }
           if (merged.selectedMode === 'release') merged.selectedMode = 'level';
           if (!parsed.unlockedLevelId) merged.unlockedLevelId = Math.max(4, Number(merged.selectedLevelId) || 4);
+          syncUnlockedLevelFromCompletions(merged);
           if (merged.totalSessions > 0) merged.onboarded = true;
           if ((Number(parsed.appVersion) || 0) < APP_VERSION) {
             pendingUpdateRestorePrompt = true;
@@ -6092,6 +6187,8 @@
                 appState = Object.assign({}, defaultState, vState, {
                   customWorkout: Object.assign({}, defaultState.customWorkout, vState.customWorkout || {}),
                   levelCompletions: vState.levelCompletions || {},
+                  levelPostureCompletions: vState.levelPostureCompletions || {},
+                  postureCounts: Object.assign({ sit: 0, stand: 0, walk: 0 }, vState.postureCounts || {}),
                   history: vState.history || {},
                   releaseHistory: vState.releaseHistory || {},
                   totalReleases: Number(vState.totalReleases) || 0,
@@ -6270,6 +6367,20 @@
             title: isDe ? '30-Tage-Meister' : '30-Day Mastery',
             desc: isDe ? '30 aktive Tage gesamt' : '30 total active days',
             svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><path d="M12 18L16 22L24 14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          },
+          {
+            id: 'maintenance',
+            earned: ((appState.levelCompletions && appState.levelCompletions.maintenance) || 0) >= 10,
+            title: isDe ? 'Plateau-Hüter' : 'Maintenance Keeper',
+            desc: isDe ? '10+ Einheiten im Erhaltungsplan' : '10+ Maintenance sessions',
+            svg: '<svg viewBox="0 0 36 36" fill="none"><path d="M18 4L30 9V18C30 25 24.5 30 18 32C11.5 30 6 25 6 18V9L18 4Z" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><path d="M13 18.5L16.5 22L23.5 14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          },
+          {
+            id: 'routine90',
+            earned: activeDays >= 90 || (appState.totalSessions || 0) >= 100,
+            title: isDe ? '90-Tage-Routine' : '90-Day Routine',
+            desc: isDe ? '90 aktive Tage oder 100 Sessions' : '90 active days or 100 sessions',
+            svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><polygon points="18,8 20.8,14.2 27.5,14.8 22.4,19.2 23.9,25.8 18,22.2 12.1,25.8 13.6,19.2 8.5,14.8 15.2,14.2" fill="currentColor"/></svg>'
           }
         ];
 
@@ -6287,14 +6398,35 @@
         return LEVELS.find((l) => l.id === lvlId) || LEVELS[3];
       }
 
+      const POSTURE_REQ_MIN_LEVEL = 6;
+      const POSTURE_REQ_COUNT = 2;
       let activeReleaseSession = false;
+      let activePostureSession = null; // null | 'stand' | 'walk'
+      let lastCompletedPostureSession = null;
       let activeQuickLevelId = null;
       let lastCompletedQuickLevelId = null;
 
       function startReleaseSession() {
         activeTrialLevelId = null;
         activeQuickLevelId = null;
+        activePostureSession = null;
         activeReleaseSession = true;
+        startWorkout();
+      }
+
+      function startStandSession() {
+        activeTrialLevelId = null;
+        activeQuickLevelId = null;
+        activeReleaseSession = false;
+        activePostureSession = 'stand';
+        startWorkout();
+      }
+
+      function startWalkSession() {
+        activeTrialLevelId = null;
+        activeQuickLevelId = null;
+        activeReleaseSession = false;
+        activePostureSession = 'walk';
         startWorkout();
       }
 
@@ -6316,41 +6448,26 @@
         updateDashboard();
       }
 
-      function getActiveWorkout() {
-        if (activeReleaseSession) {
-          return {
-            id: 'release',
-            isRelease: true,
-            title: t('releaseTitle'),
-            tagline: t('releaseTagline'),
-            pattern: 'soft',
-            downSec: 4,
-            contractSec: 2,
-            restSec: 12,
-            reps: 8,
-            sets: 1,
-            setRestSec: 0,
-            pulses: 0,
-            pulseSec: 1,
-            isPureRelease: true
-          };
-        }
-        if (activeTrialLevelId) {
-          const trialLvl = LEVELS.find((l) => l.id === activeTrialLevelId) || LEVELS[0];
-          return Object.assign({}, trialLvl, {
-            title: getLevelTitle(trialLvl),
-            tagline: getLevelTagline(trialLvl),
-            isTrial: true
-          });
-        }
-        if (activeQuickLevelId) {
-          const qLvl = LEVELS.find((l) => l.id === activeQuickLevelId) || LEVELS[6];
-          return Object.assign({}, qLvl, {
-            title: getLevelTitle(qLvl),
-            tagline: getLevelTagline(qLvl),
-            isQuickRandom: true
-          });
-        }
+      function getWalkWorkoutSpec() {
+        return {
+          id: 'walk',
+          isWalk: true,
+          posture: 'walk',
+          title: t('walkTitle'),
+          tagline: t('walkTagline'),
+          pattern: 'walk',
+          downSec: 4,
+          contractSec: 4,
+          restSec: 6,
+          reps: 10,
+          sets: 1,
+          setRestSec: 0,
+          pulses: 6,
+          pulseSec: 1
+        };
+      }
+
+      function getBaseProgramWorkout() {
         if (appState.selectedMode === 'maintenance') {
           const base = getMaintenanceLevel();
           const locTitle = getLevelTitle(base);
@@ -6385,6 +6502,59 @@
           tagline: getLevelTagline(baseLvl),
           isTrial: false
         });
+      }
+
+      function getActiveWorkout() {
+        if (activeReleaseSession) {
+          return {
+            id: 'release',
+            isRelease: true,
+            title: t('releaseTitle'),
+            tagline: t('releaseTagline'),
+            pattern: 'soft',
+            downSec: 4,
+            contractSec: 2,
+            restSec: 12,
+            reps: 8,
+            sets: 1,
+            setRestSec: 0,
+            pulses: 0,
+            pulseSec: 1,
+            isPureRelease: true
+          };
+        }
+        if (activePostureSession === 'walk') {
+          return getWalkWorkoutSpec();
+        }
+        if (activeTrialLevelId) {
+          const trialLvl = LEVELS.find((l) => l.id === activeTrialLevelId) || LEVELS[0];
+          return Object.assign({}, trialLvl, {
+            title: getLevelTitle(trialLvl),
+            tagline: getLevelTagline(trialLvl),
+            isTrial: true
+          });
+        }
+        if (activeQuickLevelId) {
+          const qLvl = LEVELS.find((l) => l.id === activeQuickLevelId) || LEVELS[6];
+          return Object.assign({}, qLvl, {
+            title: getLevelTitle(qLvl),
+            tagline: getLevelTagline(qLvl),
+            isQuickRandom: true
+          });
+        }
+        const baseW = getBaseProgramWorkout();
+        if (activePostureSession === 'stand') {
+          const shortBase = String(baseW.title || '').replace(/\s*\([^)]*\)/g, '').trim();
+          const basePart = shortBase.includes('·')
+            ? shortBase.split('·').slice(1).join('·').trim()
+            : (shortBase.split(/\s+[–—-]\s+/).slice(1).join(' – ') || shortBase);
+          return Object.assign({}, baseW, {
+            isStand: true,
+            posture: 'stand',
+            title: t('standPrefix') + ' · ' + basePart
+          });
+        }
+        return baseW;
       }
 
       function getSparklineSVG(pattern) {
@@ -6490,7 +6660,24 @@
               : t('pRepMeta', { r: r, reps: w.reps });
             const totalHoldMs = w.contractSec * 1000;
 
-            if (pattern === 'soft') {
+            if (pattern === 'walk') {
+              steps.push({
+                type: 'soft', level: 0.65, ramp: false,
+                coreBadge: t('walkHoldBadge'),
+                label: '65 %', stealthLabel: '65 %',
+                cue: t('walkHoldCue'),
+                stealthCue: t('pSoftStealthCue'),
+                durationMs: totalHoldMs, meta: meta
+              });
+              steps.push({
+                type: 'rest', level: 0, ramp: false,
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('walkRestCue'),
+                stealthCue: t('pRestStealthCue'),
+                durationMs: w.restSec * 1000, meta: meta
+              });
+            } else if (pattern === 'soft') {
               steps.push({
                 type: 'soft', level: 0.5, ramp: false,
                 coreBadge: t('pSoftBadge'),
@@ -6759,6 +6946,16 @@
           }
         }
 
+        if (w.posture === 'walk' && steps.length > 0 && steps[0].type === 'prep') {
+          steps[0].cue = t('walkPrepCue');
+        } else if (w.posture === 'stand') {
+          steps.forEach((st) => {
+            if (st.type === 'prep') st.cue = t('standPrepCue');
+            else if ((st.type === 'soft' || st.type === 'contract') && !st.isPulseBlock) st.cue = t('standHoldCue');
+            else if (st.type === 'rest' && !st.isPulseBlock && !st.prePulse) st.cue = t('standRestCue');
+          });
+        }
+
         if (steps.length > 0 && !w.isPureRelease) {
           const lastStep = steps[steps.length - 1];
           if (lastStep.type === 'rest' && lastStep.durationMs > 2000) {
@@ -6782,10 +6979,35 @@
         return m + ':' + String(s).padStart(2, '0');
       }
 
+      function getLevelPostureDone(stateObj, lvlId) {
+        if (!stateObj || !stateObj.levelPostureCompletions) return 0;
+        return Number(stateObj.levelPostureCompletions[String(lvlId)]) || 0;
+      }
+
+      function syncUnlockedLevelFromCompletions(stateObj) {
+        if (!stateObj || !stateObj.levelCompletions) return;
+        let maxUnlocked = Math.max(Number(stateObj.unlockedLevelId) || 1, Number(stateObj.selectedLevelId) || 1);
+        for (let i = 0; i < LEVELS.length; i++) {
+          const lvl = LEVELS[i];
+          const done = Number(stateObj.levelCompletions[String(lvl.id)]) || 0;
+          const target = lvl.targetSessions || 10;
+          const postureOk = lvl.id < POSTURE_REQ_MIN_LEVEL || getLevelPostureDone(stateObj, lvl.id) >= POSTURE_REQ_COUNT;
+          if (done >= target && postureOk && lvl.id < LEVELS.length) {
+            maxUnlocked = Math.max(maxUnlocked, lvl.id + 1);
+          }
+        }
+        stateObj.unlockedLevelId = Math.min(LEVELS.length, maxUnlocked);
+      }
+
       function recordCompletedSession() {
         const todayKey = getTodayKey();
         appState.history[todayKey] = (appState.history[todayKey] || 0) + 1;
         appState.totalSessions += 1;
+        appState.postureCounts = Object.assign({ sit: 0, stand: 0, walk: 0 }, appState.postureCounts || {});
+        if (activePostureSession === 'stand') appState.postureCounts.stand += 1;
+        else if (activePostureSession === 'walk') appState.postureCounts.walk += 1;
+        else appState.postureCounts.sit += 1;
+
         if (activeTrialLevelId) {
           const tKey = String(activeTrialLevelId);
           appState.levelCompletions[tKey] = (appState.levelCompletions[tKey] || 0) + 1;
@@ -6798,7 +7020,12 @@
         } else {
           const activeKey = appState.selectedMode === 'custom' ? 'custom' : String(appState.selectedLevelId);
           appState.levelCompletions[activeKey] = (appState.levelCompletions[activeKey] || 0) + 1;
+          if (appState.selectedMode === 'level' && (activePostureSession === 'stand' || activePostureSession === 'walk')) {
+            appState.levelPostureCompletions = appState.levelPostureCompletions || {};
+            appState.levelPostureCompletions[activeKey] = (appState.levelPostureCompletions[activeKey] || 0) + 1;
+          }
         }
+        syncUnlockedLevelFromCompletions(appState);
         selectedChartDateKey = todayKey;
         saveState();
         updateDashboard();
@@ -7124,15 +7351,15 @@
         if (fxWavCache[key]) return fxWavCache[key];
 
         const sr = WAV_SAMPLE_RATE;
-        const durSec = type === 'demo' ? 2.55 : (type === 'complete' ? 0.75 : 0.45);
+        const durSec = type === 'demo' ? 3.85 : (type === 'complete' ? 0.75 : 0.45);
         const buf = new Float32Array(Math.ceil(durSec * sr));
 
         if (type === 'demo') {
-          mixCueIntoBuffer(buf, sr, 0.02, 'soft', 0.25, profile, 0);
-          mixCueIntoBuffer(buf, sr, 0.48, 'soft', 0.50, profile, 0.25);
-          mixCueIntoBuffer(buf, sr, 0.96, 'contract', 1.0, profile, 0.50);
-          mixCueIntoBuffer(buf, sr, 1.46, 'brake', 0.50, profile, 1.0);
-          mixCueIntoBuffer(buf, sr, 1.96, 'rest', 0, profile, 0.50);
+          mixCueIntoBuffer(buf, sr, 0.04, 'soft', 0.25, profile, 0);
+          mixCueIntoBuffer(buf, sr, 0.79, 'soft', 0.50, profile, 0.25);
+          mixCueIntoBuffer(buf, sr, 1.54, 'contract', 1.0, profile, 0.50);
+          mixCueIntoBuffer(buf, sr, 2.29, 'brake', 0.50, profile, 1.0);
+          mixCueIntoBuffer(buf, sr, 3.04, 'rest', 0, profile, 0.50);
         } else {
           mixCueIntoBuffer(buf, sr, 0.01, type, pctBucket / 100, profile, 0);
         }
@@ -7188,9 +7415,6 @@
           });
           navigator.mediaSession.setActionHandler('pause', () => {
             if (!isPaused) togglePlayerPause(false);
-          });
-          navigator.mediaSession.setActionHandler('nexttrack', () => {
-            skipCurrentStep();
           });
         } catch (e) {}
       }
@@ -7340,11 +7564,18 @@
         const lvlBanner = document.getElementById('level-up-banner');
         const lvlUpBtn = document.getElementById('btn-level-up');
 
+        const postureBar = document.getElementById('posture-transfer-bar');
+        const btnDashStand = document.getElementById('btn-dash-stand');
+        const btnDashWalk = document.getElementById('btn-dash-walk');
+        if (btnDashStand) btnDashStand.textContent = t('standBtnShort');
+        if (btnDashWalk) btnDashWalk.textContent = t('walkBtnShort');
+
         if (appState.selectedMode === 'maintenance') {
           modeChip.textContent = t('maintPhase');
           modeChip.className = 'program-kicker maintenance';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
+          if (postureBar) postureBar.classList.add('hidden');
           document.getElementById('dash-workout-sub').textContent =
             'Rotation ' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + ' · ~' + durText;
         } else if (appState.selectedMode === 'level') {
@@ -7352,18 +7583,33 @@
           modeChip.className = 'program-kicker';
           const target = active.targetSessions || 10;
           const pctLvl = Math.min(100, Math.round((doneInLevel / target) * 100));
+          const reqPosture = active.id >= POSTURE_REQ_MIN_LEVEL;
+          const postureDone = reqPosture ? getLevelPostureDone(appState, active.id) : 0;
+          const postureMissing = reqPosture && postureDone < POSTURE_REQ_COUNT;
+
           progWrap.classList.remove('hidden');
           document.getElementById('dash-level-fill').style.width = pctLvl + '%';
-          document.getElementById('dash-workout-sub').textContent =
-            doneInLevel + '/' + target + ' · ~' + durText;
+          document.getElementById('dash-workout-sub').textContent = reqPosture
+            ? (doneInLevel + '/' + target + ' · 🚶 ' + Math.min(postureDone, POSTURE_REQ_COUNT) + '/' + POSTURE_REQ_COUNT + ' · ~' + durText)
+            : (doneInLevel + '/' + target + ' · ~' + durText);
 
-          if (doneInLevel >= target && active.id < LEVELS.length) {
+          if (postureBar) {
+            if (postureMissing) {
+              document.getElementById('posture-transfer-label').textContent =
+                t('postureTransferLbl', { done: postureDone, req: POSTURE_REQ_COUNT });
+              postureBar.classList.remove('hidden');
+            } else {
+              postureBar.classList.add('hidden');
+            }
+          }
+
+          if (doneInLevel >= target && !postureMissing && active.id < LEVELS.length) {
             lvlBanner.classList.remove('hidden');
             lvlUpBtn.textContent = lang === 'de' ? 'Wechseln' : 'Level Up';
             document.getElementById('level-up-text').textContent = lang === 'de'
               ? 'Stufe gemeistert – bereit für Stufe ' + (active.id + 1) + '?'
               : 'Level mastered — unlock Level ' + (active.id + 1) + '?';
-          } else if (doneInLevel >= target && active.id === LEVELS.length) {
+          } else if (doneInLevel >= target && !postureMissing && active.id === LEVELS.length) {
             lvlBanner.classList.remove('hidden');
             lvlUpBtn.textContent = lang === 'de' ? 'Starten' : 'Switch';
             document.getElementById('level-up-text').textContent = lang === 'de'
@@ -7378,6 +7624,7 @@
           modeChip.className = 'program-kicker';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
+          if (postureBar) postureBar.classList.add('hidden');
           document.getElementById('dash-workout-sub').textContent = doneInLevel + '× · ~' + durText;
         }
 
@@ -7626,7 +7873,7 @@
               '</div>' +
               '<div class="level-right-meta">' +
               '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + (lang === 'de' ? ' Min.' : ' min') + '</span>' +
-              '<span class="level-sessions-tag tabular">' + doneCount + '/' + targetCount + '</span>' +
+              '<span class="level-sessions-tag tabular">' + doneCount + '/' + targetCount + (lvl.id >= POSTURE_REQ_MIN_LEVEL && !isLocked ? ' · 🚶 ' + Math.min(getLevelPostureDone(appState, lvl.id), POSTURE_REQ_COUNT) + '/' + POSTURE_REQ_COUNT : '') + '</span>' +
               '</div>';
             btn.addEventListener('click', () => {
               activeQuickLevelId = null;
@@ -7647,6 +7894,45 @@
             container.appendChild(btn);
           });
         });
+
+        const transferHead = document.createElement('div');
+        transferHead.className = 'level-group-title';
+        transferHead.textContent = t('transferSectionTitle');
+        container.appendChild(transferHead);
+
+        const baseForStand = getBaseProgramWorkout();
+        const standCard = document.createElement('button');
+        standCard.className = 'level-item';
+        standCard.innerHTML =
+          '<div style="flex:1;min-width:0;">' +
+          '<div class="level-name">🧍 ' + t('standCardTitle') + '</div>' +
+          '<div class="level-desc">' + t('standCardDesc') + '</div>' +
+          '</div>' +
+          '<div class="level-right-meta">' +
+          '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(baseForStand)) + (lang === 'de' ? ' Min.' : ' min') + '</span>' +
+          '</div>';
+        standCard.addEventListener('click', () => {
+          closeSheet('sheet-levels');
+          startStandSession();
+        });
+        container.appendChild(standCard);
+
+        const walkSpec = getWalkWorkoutSpec();
+        const walkCard = document.createElement('button');
+        walkCard.className = 'level-item';
+        walkCard.innerHTML =
+          '<div style="flex:1;min-width:0;">' +
+          '<div class="level-name">🚶 ' + t('walkCardTitle') + '</div>' +
+          '<div class="level-desc">' + t('walkCardDesc') + '</div>' +
+          '</div>' +
+          '<div class="level-right-meta">' +
+          '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(walkSpec)) + (lang === 'de' ? ' Min.' : ' min') + '</span>' +
+          '</div>';
+        walkCard.addEventListener('click', () => {
+          closeSheet('sheet-levels');
+          startWalkSession();
+        });
+        container.appendChild(walkCard);
 
         const relBtn = document.createElement('button');
         relBtn.className = 'btn-secondary-full';
@@ -8029,6 +8315,11 @@
         const relValEl = document.getElementById('stat-release-val');
         if (relLblEl) relLblEl.textContent = t('statRelLbl');
         if (relValEl) relValEl.textContent = t('statRelVal', { tot: appState.totalReleases || 0, day: relToday });
+        const pc = appState.postureCounts || { sit: 0, stand: 0, walk: 0 };
+        const postLblEl = document.getElementById('stat-posture-lbl');
+        const postValEl = document.getElementById('stat-posture-val');
+        if (postLblEl) postLblEl.textContent = t('statPostureLbl');
+        if (postValEl) postValEl.textContent = t('statPostureVal', { stand: pc.stand || 0, walk: pc.walk || 0 });
         document.getElementById('lbl-badges-heading').textContent = t('badgesHeading');
         document.getElementById('lbl-heatmap-heading').textContent = t('heatmapHeading');
         renderBadgesGrid();
@@ -8724,39 +9015,6 @@
         if (stealthActive) updateStealthIdleUI();
       }
 
-      function skipCurrentStep() {
-        if (currentStepIdx >= playerSteps.length || isPaused) return;
-        const elapsedTotalMs = getCurrentElapsedWorkoutMs();
-        let nextStepStartMs = 0;
-        for (let i = 0; i <= currentStepIdx; i++) {
-          nextStepStartMs += playerSteps[i].durationMs;
-        }
-        const jumpMs = Math.max(0, nextStepStartMs - elapsedTotalMs);
-        workoutStartWallMs -= jumpMs;
-        if (useAudioClock && workoutAudio && currentWorkoutWavUrl) {
-          try { workoutAudio.currentTime = Math.min((totalWorkoutMs + 100) / 1000, nextStepStartMs / 1000); } catch (e) {}
-        }
-        syncWorkoutFromWallClock();
-      }
-
-      function skipToPulseBlock() {
-        if (isPaused || !playerSteps.length) return;
-        const pulseIdx = playerSteps.findIndex((s, idx) => idx > currentStepIdx && s.isPulseBlock);
-        if (pulseIdx < 0) {
-          skipCurrentStep();
-          return;
-        }
-        const elapsedTotalMs = getCurrentElapsedWorkoutMs();
-        let targetMs = 0;
-        for (let i = 0; i < pulseIdx; i++) targetMs += playerSteps[i].durationMs;
-        const jumpMs = Math.max(0, targetMs - elapsedTotalMs);
-        workoutStartWallMs -= jumpMs;
-        if (useAudioClock && workoutAudio && currentWorkoutWavUrl) {
-          try { workoutAudio.currentTime = Math.min((totalWorkoutMs + 100) / 1000, targetMs / 1000); } catch (e) {}
-        }
-        syncWorkoutFromWallClock();
-      }
-
       function finishWorkout() {
         if (!workoutSessionActive) return;
         workoutSessionActive = false;
@@ -8784,13 +9042,16 @@
         activeReleaseSession = false;
 
         const completedQuickId = activeQuickLevelId;
+        const completedPosture = activePostureSession;
         if (wasRelease) {
           recordReleaseCompletion();
         } else {
           recordCompletedSession();
         }
         lastCompletedQuickLevelId = completedQuickId || null;
+        lastCompletedPostureSession = completedPosture || null;
         activeQuickLevelId = null;
+        activePostureSession = null;
 
         const todayKey = getTodayKey();
         triggerVibrate([80, 60, 120]);
@@ -8860,6 +9121,8 @@
         useAudioClock = false;
         activeTrialLevelId = null;
         activeReleaseSession = false;
+        activePostureSession = null;
+        lastCompletedPostureSession = null;
         releaseWakeLock();
         hideEdgeRails();
         stopWorkoutAudioTrack();
@@ -8889,6 +9152,8 @@
           totalSessions: appState.totalSessions,
           totalReleases: appState.totalReleases || 0,
           levelCompletions: appState.levelCompletions,
+          levelPostureCompletions: appState.levelPostureCompletions || {},
+          postureCounts: appState.postureCounts || { sit: 0, stand: 0, walk: 0 },
           history: appState.history,
           releaseHistory: appState.releaseHistory || {},
           dailyGoal: appState.dailyGoal,
@@ -8969,6 +9234,8 @@
             appState.totalSessions = Number(data.totalSessions) || 0;
             appState.totalReleases = Number(data.totalReleases) || 0;
             appState.levelCompletions = data.levelCompletions || {};
+            appState.levelPostureCompletions = data.levelPostureCompletions || {};
+            appState.postureCounts = Object.assign({ sit: 0, stand: 0, walk: 0 }, data.postureCounts || {});
             appState.history = data.history || {};
             appState.releaseHistory = data.releaseHistory || {};
             if (data.dailyGoal) appState.dailyGoal = Number(data.dailyGoal);
@@ -8996,6 +9263,7 @@
               if (s.vibrate !== undefined) appState.vibrate = !!s.vibrate;
               if (Array.isArray(s.reminderTimes) && s.reminderTimes.length === 3) appState.reminderTimes = s.reminderTimes.slice(0, 3);
             }
+            syncUnlockedLevelFromCompletions(appState);
             appState.onboarded = true;
             appState.appVersion = APP_VERSION;
             appState.lastBackupSessionCount = appState.totalSessions;
@@ -10390,43 +10658,107 @@
       }
 
       let demoTimers = [];
-      function runLightElevatorDemo() {
+      let demoRafId = null;
+      let demoPrevMode = null;
+
+      function stopLightElevatorDemo() {
+        if (demoRafId !== null) {
+          cancelAnimationFrame(demoRafId);
+          demoRafId = null;
+        }
         demoTimers.forEach((t) => clearTimeout(t));
         demoTimers = [];
+        if (demoPrevMode !== null) {
+          appState.lightMode = demoPrevMode;
+          demoPrevMode = null;
+        }
+        hideEdgeRails();
+      }
+
+      function runLightElevatorDemo() {
+        stopLightElevatorDemo();
         unlockAudio();
-        const prevMode = appState.lightMode;
-        if (prevMode === 'off') appState.lightMode = 'strong';
+        demoPrevMode = appState.lightMode;
+        if (appState.lightMode === 'off') appState.lightMode = 'strong';
 
-        // Play all 4 demo cues as one continuous HTML5 <audio> WAV (guaranteed on AirPods)
-        playTone('demo', 0.5);
+        const stages = [
+          { tSec: 0.00, type: 'soft', level: 0.25, vib: false },
+          { tSec: 0.75, type: 'soft', level: 0.50, vib: false },
+          { tSec: 1.50, type: 'contract', level: 1.00, vib: true },
+          { tSec: 2.25, type: 'brake', level: 0.50, vib: false },
+          { tSec: 3.00, type: 'rest', level: 0.00, vib: false }
+        ];
+        const totalDemoSec = 3.80;
+        let lastStageIdx = -1;
+        let audioStarted = false;
+        let fallbackStartMs = Date.now();
 
-        updateEdgeRails('soft', 0.25, false);
+        const isMuted = appState.soundProfile === 'off';
+        if (!isMuted) {
+          playTone('demo', 0.5);
+        }
 
-        demoTimers.push(setTimeout(() => {
-          updateEdgeRails('soft', 0.5, false);
-        }, 420));
+        function tickDemo() {
+          let elapsedSec = 0;
+          if (!isMuted && fxAudio && fxAudio.readyState >= 1) {
+            if (!fxAudio.paused && fxAudio.currentTime > 0) {
+              audioStarted = true;
+            }
+            if (fxAudio.ended) {
+              stopLightElevatorDemo();
+              return;
+            }
+            if (audioStarted) {
+              elapsedSec = fxAudio.currentTime;
+            } else {
+              // Wait cleanly for audio playback start (max 800ms safety fallback)
+              if (Date.now() - fallbackStartMs > 800) {
+                elapsedSec = (Date.now() - fallbackStartMs - 800) / 1000;
+              } else {
+                demoRafId = requestAnimationFrame(tickDemo);
+                return;
+              }
+            }
+          } else {
+            elapsedSec = (Date.now() - fallbackStartMs) / 1000;
+          }
 
-        demoTimers.push(setTimeout(() => {
-          updateEdgeRails('contract', 1.0, false);
-          triggerVibrate([70]);
-        }, 900));
+          if (elapsedSec >= totalDemoSec) {
+            stopLightElevatorDemo();
+            return;
+          }
 
-        demoTimers.push(setTimeout(() => {
-          updateEdgeRails('brake', 0.5, false);
-        }, 1400));
+          let stageIdx = 0;
+          for (let i = stages.length - 1; i >= 0; i--) {
+            if (elapsedSec >= stages[i].tSec) {
+              stageIdx = i;
+              break;
+            }
+          }
 
-        demoTimers.push(setTimeout(() => {
-          updateEdgeRails('rest', 0, false);
-        }, 1900));
+          if (stageIdx !== lastStageIdx) {
+            lastStageIdx = stageIdx;
+            const st = stages[stageIdx];
+            updateEdgeRails(st.type, st.level, false);
+            if (st.vib) triggerVibrate([70]);
+          }
 
-        demoTimers.push(setTimeout(() => {
-          hideEdgeRails();
-          appState.lightMode = prevMode;
-        }, 2550));
+          demoRafId = requestAnimationFrame(tickDemo);
+        }
+
+        demoRafId = requestAnimationFrame(tickDemo);
       }
 
       function bindEvents() {
-        document.getElementById('btn-start').addEventListener('click', startWorkout);
+        document.getElementById('btn-start').addEventListener('click', () => {
+          activeTrialLevelId = null;
+          activeQuickLevelId = null;
+          activeReleaseSession = false;
+          activePostureSession = null;
+          startWorkout();
+        });
+        document.getElementById('btn-dash-stand').addEventListener('click', startStandSession);
+        document.getElementById('btn-dash-walk').addEventListener('click', startWalkSession);
         document.querySelectorAll('#lang-profile-group .pill-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
             appState.lang = btn.dataset.lang === 'de' ? 'de' : 'en';
@@ -11045,6 +11377,8 @@
             appState.totalSessions = 0;
             appState.totalReleases = 0;
             appState.levelCompletions = {};
+            appState.levelPostureCompletions = {};
+            appState.postureCounts = { sit: 0, stand: 0, walk: 0 };
             appState.history = {};
             appState.releaseHistory = {};
             appState.effortStreak = { type: null, count: 0 };
@@ -11068,17 +11402,12 @@
           if (lastCompletedQuickLevelId) {
             activeQuickLevelId = lastCompletedQuickLevelId;
           }
+          activePostureSession = lastCompletedPostureSession || null;
           startWorkout();
         });
         document.getElementById('btn-complete-backup').addEventListener('click', exportBackupFile);
 
         document.getElementById('btn-player-pause').addEventListener('click', () => togglePlayerPause(false));
-        bindTapAndHold(
-          document.getElementById('btn-player-skip'),
-          550,
-          () => skipCurrentStep(),
-          () => skipToPulseBlock()
-        );
 
         document.getElementById('btn-player-mute').addEventListener('click', () => {
           playerMuted = !playerMuted;
