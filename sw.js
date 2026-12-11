@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vorn-v54';
+const CACHE_NAME = 'vorn-v58';
 const ASSETS = [
   './',
   './index.html',
@@ -46,8 +46,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const fetchWithTimeout = (req, ms) =>
+    new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Timeout')), ms);
+      fetch(req).then(
+        (res) => { clearTimeout(timer); resolve(res); },
+        (err) => { clearTimeout(timer); reject(err); }
+      );
+    });
+
   event.respondWith(
-    fetch(event.request)
+    fetchWithTimeout(event.request, 2500)
       .then((networkResponse) => {
         if (
           networkResponse &&
