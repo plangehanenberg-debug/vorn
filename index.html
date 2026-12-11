@@ -309,30 +309,30 @@
     .app-shell {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(18px + env(safe-area-inset-top)) 18px calc(146px + env(safe-area-inset-bottom));
+      padding: calc(12px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
     }
 
     /* Header */
     .app-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 20px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .header-kicker {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .header-title {
       margin: 0;
-      font-size: 27px;
+      font-size: 23px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -389,9 +389,9 @@
     .card {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 14px;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
       box-shadow: var(--shadow-md);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
@@ -401,7 +401,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .card-head-left {
@@ -643,9 +643,9 @@
     .streak-unit { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
     /* 7-day chart */
-    .week-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 112px; padding-top: 6px; }
+    .week-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 92px; padding-top: 2px; }
     .day-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; cursor: pointer; }
-    .day-bar-wrap { width: 100%; max-width: 24px; height: 58px; background-color: var(--surface-soft); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; border: 1.5px solid transparent; transition: border-color 0.2s ease; }
+    .day-bar-wrap { width: 100%; max-width: 24px; height: 52px; background-color: var(--surface-soft); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; border: 1.5px solid transparent; transition: border-color 0.2s ease; }
     .day-col.selected .day-bar-wrap { border-color: var(--primary); }
     .day-bar { width: 100%; border-radius: 6px; background-color: var(--primary); opacity: 0.45; transition: height 0.3s ease; }
     .day-col.today .day-bar, .day-col.goal-met .day-bar, .day-col.selected .day-bar { opacity: 1; }
@@ -662,7 +662,7 @@
       z-index: 40;
       display: flex;
       justify-content: center;
-      padding: 14px 20px calc(18px + env(safe-area-inset-bottom));
+      padding: 10px 20px calc(12px + env(safe-area-inset-bottom));
       background: linear-gradient(to top, var(--bg) 55%, rgba(0, 0, 0, 0));
       pointer-events: none;
     }
@@ -680,7 +680,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 28px var(--primary-glow), 0 4px 12px rgba(0, 0, 0, 0.25);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -722,6 +722,9 @@
       transform: translateY(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
     }
 
     .sheet-backdrop.open .sheet { transform: translateY(0); }
@@ -730,8 +733,14 @@
     .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-shrink: 0; }
     .sheet-title { margin: 0; font-size: 20px; font-weight: 800; }
     .sheet-close { width: 36px; height: 36px; border-radius: 999px; border: none; background-color: var(--surface-soft); color: var(--text-main); font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .sheet { overflow-x: hidden; touch-action: pan-y; }
-    .sheet-body { overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+    body.sheet-scroll-lock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+    .sheet-backdrop { overscroll-behavior: contain; }    .sheet-body { overflow-y: auto; overflow-x: hidden; touch-action: pan-y; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
 
     /* Segmented Tabs */
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background-color: var(--surface-soft); padding: 4px; border-radius: 14px; margin-bottom: 16px; }
@@ -953,6 +962,7 @@
       justify-content: center;
       text-align: center;
       padding: 12px;
+      box-shadow: 0 0 28px var(--primary-tint);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
     }
 
@@ -1045,7 +1055,21 @@
       background-color: var(--primary);
       color: #FFFFFF;
     }
-    .chat-input-fake { cursor: pointer; }
+    .chat-input-fake {
+      flex: 1;
+      height: 42px;
+      border-radius: 21px;
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      color: #667781;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(0,0,0,0.06);
+      cursor: pointer;
+    }
     .release-offer-title {
       font-size: 13px;
       font-weight: 800;
@@ -1489,11 +1513,63 @@
       font-weight: 650;
     }
 
+    .stat-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-grid-3 .stat-card {
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .stat-grid-3 .stat-num {
+      font-size: 22px;
+    }
+
+    .stat-grid-3 .stat-lbl {
+      font-size: 11px;
+    }
+
     .heatmap-wrap {
       background-color: var(--surface-soft);
       border-radius: 14px;
-      padding: 12px 10px 10px;
-      margin-bottom: 10px;
+      padding: 10px 10px 9px;
+      margin-bottom: 12px;
+    }
+
+    .hm-months-row {
+      display: grid;
+      grid-template-columns: 22px repeat(12, 1fr);
+      gap: 4px;
+      margin-bottom: 5px;
+      font-size: 10px;
+      font-weight: 750;
+      color: var(--text-muted);
+    }
+
+    .hm-month-lbl {
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .hm-cal-body {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .hm-weekdays {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      align-items: center;
     }
 
     .heatmap-grid {
@@ -1513,12 +1589,36 @@
       aspect-ratio: 1 / 1;
       border-radius: 3.5px;
       background-color: var(--border);
+      cursor: pointer;
+      transition: transform 0.1s ease;
     }
 
     .hm-cell.lvl-1 { background-color: var(--primary); opacity: 0.35; }
     .hm-cell.lvl-2 { background-color: var(--primary); opacity: 0.68; }
     .hm-cell.lvl-3 { background-color: var(--primary); opacity: 1; }
-    .hm-cell.future { opacity: 0.08; }
+    .hm-cell.is-joker {
+      background-color: var(--accent-streak-tint);
+      box-shadow: inset 0 0 0 1.2px var(--accent-streak);
+    }
+    .hm-cell.is-today { box-shadow: inset 0 0 0 1.5px var(--text-main); }
+    .hm-cell.is-selected { box-shadow: 0 0 0 1.5px var(--primary); transform: scale(1.08); }
+    .hm-cell.future { opacity: 0.08; cursor: default; }
+    .day-col.joker-saved .day-bar-wrap {
+      border-color: rgba(74, 144, 184, 0.45);
+      background-color: var(--accent-streak-tint);
+    }
+
+    .hm-detail-bar {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
 
     .heatmap-legend {
       display: flex;
@@ -1555,11 +1655,6 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
-
-    .start-btn {
-      box-shadow: 0 10px 28px var(--primary-glow), 0 4px 12px rgba(0,0,0,0.25);
-    }
-
     .hero-card {
       position: relative;
       overflow: hidden;
@@ -1576,12 +1671,46 @@
 
     .hero-ring-wrap {
       position: relative;
-      width: 92px;
-      height: 92px;
+      width: 76px;
+      height: 76px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .setting-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .level-group-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin: 8px 0 6px;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .level-group-toggle .grp-check {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .hero-ring-svg {
@@ -1645,11 +1774,6 @@
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
       transform-origin: 116px 116px;
     }
-
-    .organic-core {
-      box-shadow: 0 0 28px var(--primary-tint);
-    }
-
     .organic-core.phase-contract, .organic-core.phase-pulse {
       box-shadow: 0 0 38px var(--primary-glow);
     }
@@ -1676,25 +1800,30 @@
       color: var(--accent-goal);
     }
 
-    /* SVG Badges Grid */
+    /* Compact 3x2 Mastery Badges Grid */
     .badges-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 6px;
     }
 
     .badge-card {
       background-color: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 11px 10px;
+      border-radius: 13px;
+      padding: 9px 6px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      opacity: 0.45;
-      transition: opacity 0.2s ease, border-color 0.2s ease;
+      text-align: center;
+      gap: 5px;
+      opacity: 0.44;
+      cursor: pointer;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
     }
+
+    .badge-card:active { transform: scale(0.96); }
 
     .badge-card.earned {
       opacity: 1;
@@ -1703,23 +1832,25 @@
     }
 
     .badge-icon-wrap {
-      width: 36px;
-      height: 36px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
     }
 
     .badge-title {
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.2;
     }
 
-    .badge-desc {
-      font-size: 11px;
+    .badge-detail-caption {
+      font-size: 11.5px;
+      font-weight: 650;
       color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.25;
+      text-align: center;
+      min-height: 16px;
+      margin-bottom: 4px;
     }
 
     .theme-btn.locked-theme {
@@ -2270,7 +2401,7 @@
     .feed-time { font-size: 11px; color: #737373; }
     .feed-more-dots { color: #737373; font-weight: 800; }
 
-    .feed-media { width: 100%; aspect-ratio: 4 / 3.4; position: relative; overflow: hidden; display: block; }
+    .feed-media { width: 100%; aspect-ratio: 4 / 3.4; position: relative; overflow: hidden; display: block; background-color: #E5E7EB; user-select: none; }
     .feed-media svg { width: 100%; height: 100%; display: block; }
 
     .feed-dots { display: flex; justify-content: center; align-items: center; gap: 5px; padding: 9px 0 0; }
@@ -2895,22 +3026,6 @@
 
     .chat-input-bar.theme-wa { background-color: #F0F2F5; border-top: 1px solid rgba(0,0,0,0.06); }
     .chat-input-bar.theme-teams { background-color: #FFFFFF; border-top: 1px solid #E5E5E5; }
-
-    .chat-input-fake {
-      flex: 1;
-      height: 42px;
-      border-radius: 21px;
-      padding: 0 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 14px;
-      color: #667781;
-      background-color: #FFFFFF;
-      border: 1px solid rgba(0,0,0,0.06);
-    }
-
     .chat-input-bar.theme-teams .chat-input-fake { background-color: #F5F5F5; border-radius: 8px; border-color: #E5E5E5; }
     .chat-input-left { display: flex; align-items: center; gap: 9px; }
     .chat-input-right { display: flex; align-items: center; gap: 11px; opacity: 0.78; }
@@ -2946,12 +3061,6 @@
       border-radius: 50%;
       display: block;
     }
-
-    .feed-media {
-      background-color: #E5E7EB;
-      user-select: none;
-    }
-
     .feed-media img {
       width: 100%;
       height: 100%;
@@ -3697,7 +3806,6 @@
       <div>
         <div class="header-kicker" id="hdr-kicker">Beckenbodentraining</div>
         <h1 class="header-title" id="hdr-title">Willkommen zurück</h1>
-        <p class="header-sub" id="hdr-sub">Beginnen Sie Ihr Training</p>
         <div class="offline-chip hidden" id="offline-chip">
           <span class="status-dot warn"></span>
           <span data-i18n="offlineActive">Offline mode active</span>
@@ -3740,7 +3848,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v54</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v59</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3765,7 +3873,7 @@
     <section class="card hero-card">
       <div class="hero-top" style="margin-bottom:0;">
         <div class="hero-ring-wrap">
-          <svg class="hero-ring-svg" width="92" height="92" viewBox="0 0 92 92" id="hero-ring-svg">
+          <svg class="hero-ring-svg" width="76" height="76" viewBox="0 0 92 92" id="hero-ring-svg">
             <circle cx="46" cy="46" r="38" fill="none" stroke="var(--ring-track)" stroke-width="8"></circle>
             <circle id="hero-ring-fg" cx="46" cy="46" r="38" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" style="transition: stroke-dashoffset 0.45s cubic-bezier(0.22,1,0.36,1); filter: drop-shadow(0 0 5px var(--primary-glow));"></circle>
           </svg>
@@ -4114,14 +4222,10 @@
         <button class="sheet-close" data-close="sheet-stats" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
-        <div class="stat-grid">
+        <div class="stat-grid-3">
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-total-sessions">0</div>
-            <div class="stat-lbl" data-i18n="statTotalLbl">Total sessions</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num tabular" id="stat-today-sessions">0</div>
-            <div class="stat-lbl" data-i18n="statTodayLbl">Sessions today</div>
+            <div class="stat-lbl" data-i18n="statTotalLbl">Total</div>
           </div>
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-avg-week">0.0</div>
@@ -4129,22 +4233,19 @@
           </div>
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-best-streak">0</div>
-            <div class="stat-lbl" data-i18n="statBestLbl">Best active streak (≥1/d)</div>
+            <div class="stat-lbl" data-i18n="statBestLbl">Best streak</div>
           </div>
         </div>
-        <div class="stat-balance-row tabular" id="stat-release-balance">
-          <span id="stat-release-lbl">🌿 Contrast Release (Downtraining)</span>
-          <span id="stat-release-val">0 total · 0 today</span>
+        <div class="stat-balance-row tabular" id="stat-combined-balance" style="background-color:var(--surface-soft);border-color:var(--border);color:var(--text-main);justify-content:center;gap:14px;margin-bottom:12px;">
+          <span id="stat-combined-val">🌿 0 · 🧍 0 · 🚶 0</span>
         </div>
-        <div class="stat-balance-row tabular" id="stat-posture-balance" style="background-color:var(--surface-soft);border-color:var(--border);color:var(--text-main);">
-          <span id="stat-posture-lbl">🧍 Stand &amp; Walk Transfer</span>
-          <span id="stat-posture-val">0 stand · 0 walk</span>
-        </div>
-        <div class="setting-heading" id="lbl-badges-heading" style="margin-top:4px;">Mastery Badges</div>
-        <div class="badges-grid" id="badges-grid"></div>
-        <div class="setting-heading" id="lbl-heatmap-heading" style="margin-top:4px;">Activity Heatmap (12 Weeks)</div>
+        <div class="setting-heading" id="lbl-heatmap-heading" style="margin-top:2px;">Activity Calendar (12 Weeks)</div>
         <div class="heatmap-wrap">
-          <div class="heatmap-grid" id="heatmap-grid"></div>
+          <div class="hm-months-row" id="hm-months-row"></div>
+          <div class="hm-cal-body">
+            <div class="hm-weekdays" id="hm-weekdays"></div>
+            <div class="heatmap-grid" id="heatmap-grid"></div>
+          </div>
           <div class="heatmap-legend">
             <span data-i18n="hmPast">12 weeks ago</span>
             <span class="hm-legend-dots">
@@ -4155,8 +4256,14 @@
             </span>
             <span data-i18n="todayLbl">Today</span>
           </div>
+          <div class="hm-detail-bar tabular" id="hm-detail-bar">
+            <span>Today</span>
+            <span>0 sessions</span>
+          </div>
         </div>
-        <div class="info-note" id="stat-active-spec"></div>
+        <div class="setting-heading" id="lbl-badges-heading" style="margin-top:4px;">Mastery Badges</div>
+        <div class="badges-grid" id="badges-grid"></div>
+        <div class="badge-detail-caption" id="badge-detail-caption"></div>
       </div>
     </div>
   </div>
@@ -4234,9 +4341,6 @@
               <span class="slider"></span>
             </label>
           </div>
-          <div class="info-note" style="margin-top:8px;margin-bottom:10px;" data-i18n-html="setAirpodsNoteHtml">
-            <strong>AirPods &amp; Lock Screen:</strong> The full session renders as a native HTML5 audio stream — works reliably on AirPods, with the screen locked, and supports Play/Pause directly from your earbuds.
-          </div>
 
           <div class="control-row" style="border-bottom:none;padding-bottom:4px;">
             <div>
@@ -4250,7 +4354,7 @@
             <button class="pill-opt" data-light="strong" data-i18n="lightStrong">Strong</button>
           </div>
 
-          <div class="control-row">
+          <div class="control-row" id="row-vibration">
             <div>
               <div class="control-label" data-i18n="setVibLbl">Vibration</div>
               <div class="control-sub" data-i18n="setVibSub">Haptic feedback (Android)</div>
@@ -4260,32 +4364,35 @@
               <span class="slider"></span>
             </label>
           </div>
-          <div class="info-note hidden" id="ios-vib-note" data-i18n="iosVibNote">
-            iOS/Safari note: Apple blocks web vibration APIs. Use the Side-Rail Light Elevator on iPhone to see every stage in your peripheral vision.
-          </div>
 
           <button class="btn-secondary-full" id="btn-test-signals" data-i18n="setTestBtn">Test Audio &amp; Light Elevator</button>
         </div>
 
         <!-- Group 3: Stealth Camouflage -->
         <div class="setting-group-card">
-          <div class="setting-heading" data-i18n="setStealthHead">Stealth Camouflage (Eye Icon)</div>
+          <div class="setting-heading setting-heading-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span data-i18n="setStealthHead">Stealth Camouflage</span>
+          </div>
           <div class="pill-group" id="stealth-skin-group">
             <button class="pill-opt" data-skin="auto" data-i18n="skinAuto">Auto</button>
-            <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Team-Chat</button>
+            <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Teams-Chat</button>
             <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Messenger</button>
             <button class="pill-opt" data-skin="feed" data-i18n="skinFeed">Social Feed</button>
             <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
             <button class="pill-opt" data-skin="chart" data-i18n="skinChart">Market Chart</button>
           </div>
           <div class="info-note" id="stealth-skin-legend" style="margin-top:0;margin-bottom:10px;"></div>
-          <div class="stealth-inputs-grid">
+          <div class="stealth-inputs-grid" id="stealth-chat-inputs">
             <div>
               <div class="control-sub" data-i18n="setWaNameLbl">Messenger Contact</div>
               <input type="text" class="stealth-text-input" id="inp-stealth-wa-name" maxlength="24" placeholder="Alex M." />
             </div>
             <div>
-              <div class="control-sub" data-i18n="setTeamsNameLbl">Team Chat Title</div>
+              <div class="control-sub" data-i18n="setTeamsNameLbl">Teams Chat Title</div>
               <input type="text" class="stealth-text-input" id="inp-stealth-teams-name" maxlength="24" placeholder="Project Sync" />
             </div>
           </div>
@@ -4301,9 +4408,9 @@
           </div>
         </div>
 
-        <!-- Group 4: Reminders, Backup, PWA & Data -->
+        <!-- Group 4: Reminders & Backup/Data -->
         <div class="setting-group-card">
-          <div class="setting-heading" data-i18n="setReminderHead">Daily Reminders (iOS Calendar)</div>
+          <div class="setting-heading" data-i18n="setReminderHead">Daily Reminders</div>
           <div class="control-sub" style="margin-bottom:8px;" data-i18n="setReminderSub">Choose up to 3 times and export calendar alerts (.ics).</div>
           <div class="ics-mode-row" id="ics-mode-group">
             <button class="ics-mode-btn active" data-ics-mode="daily" data-i18n="icsDaily">Daily Recurring</button>
@@ -4316,34 +4423,22 @@
           </div>
           <button class="btn-secondary-full" style="margin-top:0;margin-bottom:14px;" id="btn-export-ics" data-i18n="setExportIcsBtn">Add Calendar Reminders (.ics)…</button>
 
-          <div class="setting-heading" data-i18n="setBackupHead">Backup (iPhone Files App)</div>
-          <div class="control-sub" style="margin-bottom:8px;" data-i18n="setBackupSub">Save your progress as a .json file directly to Files or iCloud Drive.</div>
+          <div class="setting-heading" data-i18n="setDataHead">Backup &amp; Data</div>
           <div class="backup-row">
             <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file" data-i18n="setExportBtn">Save File…</button>
             <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file" data-i18n="setImportBtn">Load File…</button>
           </div>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
-          <div class="info-note" id="vault-status-note">Checking dual local storage (IndexedDB)…</div>
           <div class="info-note hidden" id="backup-msg"></div>
 
-          <div class="setting-heading" style="margin-top:14px;" data-i18n="setPwaHead">Offline Mode (PWA)</div>
-          <div class="pwa-row">
-            <div class="pwa-badge">
-              <span class="status-dot" id="pwa-dot"></span>
-              <span id="pwa-status">Checking…</span>
-            </div>
-            <span class="net-pill" id="net-status">Online</span>
-          </div>
-          <button class="btn-secondary-full" id="btn-update-cache" data-i18n="setUpdateCacheBtn">Refresh Cache</button>
-          <div class="info-note hidden" id="sw-update-msg"></div>
-
-          <div class="setting-heading" style="margin-top:14px;" data-i18n="setDataHead">Data</div>
           <button class="btn-secondary-full" id="btn-reopen-onboarding" data-i18n="setRecalBtn">Recalibrate / Change Plan</button>
+          <button class="btn-secondary-full" id="btn-update-cache" data-i18n="setUpdateCacheBtn">Refresh App Cache</button>
+          <div class="info-note hidden" id="sw-update-msg"></div>
           <button class="btn-danger-full" id="btn-reset" data-i18n="setResetBtn">Reset Training Data</button>
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v54 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v59</div>
       </div>
     </div>
   </div>
@@ -5111,7 +5206,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v54',
+          updateTitle: 'Updated to v59',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5121,7 +5216,6 @@
           nextSessionStealth: 'Next Session',
           programsBtn: 'Programs ›',
           editGoal: 'Edit Goal ›',
-          quickLog: '+1 Session',
           todayShort: 'Today',
           details: 'Details',
           start: 'START',
@@ -5139,7 +5233,9 @@
           daysActive: 'days active',
           nextTarget: 'Next: {n}',
           jokerRule: '7d = 1 Joker',
-          jokerCount: '🛡 {n} Joker',
+          jokerCount: '🛡 {n}/5 Joker',
+          jokerUsedDay: '🛡 Joker used',
+          jokerToastInfo: 'Rest-Day Joker: Every 7 days on target earns 1 Joker (up to 5). Missed days are covered automatically ({n}/5 available).',
           dailyActivity: 'Sessions per Day',
           dailyActivityStealth: 'Focus Sessions / Day',
           statsBtn: 'Stats ›',
@@ -5150,9 +5246,7 @@
           monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
           pause: 'Pause',
           resume: 'Resume',
-          nextBtn: 'Phase ⏭',
           remaining: 'Left',
-          nextUp: 'Next: {lbl} · {s}s',
           nextInSec: 'in {s}s',
           nextFinish: 'Done ✓',
           nextPulsesCount: '{n} Pulses',
@@ -5171,7 +5265,7 @@
           trialUnlocked: 'Trial passed! Level {id} is now permanently unlocked.',
           ranks: ['Foundation', 'Control', 'Stamina', 'Peak Power', 'Master'],
           badgesHeading: 'Mastery Badges',
-          heatmapHeading: 'Activity Heatmap (12 Weeks)',
+          heatmapHeading: 'Activity Calendar (12 Weeks)',
           hmPast: '12 weeks ago',
           trialTag: 'Trial Run',
           lockedHint: 'Locked · Tap for Trial Run',
@@ -5268,14 +5362,10 @@
           onbImport: 'Load Backup from Files…',
           onbSkip: 'Skip',
           // Stats
-          statsSheetTitle: 'Stats & Mastery',
-          statTotalLbl: 'Total sessions',
-          statTodayLbl: 'Sessions today',
+          statsSheetTitle: 'Statistics',
+          statTotalLbl: 'Total',
           statAvgLbl: 'Avg / day (28d)',
-          statBestLbl: 'Best active streak (≥1/d)',
-          statSpecStealth: '<strong>Active Profile:</strong> Focus Program {id}<br><strong>Duration:</strong> ~{dur}',
-          statSpecFull: '<strong>Active Program:</strong> {title}<br><strong>Sequence:</strong> {d}s release → {tag}{pulses}',
-          statSpecPulses: ' → {p} fast pulses.',
+          statBestLbl: 'Best streak',
           // Settings
           settingsTitle: 'Settings',
           grpGoalTheme: 'Goal & Appearance',
@@ -5287,10 +5377,10 @@
           icsDesc: 'Discreet daily body-awareness & release break (Vorn).',
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Color Theme',
-          setStealthHead: 'Stealth Camouflage (Eye Icon)',
+          setStealthHead: 'Stealth Camouflage',
           skinAuto: 'Auto',
           skinMessenger: 'Messenger',
-          skinTeams: 'Team Chat',
+          skinTeams: 'Teams Chat',
           skinChart: 'Market Chart',
           skinFeed: 'Social Feed',
           skinReader: 'Reader',
@@ -5335,11 +5425,6 @@
           relDoneSub: '2-min contrast release complete — resting tone restored.',
           heroRelPill: '🌿 2-Min Release',
           heroRelDone: '🌿 Released ✓',
-          quickRandomPill: '⚡ Random (L7)',
-          overtrainHint: 'High tension today — 2-min contrast release recommended.',
-          overtrainBtn: '🌿 Start',
-          statRelLbl: '🌿 Contrast Release',
-          statRelVal: '{tot} total · {day} today',
           transferSectionTitle: 'Daily Transfer (Stand & Walk)',
           standCardTitle: 'Standing (Current Level)',
           standCardDesc: 'Gravity transfer with your active profile — knees soft, glutes relaxed',
@@ -5358,11 +5443,9 @@
           walkHoldBadge: 'Walk · Lift',
           walkHoldCue: 'Lift ~65% in stride',
           walkRestCue: 'Release in stride',
-          statPostureLbl: '🧍 Daily Transfer',
-          statPostureVal: '{stand} stand · {walk} walk',
           setWaNameLbl: 'Messenger Contact',
-          setTeamsNameLbl: 'Team Chat Title',
-          setReminderHead: 'Daily Reminders (iOS Calendar)',
+          setTeamsNameLbl: 'Teams Chat Title',
+          setReminderHead: 'Daily Reminders',
           setReminderSub: 'Choose up to 3 daily times and export discreet calendar alerts (.ics).',
           setExportIcsBtn: 'Add Calendar Reminders (.ics)…',
           soundSoft: 'Soft',
@@ -5372,7 +5455,6 @@
           setVolumeLbl: 'Volume',
           setTicksLbl: '3-2-1 Countdown Ticks',
           setTicksSub: 'Subtle audio cue before phase transitions',
-          setAirpodsNoteHtml: '<strong>AirPods &amp; Lock Screen:</strong> The full session renders as a native HTML5 audio stream — works reliably on AirPods, with the screen locked, and supports Play/Pause directly from your earbuds.',
           setLightLbl: 'Side-Rail Light ("Light Elevator")',
           setLightSub: 'Left & right edge bars show exact tension height (0–100%)',
           lightOff: 'Off',
@@ -5380,19 +5462,10 @@
           lightStrong: 'Strong',
           setVibLbl: 'Vibration',
           setVibSub: 'Haptic feedback (Android)',
-          iosVibNote: 'iOS/Safari note: Apple blocks web vibration APIs. Use the Side-Rail Light Elevator on iPhone to see every stage in your peripheral vision.',
           setTestBtn: 'Test Audio & Light Elevator',
-          setBackupHead: 'Backup (iPhone Files App)',
-          setBackupSub: 'Save your progress as a .json file directly to Files or iCloud Drive.',
           setExportBtn: 'Save File…',
           setImportBtn: 'Load File…',
-          vaultActive: 'Automatic dual storage (localStorage + IndexedDB with 5 snapshots) is active.',
-          vaultFallback: 'Local storage active (IndexedDB unavailable in this environment).',
-          setPwaHead: 'Offline Mode (PWA)',
-          pwaActive: 'Active & Offline-ready',
-          pwaInstalling: 'Activating…',
-          pwaPreview: 'Active only over HTTPS hosting',
-          setUpdateCacheBtn: 'Refresh Cache',
+          setUpdateCacheBtn: 'Refresh App Cache',
           swNoWorker: 'No active Service Worker in this environment.',
           swChecking: 'Checking for updates…',
           swUpToDate: 'Cache is up to date.',
@@ -5417,6 +5490,7 @@
             '<li><strong>Full release matters:</strong> Completely relaxing during rest phases is just as important as tension — avoid chronic tightness.</li>' +
             '<li><strong>Consistency beats intensity:</strong> 2–3 short sessions (2–4 min) per day deliver far better results than occasional marathon workouts.</li>' +
             '<li><strong>Stand &amp; Walk transfer (from Level 6):</strong> Once seated isolation feels effortless, training against gravity (Standing) and in stride (Audio Walk) locks in real-world control.</li>' +
+            '<li><strong>Rest-Day Jokers (up to 5):</strong> Every 7 consecutive days you hit your daily goal earns 1 Joker (max. 5). If you miss a day (e.g. due to illness or travel), 1 Joker is used automatically to protect your streak and appears as 🛡 in your stats.</li>' +
             '</ul></div>' +
             '<div class="help-card"><h4>Realistic Timeline: What Happens When?</h4>' +
             '<ul class="help-list">' +
@@ -5432,7 +5506,7 @@
             '<p>Short, structured interval sessions help regulate breathing, lower stress, and sharpen concentration throughout the day.</p></div>' +
             '<div class="help-card"><h4>Recommended Rhythm</h4>' +
             '<p>2–3 brief sessions per day (2–4 minutes each) are ideal for building a sustainable daily habit.</p></div>',
-          setDataHead: 'Data',
+          setDataHead: 'Backup & Data',
           setRecalBtn: 'Recalibrate / Change Plan',
           setResetBtn: 'Reset Training Data',
           setResetConfirm: 'Really delete everything? (Tap again)',
@@ -5548,7 +5622,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v54 aktualisiert',
+          updateTitle: 'Auf v59 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5558,7 +5632,6 @@
           nextSessionStealth: 'Nächste Session',
           programsBtn: 'Programme ›',
           editGoal: 'Ziel ändern ›',
-          quickLog: '+1 Einheit',
           todayShort: 'Heute',
           details: 'Details',
           start: 'START',
@@ -5576,7 +5649,9 @@
           daysActive: 'Tage aktiv',
           nextTarget: 'Ziel: {n}',
           jokerRule: '7T = 1 Joker',
-          jokerCount: '🛡 {n} Joker',
+          jokerCount: '🛡 {n}/5 Joker',
+          jokerUsedDay: '🛡 Joker eingesetzt',
+          jokerToastInfo: 'Ruhetag-Joker: Alle 7 Tage mit erreichtem Tagesziel gibt es 1 Joker (max. 5). Fehltage werden automatisch abgefangen ({n}/5 verfügbar).',
           dailyActivity: 'Einheiten pro Tag',
           dailyActivityStealth: 'Fokus-Einheiten / Tag',
           statsBtn: 'Statistik ›',
@@ -5587,9 +5662,7 @@
           monthNames: ['Jan.', 'Feb.', 'Mär.', 'Apr.', 'Mai', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'],
           pause: 'Pause',
           resume: 'Fortsetzen',
-          nextBtn: 'Phase ⏭',
           remaining: 'Restzeit',
-          nextUp: 'Nächste: {lbl} · {s}s',
           nextInSec: 'in {s}s',
           nextFinish: 'Fertig ✓',
           nextPulsesCount: '{n} Pulse',
@@ -5608,7 +5681,7 @@
           trialUnlocked: 'Probelauf bestanden! Stufe {id} ist jetzt dauerhaft freigeschaltet.',
           ranks: ['Basis', 'Kontrolle', 'Ausdauer', 'Spitzenkraft', 'Master'],
           badgesHeading: 'Meisterschafts-Abzeichen',
-          heatmapHeading: 'Aktivitäts-Heatmap (12 Wochen)',
+          heatmapHeading: 'Aktivitäts-Kalender (12 Wochen)',
           hmPast: 'Vor 12 Wochen',
           trialTag: 'Probelauf',
           lockedHint: 'Gesperrt · Tippen für Probelauf',
@@ -5705,14 +5778,10 @@
           onbImport: 'Backup aus Dateien laden…',
           onbSkip: 'Überspringen',
           // Stats
-          statsSheetTitle: 'Session-Aufbau & Statistik',
-          statTotalLbl: 'Sessions gesamt',
-          statTodayLbl: 'Sessions heute',
+          statsSheetTitle: 'Statistik',
+          statTotalLbl: 'Gesamt',
           statAvgLbl: 'Ø / Tag (28 Tage)',
-          statBestLbl: 'Beste Aktiv-Serie (≥1/Tag)',
-          statSpecStealth: '<strong>Aktives Profil:</strong> Fokus-Programm {id}<br><strong>Dauer:</strong> ca. {dur}',
-          statSpecFull: '<strong>Aktives Programm:</strong> {title}<br><strong>Ablauf:</strong> {d}s Ankommen & Lösen → {tag}{pulses}',
-          statSpecPulses: ' → {p} Schnellkraft-Pulse.',
+          statBestLbl: 'Beste Serie',
           // Settings
           settingsTitle: 'Einstellungen',
           grpGoalTheme: 'Ziel & Darstellung',
@@ -5724,10 +5793,10 @@
           icsDesc: 'Unauffällige Erinnerung für eine kurze Pause & Lockerung (Vorn).',
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Farbthema',
-          setStealthHead: 'Stealth-Tarnung (Auge-Symbol)',
+          setStealthHead: 'Stealth-Tarnung',
           skinAuto: 'Auto',
           skinMessenger: 'Messenger',
-          skinTeams: 'Team-Chat',
+          skinTeams: 'Teams-Chat',
           skinChart: 'Börsen-Chart',
           skinFeed: 'Social-Feed',
           skinReader: 'Artikel',
@@ -5772,11 +5841,6 @@
           relDoneSub: '2-Min.-Kontrast-Lösen abgeschlossen – der Beckenboden ist wieder auf Ruhetonus.',
           heroRelPill: '🌿 2 Min. Lösen',
           heroRelDone: '🌿 Gelöst ✓',
-          quickRandomPill: '⚡ Zufall (Stufe 7)',
-          overtrainHint: 'Viel Spannung heute – 2 Min. Kontrast-Lösen empfohlen.',
-          overtrainBtn: '🌿 Starten',
-          statRelLbl: '🌿 Kontrast-Lösen',
-          statRelVal: '{tot} gesamt · {day} heute',
           transferSectionTitle: 'Alltags-Transfer (Stehen & Gehen)',
           standCardTitle: 'Stehen (Aktuelle Stufe)',
           standCardDesc: 'Schwerkraft-Transfer mit deinem aktuellen Profil – Knie weich, Gesäß locker',
@@ -5795,11 +5859,9 @@
           walkHoldBadge: 'Gehen · 65 %',
           walkHoldCue: 'Im Schritt ~65 % anheben',
           walkRestCue: 'Im Gehen ganz lösen',
-          statPostureLbl: '🧍 Alltags-Transfer',
-          statPostureVal: '{stand}× Stehen · {walk}× Gehen',
           setWaNameLbl: 'Messenger-Kontakt',
-          setTeamsNameLbl: 'Team-Chat-Titel',
-          setReminderHead: 'Tägliche Erinnerungen (iOS Kalender)',
+          setTeamsNameLbl: 'Teams-Chat-Titel',
+          setReminderHead: 'Tägliche Erinnerungen',
           setReminderSub: 'Wähle bis zu 3 Uhrzeiten und exportiere unauffällige Kalender-Erinnerungen (.ics).',
           setExportIcsBtn: 'Kalender-Erinnerungen (.ics) laden…',
           soundSoft: 'Sanft',
@@ -5809,7 +5871,6 @@
           setVolumeLbl: 'Lautstärke',
           setTicksLbl: '3-2-1 Vor-Ticks',
           setTicksSub: 'Leise Ankündigung vor Phasenwechsel',
-          setAirpodsNoteHtml: '<strong>AirPods &amp; Sperrbildschirm:</strong> Die gesamte Session wird als echter HTML5-Audio-Stream erzeugt – funktioniert zuverlässig auf AirPods, bei gesperrtem Display und mit Play/Pause direkt am Kopfhörer.',
           setLightLbl: 'Seitenrand-Licht („Licht-Fahrstuhl“)',
           setLightSub: 'Lichtsäulen links & rechts zeigen die exakte Höhe (0–100 %)',
           lightOff: 'Aus',
@@ -5817,19 +5878,10 @@
           lightStrong: 'Kräftig',
           setVibLbl: 'Vibration',
           setVibSub: 'Haptisches Feedback (Android)',
-          iosVibNote: 'Hinweis zu iOS/Safari: Apple blockiert die Vibrations-API für Web-Apps. Der Licht-Fahrstuhl an den Seitenrändern zeigt dir am iPhone jede Stufe und Bewegungsrichtung direkt im Augenwinkel an.',
           setTestBtn: 'Ton & Licht-Fahrstuhl testen',
-          setBackupHead: 'Backup (iPhone Dateien-App)',
-          setBackupSub: 'Speichere deinen Fortschritt als echte .json-Datei direkt in „Dateien“ oder iCloud Drive.',
           setExportBtn: 'Datei speichern…',
           setImportBtn: 'Datei laden…',
-          vaultActive: 'Automatischer Doppel-Speicher (localStorage + IndexedDB mit 5 Snapshots) ist aktiv.',
-          vaultFallback: 'Lokaler Speicher aktiv (IndexedDB in dieser Umgebung nicht verfügbar).',
-          setPwaHead: 'Offline-Betrieb (PWA)',
-          pwaActive: 'Aktiv & Offline-bereit',
-          pwaInstalling: 'Wird aktiviert…',
-          pwaPreview: 'Nur über HTTPS-Hosting aktiv',
-          setUpdateCacheBtn: 'Cache aktualisieren',
+          setUpdateCacheBtn: 'App-Cache aktualisieren',
           swNoWorker: 'Kein aktiver Service Worker in dieser Umgebung.',
           swChecking: 'Suche nach Updates…',
           swUpToDate: 'Cache ist auf dem neuesten Stand.',
@@ -5854,6 +5906,7 @@
             '<li><strong>Vollständig lösen:</strong> Das bewusste Entspannen in den Pausen ist genauso wichtig wie die Anspannung, um Verspannungen zu vermeiden.</li>' +
             '<li><strong>Regelmäßigkeit schlägt Länge:</strong> 2–3 kurze Einheiten (2–4 Min.) pro Tag bringen deutlich mehr als seltene, lange Sitzungen.</li>' +
             '<li><strong>Transfer ins Stehen &amp; Gehen (ab Stufe 6):</strong> Sobald die Isolation im Sitzen sicher sitzt, verankern Einheiten gegen die Schwerkraft (Stehen) und im Schritt (Audio-Gehen) die Kontrolle im Alltag.</li>' +
+            '<li><strong>Ruhetag-Joker (bis zu 5):</strong> Alle 7 Tage in Folge mit erreichtem Tagesziel verdienst du automatisch 1 Joker (max. 5). Fällst du einmal aus (z. B. bei Krankheit oder auf Reisen), schützt 1 Joker deine Ziel-Serie automatisch und erscheint als 🛡 in der Statistik.</li>' +
             '</ul></div>' +
             '<div class="help-card"><h4>Realistischer Zeitplan: Was passiert wann?</h4>' +
             '<ul class="help-list">' +
@@ -5869,7 +5922,7 @@
             '<p>Kurze, strukturierte Intervall-Einheiten helfen dabei, den Atem zu beruhigen, Stress abzubauen und die Konzentration im Alltag zu schärfen.</p></div>' +
             '<div class="help-card"><h4>Empfohlener Rhythmus</h4>' +
             '<p>2–3 kompakte Einheiten pro Tag (je 2–4 Minuten) reichen aus, um eine stabile Routine aufzubauen.</p></div>',
-          setDataHead: 'Daten',
+          setDataHead: 'Backup & Daten',
           setRecalBtn: 'Einstufung / Trainingsplan neu wählen',
           setResetBtn: 'Trainingsdaten zurücksetzen',
           setResetConfirm: 'Wirklich alles löschen? (Erneut tippen)',
@@ -6001,7 +6054,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 54;
+      const APP_VERSION = 59;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6100,7 +6153,7 @@
           });
           const raw = bestRaw;
           if (!raw) {
-            const fresh = JSON.parse(JSON.stringify(defaultState));
+            const fresh = cloneStateSnapshot(defaultState);
             const navLang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.toLowerCase() : 'en';
             fresh.lang = navLang.startsWith('de') ? 'de' : 'en';
             return fresh;
@@ -6142,7 +6195,7 @@
           }
           return merged;
         } catch (e) {
-          return JSON.parse(JSON.stringify(defaultState));
+          return cloneStateSnapshot(defaultState);
         }
       }
 
@@ -6153,11 +6206,15 @@
          ========================================================= */
       const IDB_NAME = 'focus_timer_vault_v1';
       const IDB_STORE = 'state_store';
-      let vaultActive = false;
+      let vaultDbPromise = null;
 
       function openVaultDB() {
-        return new Promise((resolve, reject) => {
-          if (typeof indexedDB === 'undefined') return reject(new Error('No IDB'));
+        if (vaultDbPromise) return vaultDbPromise;
+        vaultDbPromise = new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') {
+            vaultDbPromise = null;
+            return reject(new Error('No IDB'));
+          }
           const req = indexedDB.open(IDB_NAME, 1);
           req.onupgradeneeded = () => {
             const db = req.result;
@@ -6165,9 +6222,18 @@
               db.createObjectStore(IDB_STORE);
             }
           };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
+          req.onsuccess = () => {
+            const db = req.result;
+            db.onclose = () => { vaultDbPromise = null; };
+            db.onversionchange = () => { try { db.close(); } catch (e) {} vaultDbPromise = null; };
+            resolve(db);
+          };
+          req.onerror = () => {
+            vaultDbPromise = null;
+            reject(req.error);
+          };
         });
+        return vaultDbPromise;
       }
 
       async function mirrorStateToVault(stateCopy) {
@@ -6188,8 +6254,6 @@
               store.put(snaps, 'snapshots');
             }
           };
-          vaultActive = true;
-          updateVaultStatusUI();
         } catch (e) {}
       }
 
@@ -6199,7 +6263,6 @@
             navigator.storage.persist().catch(() => {});
           }
           const db = await openVaultDB();
-          vaultActive = true;
           const tx = db.transaction(IDB_STORE, 'readonly');
           const store = tx.objectStore(IDB_STORE);
           const reqCur = store.get('current');
@@ -6244,28 +6307,36 @@
                   closeOnboarding();
                 }
               } else {
-                mirrorStateToVault(JSON.parse(JSON.stringify(appState)));
+                mirrorStateToVault(cloneStateSnapshot(appState));
               }
             } else {
-              mirrorStateToVault(JSON.parse(JSON.stringify(appState)));
+              mirrorStateToVault(cloneStateSnapshot(appState));
             }
-            updateVaultStatusUI();
-          };
+            };
         } catch (e) {
-          updateVaultStatusUI();
         }
       }
 
-      function updateVaultStatusUI() {
-        const el = document.getElementById('vault-status-note');
-        if (!el) return;
-        el.textContent = vaultActive ? t('vaultActive') : t('vaultFallback');
+
+      let storageWarnedOnce = false;
+      function cloneStateSnapshot(src) {
+        try {
+          if (typeof structuredClone === 'function') return structuredClone(src);
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(src));
       }
 
       function writeSyncMirrors(jsonStr) {
-        try { localStorage.setItem(STORAGE_KEY, jsonStr); } catch (e) {}
-        try { localStorage.setItem('focus_timer_state_mirror_v1', jsonStr); } catch (e) {}
+        let ok = false;
+        try { localStorage.setItem(STORAGE_KEY, jsonStr); ok = true; } catch (e) {}
+        try { localStorage.setItem('focus_timer_state_mirror_v1', jsonStr); ok = true; } catch (e) {}
         try { window.name = 'VORN_STATE:' + jsonStr; } catch (e) {}
+        if (!ok && !storageWarnedOnce) {
+          storageWarnedOnce = true;
+          showAppToast(getLang() === 'de'
+            ? 'Hinweis: Lokaler Speicher eingeschränkt – bitte gelegentlich ein Backup sichern.'
+            : 'Notice: Local storage limited — consider saving a backup file.', true);
+        }
       }
 
       function saveState() {
@@ -6273,7 +6344,7 @@
         const jsonStr = JSON.stringify(appState);
         writeSyncMirrors(jsonStr);
         try {
-          mirrorStateToVault(JSON.parse(jsonStr));
+          mirrorStateToVault(cloneStateSnapshot(appState));
         } catch (e) {}
       }
 
@@ -6305,7 +6376,7 @@
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         const keys = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0).sort();
-        if (!keys.length) return { streak: 0, jokers: 0, goalMetToday: false };
+        if (!keys.length) return { streak: 0, jokers: 0, goalMetToday: false, jokerUsedDates: {} };
 
         const firstParts = keys[0].split('-').map(Number);
         const start = new Date(firstParts[0], firstParts[1] - 1, firstParts[2]);
@@ -6315,6 +6386,7 @@
         let streak = 0;
         let jokers = 0;
         let daysTowardJoker = 0;
+        let jokerUsedDates = {};
 
         for (let d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
           const key = formatDateKey(d);
@@ -6325,20 +6397,22 @@
             streak += 1;
             daysTowardJoker += 1;
             if (daysTowardJoker >= 7) {
-              jokers = Math.min(2, jokers + 1);
+              jokers = Math.min(5, jokers + 1);
               daysTowardJoker = 0;
             }
           } else if (!isToday) {
             if (jokers > 0 && streak > 0) {
-              jokers -= 1; // Automatic Ruhetag-Joker absorbs 1 missed day
+              jokers -= 1; // Automatic Ruhetag-Joker absorbs 1 missed day (up to 5 stored)
+              jokerUsedDates[key] = true;
             } else {
               streak = 0;
               jokers = 0;
               daysTowardJoker = 0;
+              jokerUsedDates = {};
             }
           }
         }
-        return { streak, jokers, goalMetToday };
+        return { streak, jokers, goalMetToday, jokerUsedDates };
       }
 
       function getThisWeekActiveDays() {
@@ -6434,12 +6508,27 @@
           }
         ];
 
-        grid.innerHTML = badges.map((b) =>
-          '<div class="badge-card' + (b.earned ? ' earned' : '') + '">' +
+        grid.innerHTML = badges.map((b, idx) =>
+          '<div class="badge-card' + (b.earned ? ' earned' : '') + '" data-badge-idx="' + idx + '">' +
           '<div class="badge-icon-wrap" style="color:var(--primary);">' + b.svg + '</div>' +
-          '<div><div class="badge-title">' + b.title + '</div><div class="badge-desc">' + b.desc + '</div></div>' +
+          '<div class="badge-title">' + b.title + '</div>' +
           '</div>'
         ).join('');
+        const capEl = document.getElementById('badge-detail-caption');
+        if (capEl) {
+          const earnedCount = badges.filter((b) => b.earned).length;
+          capEl.textContent = isDe
+            ? (earnedCount + '/' + badges.length + ' freigeschaltet · Abzeichen antippen für Details')
+            : (earnedCount + '/' + badges.length + ' unlocked · Tap a badge for details');
+        }
+        grid.querySelectorAll('.badge-card').forEach((cardEl) => {
+          cardEl.addEventListener('click', () => {
+            const b = badges[Number(cardEl.dataset.badgeIdx)];
+            if (b && capEl) {
+              capEl.textContent = (b.earned ? '✓ ' : '🔒 ') + b.title + ': ' + b.desc;
+            }
+          });
+        });
       }
 
       function getMaintenanceLevel() {
@@ -6477,15 +6566,6 @@
         activeQuickLevelId = null;
         activeReleaseSession = false;
         activePostureSession = 'walk';
-        startWorkout();
-      }
-
-      function startQuickRandomSession() {
-        activeTrialLevelId = null;
-        activeQuickLevelId = null;
-        lastCompletedQuickLevelId = null;
-        activeReleaseSession = false;
-        activeQuickLevelId = 7;
         startWorkout();
       }
 
@@ -7552,13 +7632,12 @@
         const lang = getLang();
         document.documentElement.lang = lang;
         applyStaticTranslations();
-        updateVaultStatusUI();
         renderPwaStatus();
 
         document.title = 'Vorn';
         document.getElementById('hdr-kicker').textContent = t('kicker');
         document.getElementById('hdr-title').textContent = t('welcome');
-        document.getElementById('hdr-sub').textContent = t('sub');
+
         document.getElementById('btn-open-levels').textContent = t('programsBtn');
         document.getElementById('btn-open-goal').textContent = t('editGoal');
         document.getElementById('lbl-today-short').textContent = t('todayShort');
@@ -7722,7 +7801,7 @@
         document.getElementById('cont-val-total').textContent = totalInfo.activeDays;
         document.getElementById('cont-sub-total').textContent = t('nextTarget', { n: totalInfo.nextMilestone });
 
-        renderWeekChart();
+        renderWeekChart(streakInfo);
         renderNudgeBanners();
       }
 
@@ -7754,7 +7833,10 @@
         }
       }
 
-      function getDayGimmickHtml(count, hasRelease) {
+      function getDayGimmickHtml(count, hasRelease, isJokerDay) {
+        if (isJokerDay) {
+          return '<span>🛡</span>' + (hasRelease ? '<span>🌿</span>' : '');
+        }
         let icons = '';
         if (count >= 5) {
           icons += '<span>🍆</span>';
@@ -7769,7 +7851,7 @@
         return icons;
       }
 
-      function renderWeekChart() {
+      function renderWeekChart(precomputedStreakInfo) {
         const container = document.getElementById('week-chart');
         container.innerHTML = '';
         const dict = I18N[getLang()] || I18N.en;
@@ -7778,6 +7860,7 @@
         const today = new Date();
         const todayKey = formatDateKey(today);
         const maxVal = Math.max(appState.dailyGoal, 3);
+        const jokerUsedMap = ((precomputedStreakInfo || getGoalStreakWithJokers()).jokerUsedDates) || {};
         let selectedDateObj = today;
 
         for (let i = 6; i >= 0; i--) {
@@ -7786,6 +7869,7 @@
           const key = formatDateKey(d);
           const count = appState.history[key] || 0;
           const hasRelease = !!(appState.releaseHistory && appState.releaseHistory[key] > 0);
+          const isJokerDay = !!jokerUsedMap[key];
           const heightPct = count > 0 ? Math.max(16, Math.min(100, Math.round((count / maxVal) * 100))) : 0;
           const isSelected = key === selectedChartDateKey;
           if (isSelected) selectedDateObj = d;
@@ -7795,8 +7879,9 @@
             'day-col' +
             (key === todayKey ? ' today' : '') +
             (count >= appState.dailyGoal ? ' goal-met' : '') +
+            (isJokerDay ? ' joker-saved' : '') +
             (isSelected ? ' selected' : '');
-          const gim = getDayGimmickHtml(count, hasRelease);
+          const gim = getDayGimmickHtml(count, hasRelease, isJokerDay);
           col.innerHTML =
             '<div class="day-gimmick">' + gim + '</div>' +
             '<div class="day-bar-wrap"><div class="day-bar" style="height:' + heightPct + '%"></div></div>' +
@@ -7810,6 +7895,7 @@
 
         const selCount = appState.history[selectedChartDateKey] || 0;
         const selRelease = (appState.releaseHistory && appState.releaseHistory[selectedChartDateKey]) || 0;
+        const selIsJoker = !!jokerUsedMap[selectedChartDateKey];
         const dateFmt = getLang() === 'de'
           ? selectedDateObj.getDate() + '. ' + monthNames[selectedDateObj.getMonth()]
           : monthNames[selectedDateObj.getMonth()] + ' ' + selectedDateObj.getDate();
@@ -7817,11 +7903,12 @@
           ? t('todayLbl') + ' (' + dateFmt + ')'
           : dayNames[selectedDateObj.getDay()] + ', ' + dateFmt;
         const unitTxt = selCount === 1 ? t('unitOne') : t('unitMany', { n: selCount });
+        const jokerSuffix = selIsJoker ? (' · ' + t('jokerUsedDay')) : '';
         const relSuffix = selRelease > 0
           ? (' · 🌿 ' + (getLang() === 'de' ? (selRelease + '× gelöst') : (selRelease + '× release')))
           : '';
         document.getElementById('day-detail-caption').innerHTML =
-          '<span>' + labelPrefix + '</span><span>' + unitTxt + relSuffix + '</span>';
+          '<span>' + labelPrefix + '</span><span>' + unitTxt + jokerSuffix + relSuffix + '</span>';
       }
 
       /* =========================================================
@@ -7833,12 +7920,27 @@
         document.getElementById('start-dock').classList.toggle('hidden', anySheetOpen || playerOpen);
       }
 
+      let lockedScrollY = 0;
+      function syncBodyScrollLock() {
+        const anyOpen = document.querySelector('.sheet-backdrop.open') !== null;
+        if (anyOpen && !document.body.classList.contains('sheet-scroll-lock')) {
+          lockedScrollY = window.scrollY || window.pageYOffset || 0;
+          document.body.style.top = (-lockedScrollY) + 'px';
+          document.body.classList.add('sheet-scroll-lock');
+        } else if (!anyOpen && document.body.classList.contains('sheet-scroll-lock')) {
+          document.body.classList.remove('sheet-scroll-lock');
+          document.body.style.top = '';
+          window.scrollTo(0, lockedScrollY);
+        }
+      }
+
       function openSheet(id) {
         const el = document.getElementById(id);
         if (!el) return;
         const sheet = el.querySelector('.sheet');
         if (sheet) sheet.style.transform = '';
         el.classList.add('open');
+        syncBodyScrollLock();
         updateDockVisibility();
       }
 
@@ -7848,6 +7950,7 @@
         const sheet = el.querySelector('.sheet');
         if (sheet) sheet.style.transform = '';
         el.classList.remove('open');
+        syncBodyScrollLock();
         updateDockVisibility();
       }
 
@@ -7899,13 +8002,41 @@
         const groupEn = ['Foundation (50% Control)', 'Control (Elevator)', 'Stamina & Precision', 'Peak & Master'];
         const maxUnlocked = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId || 1);
 
+        const activeLvlId = Number(appState.selectedLevelId) || 1;
         groups.forEach((group, gIdx) => {
-          const heading = document.createElement('div');
-          heading.className = 'level-group-title';
-          heading.textContent = lang === 'de' ? group : groupEn[gIdx];
-          container.appendChild(heading);
+          const groupLevels = LEVELS.filter((l) => l.group === group);
+          const maxIdInGroup = Math.max(...groupLevels.map((l) => l.id));
+          const hasSelectedInGroup = appState.selectedMode === 'level' && groupLevels.some((l) => l.id === activeLvlId);
+          const isEarlierGroup = maxIdInGroup < activeLvlId && !hasSelectedInGroup && maxUnlocked > maxIdInGroup;
 
-          LEVELS.filter((l) => l.group === group).forEach((lvl) => {
+          const itemsWrap = document.createElement('div');
+          if (isEarlierGroup) itemsWrap.className = 'hidden';
+
+          if (isEarlierGroup) {
+            const toggleBtn = document.createElement('button');
+            toggleBtn.className = 'level-group-toggle';
+            const grpTitle = lang === 'de' ? group : groupEn[gIdx];
+            toggleBtn.innerHTML =
+              '<span>' + grpTitle + '</span>' +
+              '<span class="grp-check">' + (lang === 'de' ? '✓ Abgeschlossen ▾' : '✓ Completed ▾') + '</span>';
+            toggleBtn.addEventListener('click', () => {
+              const nowHidden = itemsWrap.classList.toggle('hidden');
+              const badge = toggleBtn.querySelector('.grp-check');
+              if (badge) {
+                badge.textContent = nowHidden
+                  ? (lang === 'de' ? '✓ Abgeschlossen ▾' : '✓ Completed ▾')
+                  : (lang === 'de' ? 'Einklappen ▴' : 'Collapse ▴');
+              }
+            });
+            container.appendChild(toggleBtn);
+          } else {
+            const heading = document.createElement('div');
+            heading.className = 'level-group-title';
+            heading.textContent = lang === 'de' ? group : groupEn[gIdx];
+            container.appendChild(heading);
+          }
+
+          groupLevels.forEach((lvl) => {
             const btn = document.createElement('button');
             const isLocked = lvl.id > maxUnlocked;
             const isSelected = !isLocked && appState.selectedMode === 'level' && appState.selectedLevelId === lvl.id;
@@ -7942,8 +8073,9 @@
               updateDashboard();
               closeSheet('sheet-levels');
             });
-            container.appendChild(btn);
+            itemsWrap.appendChild(btn);
           });
+          container.appendChild(itemsWrap);
         });
 
         const transferHead = document.createElement('div');
@@ -8044,34 +8176,28 @@
         document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.skin === curSkinPref);
         });
+        const chatInputsWrap = document.getElementById('stealth-chat-inputs');
+        if (chatInputsWrap) {
+          chatInputsWrap.classList.toggle('hidden', !['auto', 'teams', 'messenger'].includes(curSkinPref));
+        }
         const legEl = document.getElementById('stealth-skin-legend');
         if (legEl) {
           const isDe = getLang() === 'de';
           const resolvedNow = resolveStealthSkin();
-          const swipeHint = isDe
-            ? ' <strong>1:1-Wischen:</strong> Nach links = direkt tarnen, nach rechts = direkt zurück. Spontaner Skin-Wechsel jederzeit über <em>‹</em> oben links im Stealth-Modus.'
-            : ' <strong>1:1 Swipe:</strong> Swipe left = instant camouflage, swipe right = straight back. Switch skins anytime via top-left <em>‹</em> inside Stealth.';
-          const legends = {
-            auto: (isDe
-              ? '<strong>Smart Auto (Büro / Freizeit):</strong> Mo–Fr 08–18 Uhr automatisch <em>Team-Chat</em>, abends &amp; am Wochenende <em>Messenger</em> (aktuell: <em>' + (resolvedNow === 'teams' ? 'Team-Chat' : 'Messenger') + '</em>). Live-Instruktionen kommen als natürliche Chat-Nachrichten.'
-              : '<strong>Smart Auto (Work / Leisure):</strong> Mon–Fri 08:00–18:00 opens <em>Team Chat</em>, evenings &amp; weekends open <em>Messenger</em> (active now: <em>' + (resolvedNow === 'teams' ? 'Team Chat' : 'Messenger') + '</em>). Live cues arrive as natural incoming messages.') + swipeHint,
-            messenger: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶</em> oben rechts, das <em>Mikrofon</em> oder die Sprachnachricht. <strong>Live-Chat:</strong> Jede Aktion erscheint als natürliche eingehende Nachricht mit fetter Prozentzahl; <em>schreibt…</em> kündigt den nächsten Wechsel an.'
-              : '<strong>Start/Pause:</strong> Tap <em>▶</em> top-right, the <em>Mic</em>, or the voice bar. <strong>Live Chat:</strong> Each cue arrives as a natural incoming message with bold percentage; <em>typing…</em> previews the next switch.') + swipeHint,
-            teams: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶</em> oben rechts, das <em>Mikrofon</em> oder die Audio-Notiz. <strong>Live-Chat:</strong> Kollegen senden jede Phase als getarntes Projekt-Update mit fetter Prozentzahl; <em>schreibt…</em> kündigt Wechsel an.'
-              : '<strong>Start/Pause:</strong> Tap <em>▶</em> top-right, the <em>Mic</em>, or the audio bar. <strong>Live Chat:</strong> Teammates send each cue as a natural project update with bold percentage; <em>typing…</em> previews transitions.') + swipeHint,
-            chart: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf <em>LIVE</em> oder <em>1T</em> (<em>MAX</em> stoppt bei Pause). <strong>Chiffre:</strong> Delta = Stufe (+0,25 % bis +1,00 %), <em>Nächster Tick</em> = Countdown.'
-              : '<strong>Start/Pause:</strong> Tap <em>LIVE</em> or <em>1D</em> (<em>MAX</em> resets when paused). <strong>Cipher:</strong> Delta = exact stage (+0.25% to +1.00%), <em>Next Tick</em> = countdown.') + swipeHint,
-            feed: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf ein <em>Lesezeichen</em>. <strong>Chiffre:</strong> 5 Story-Balken oben &amp; Karussell-Punkte = Stufe, Herz = schnelle Pulse, Badge oben = Countdown.'
-              : '<strong>Start/Pause:</strong> Tap any <em>Bookmark</em> icon. <strong>Cipher:</strong> Pinned 5-bar story header &amp; carousel dots = stage, heart = fast pulses, top badge = countdown.') + swipeHint,
-            reader: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶ Lesezeit</em> oder <em>Lesezeichen</em> unten rechts. <strong>Chiffre:</strong> Randbalken + 5 Punkte &amp; % unten = Spannung, <em>§ X</em> = Countdown.'
-              : '<strong>Start/Pause:</strong> Tap <em>▶ read time</em> or bottom-right <em>Bookmark</em>. <strong>Cipher:</strong> Margin rails + 5 bottom dots &amp; % = tension, <em>§ X</em> = countdown.') + swipeHint
+          const skinInfo = {
+            auto: isDe
+              ? 'Mo–Fr 8–18 Uhr <em>Teams-Chat</em>, sonst <em>Messenger</em> (jetzt: ' + (resolvedNow === 'teams' ? 'Teams-Chat' : 'Messenger') + ').'
+              : 'Mon–Fri 8am–6pm <em>Teams Chat</em>, otherwise <em>Messenger</em> (now: ' + (resolvedNow === 'teams' ? 'Teams Chat' : 'Messenger') + ').',
+            teams: isDe ? 'Phasen erscheinen als getarnte Projekt-Nachrichten.' : 'Phases appear as disguised project updates.',
+            messenger: isDe ? 'Phasen erscheinen als eingehende Chat-Nachrichten.' : 'Phases appear as incoming chat messages.',
+            feed: isDe ? 'Story-Balken &amp; Punkte zeigen die Spannungsstufe.' : 'Story bars &amp; dots indicate tension stage.',
+            reader: isDe ? 'Randbalken &amp; Lesefortschritt zeigen die Spannung.' : 'Margin rails &amp; reading progress show tension.',
+            chart: isDe ? 'Kursverlauf &amp; Delta (+0,25 %–+1,00 %) zeigen die Stufe.' : 'Chart line &amp; delta (+0.25%–+1.00%) show stage.'
           };
-          legEl.innerHTML = legends[curSkinPref] || legends.auto;
+          const ctrlLine = isDe
+            ? '<strong>Steuerung:</strong> Start/Pause über <em>▶</em> · Wischen: links = tarnen, rechts = zurück · <em>‹</em> = Skin wechseln.'
+            : '<strong>Controls:</strong> Start/Pause via <em>▶</em> · Swipe: left = disguise, right = back · <em>‹</em> = switch skin.';
+          legEl.innerHTML = (skinInfo[curSkinPref] || skinInfo.auto) + '<br>' + ctrlLine;
         }
         document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.sound === appState.soundProfile);
@@ -8082,7 +8208,8 @@
         document.getElementById('rng-volume').value = appState.volume;
         document.getElementById('chk-ticks').checked = appState.countdownTicks !== false;
         document.getElementById('chk-vibrate').checked = !!appState.vibrate;
-        document.getElementById('ios-vib-note').classList.toggle('hidden', isVibrationSupported());
+        const vibRow = document.getElementById('row-vibration');
+        if (vibRow) vibRow.classList.toggle('hidden', !isVibrationSupported());
         document.getElementById('backup-msg').classList.add('hidden');
         renderPwaStatus();
         resetStep = false;
@@ -8104,7 +8231,7 @@
           if (inp) inp.value = remTimes[idx] || '';
         });
         const verEl = document.getElementById('app-version-footer');
-        if (verEl) verEl.textContent = 'Vorn v' + APP_VERSION + ' · Offline PWA';
+        if (verEl) verEl.textContent = 'Vorn v' + APP_VERSION;
       }
 
       function renderHelpSheet() {
@@ -8316,16 +8443,46 @@
         return best;
       }
 
-      function renderStatsSheet() {
-        const todayCount = appState.history[getTodayKey()] || 0;
-        document.getElementById('stat-total-sessions').textContent = appState.totalSessions;
-        document.getElementById('stat-today-sessions').textContent = todayCount;
+      let selectedHeatmapDateKey = null;
 
-        // 28-day average & 12-week heatmap (Mon-Sun columns)
+      function updateHeatmapDetailBar(dateKey, todayKey) {
+        const bar = document.getElementById('hm-detail-bar');
+        if (!bar) return;
+        const isDe = getLang() === 'de';
+        const dict = I18N[getLang()] || I18N.en;
+        const parts = dateKey.split('-').map(Number);
+        const dObj = new Date(parts[0], parts[1] - 1, parts[2]);
+        const dateFmt = isDe
+          ? (dObj.getDate() + '. ' + dict.monthNames[dObj.getMonth()])
+          : (dict.monthNames[dObj.getMonth()] + ' ' + dObj.getDate());
+        const prefix = dateKey === todayKey
+          ? (t('todayLbl') + ' (' + dateFmt + ')')
+          : (dict.dayNames[dObj.getDay()] + ', ' + dateFmt);
+        const count = appState.history[dateKey] || 0;
+        const rel = (appState.releaseHistory && appState.releaseHistory[dateKey]) || 0;
+        const jokerMap = (getGoalStreakWithJokers().jokerUsedDates) || {};
+        const isJoker = !!jokerMap[dateKey];
+        const unitTxt = count === 1 ? t('unitOne') : t('unitMany', { n: count });
+        const jokerTxt = isJoker ? (' · ' + t('jokerUsedDay')) : '';
+        const relTxt = rel > 0 ? (' · 🌿 ' + rel + '×') : '';
+        bar.innerHTML = '<span>' + prefix + '</span><span>' + unitTxt + jokerTxt + relTxt + '</span>';
+      }
+
+      function renderStatsSheet() {
+        const isDe = getLang() === 'de';
+        const dict = I18N[getLang()] || I18N.en;
+        document.getElementById('stat-total-sessions').textContent = appState.totalSessions;
+
         const hmGrid = document.getElementById('heatmap-grid');
+        const monthsRow = document.getElementById('hm-months-row');
+        const weekdaysCol = document.getElementById('hm-weekdays');
         hmGrid.innerHTML = '';
+
         const today = new Date();
         today.setHours(0, 0, 0, 0);
+        const todayKey = formatDateKey(today);
+        if (!selectedHeatmapDateKey) selectedHeatmapDateKey = todayKey;
+
         let sum28 = 0;
         for (let i = 0; i < 28; i++) {
           const d = new Date(today);
@@ -8340,49 +8497,71 @@
         const startMonday = new Date(thisMonday);
         startMonday.setDate(thisMonday.getDate() - 11 * 7);
 
+        if (weekdaysCol) {
+          const wdLabels = isDe ? ['Mo', '', 'Mi', '', 'Fr', '', 'So'] : ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'];
+          weekdaysCol.innerHTML = wdLabels.map((lbl) => '<span>' + lbl + '</span>').join('');
+        }
+
+        const hmJokerMap = (getGoalStreakWithJokers().jokerUsedDates) || {};
+        let monthHeadersHtml = '<span></span>';
+        let lastMonthIdx = -1;
+
         for (let wIdx = 0; wIdx < 12; wIdx++) {
+          const weekMon = new Date(startMonday);
+          weekMon.setDate(startMonday.getDate() + wIdx * 7);
+          const mIdx = weekMon.getMonth();
+          if (mIdx !== lastMonthIdx && wIdx < 11) {
+            monthHeadersHtml += '<span class="hm-month-lbl">' + dict.monthNames[mIdx].replace('.', '') + '</span>';
+            lastMonthIdx = mIdx;
+          } else {
+            monthHeadersHtml += '<span></span>';
+          }
+
           const col = document.createElement('div');
           col.className = 'hm-col';
           for (let rIdx = 0; rIdx < 7; rIdx++) {
             const cellDate = new Date(startMonday);
             cellDate.setDate(startMonday.getDate() + wIdx * 7 + rIdx);
+            const cKey = formatDateKey(cellDate);
             const cell = document.createElement('div');
             if (cellDate > today) {
               cell.className = 'hm-cell future';
             } else {
-              const c = appState.history[formatDateKey(cellDate)] || 0;
+              const c = appState.history[cKey] || 0;
+              const isJokerCell = !!hmJokerMap[cKey];
               const lvl = c === 0 ? '' : (c === 1 ? ' lvl-1' : (c === 2 ? ' lvl-2' : ' lvl-3'));
-              cell.className = 'hm-cell' + lvl;
+              cell.className =
+                'hm-cell' + lvl +
+                (isJokerCell ? ' is-joker' : '') +
+                (cKey === todayKey ? ' is-today' : '') +
+                (cKey === selectedHeatmapDateKey ? ' is-selected' : '');
+              cell.addEventListener('click', () => {
+                selectedHeatmapDateKey = cKey;
+                hmGrid.querySelectorAll('.hm-cell.is-selected').forEach((el) => el.classList.remove('is-selected'));
+                cell.classList.add('is-selected');
+                updateHeatmapDetailBar(cKey, todayKey);
+              });
             }
             col.appendChild(cell);
           }
           hmGrid.appendChild(col);
         }
+        if (monthsRow) monthsRow.innerHTML = monthHeadersHtml;
+        updateHeatmapDetailBar(selectedHeatmapDateKey, todayKey);
 
-        document.getElementById('stat-avg-week').textContent = getLang() === 'de' ? (sum28 / 28).toFixed(1).replace('.', ',') : (sum28 / 28).toFixed(1);
+        document.getElementById('stat-avg-week').textContent = isDe ? (sum28 / 28).toFixed(1).replace('.', ',') : (sum28 / 28).toFixed(1);
         document.getElementById('stat-best-streak').textContent = getBestStreak(1);
-        const relToday = (appState.releaseHistory && appState.releaseHistory[getTodayKey()]) || 0;
-        const relLblEl = document.getElementById('stat-release-lbl');
-        const relValEl = document.getElementById('stat-release-val');
-        if (relLblEl) relLblEl.textContent = t('statRelLbl');
-        if (relValEl) relValEl.textContent = t('statRelVal', { tot: appState.totalReleases || 0, day: relToday });
+
         const pc = appState.postureCounts || { sit: 0, stand: 0, walk: 0 };
-        const postLblEl = document.getElementById('stat-posture-lbl');
-        const postValEl = document.getElementById('stat-posture-val');
-        if (postLblEl) postLblEl.textContent = t('statPostureLbl');
-        if (postValEl) postValEl.textContent = t('statPostureVal', { stand: pc.stand || 0, walk: pc.walk || 0 });
+        const combEl = document.getElementById('stat-combined-val');
+        if (combEl) {
+          combEl.textContent = isDe
+            ? ('🌿 ' + (appState.totalReleases || 0) + '× Lösen · 🧍 ' + (pc.stand || 0) + '× Stehen · 🚶 ' + (pc.walk || 0) + '× Gehen')
+            : ('🌿 ' + (appState.totalReleases || 0) + ' Release · 🧍 ' + (pc.stand || 0) + ' Stand · 🚶 ' + (pc.walk || 0) + ' Walk');
+        }
         document.getElementById('lbl-badges-heading').textContent = t('badgesHeading');
         document.getElementById('lbl-heatmap-heading').textContent = t('heatmapHeading');
         renderBadgesGrid();
-
-        const w = getBaseProgramWorkout();
-        const durUnit = getLang() === 'de' ? ' Min.' : ' min';
-        document.getElementById('stat-active-spec').innerHTML = t('statSpecFull', {
-          title: w.title,
-          d: w.downSec || 0,
-          tag: w.tagline,
-          pulses: w.pulses > 0 ? t('statSpecPulses', { p: w.pulses }) : '.'
-        });
       }
 
       /* =========================================================
@@ -8529,24 +8708,38 @@
         return currentLvl;
       }
 
+      const playerDom = {};
+      function getPlayerDom() {
+        if (!playerDom.ready) {
+          playerDom.trackGroup = document.getElementById('curve-track-group');
+          playerDom.trackFut = document.getElementById('curve-track-future');
+          playerDom.markersTrack = document.getElementById('curve-markers-track');
+          playerDom.dotEl = document.getElementById('curve-dot');
+          playerDom.cursorEl = document.getElementById('curve-cursor');
+          playerDom.ringFg = document.getElementById('ring-fg');
+          playerDom.phaseTimer = document.getElementById('phase-timer');
+          playerDom.overallFill = document.getElementById('overall-fill');
+          playerDom.overallPctLbl = document.getElementById('overall-pct-lbl');
+          playerDom.remainingTotal = document.getElementById('player-remaining-total');
+          playerDom.ready = true;
+        }
+        return playerDom;
+      }
+
       function updateGraphScroll(elapsedTotalMs, step, stepElapsed, activeColor) {
+        const dom = getPlayerDom();
         const shiftPx = -(elapsedTotalMs / 1000) * GRAPH_PX_PER_SEC;
         const shiftStr = 'translate3d(' + shiftPx.toFixed(2) + 'px, 0px, 0px)';
-        const trackGroup = document.getElementById('curve-track-group');
-        const trackFut = document.getElementById('curve-track-future');
-        const markersTrack = document.getElementById('curve-markers-track');
-        if (trackGroup) trackGroup.style.transform = shiftStr;
-        if (trackFut) trackFut.style.transform = shiftStr;
-        if (markersTrack) markersTrack.style.transform = shiftStr;
+        if (dom.trackGroup) dom.trackGroup.style.transform = shiftStr;
+        if (dom.trackFut) dom.trackFut.style.transform = shiftStr;
+        if (dom.markersTrack) dom.markersTrack.style.transform = shiftStr;
 
         const currentLvl = getInterpolatedLevel(step, stepElapsed);
-        const dotEl = document.getElementById('curve-dot');
-        const cursorEl = document.getElementById('curve-cursor');
-        if (dotEl) {
-          dotEl.setAttribute('cy', levelToY(currentLvl).toFixed(1));
-          dotEl.setAttribute('fill', activeColor);
+        if (dom.dotEl) {
+          dom.dotEl.setAttribute('cy', levelToY(currentLvl).toFixed(1));
+          dom.dotEl.setAttribute('fill', activeColor);
         }
-        if (cursorEl) cursorEl.setAttribute('stroke', activeColor);
+        if (dom.cursorEl) dom.cursorEl.setAttribute('stroke', activeColor);
 
         // Smoothly glide side-rail light elevator along with wave ramps
         if (step.ramp && appState.lightMode !== 'off') {
@@ -8748,7 +8941,8 @@
         document.getElementById('player-step-info').textContent = step.meta;
         document.getElementById('phase-label').textContent = step.label;
         document.getElementById('phase-label').style.color = color;
-        document.getElementById('core-intensity').textContent = step.coreBadge || '';
+        const rawBadge = step.coreBadge || '';
+        document.getElementById('core-intensity').textContent = (rawBadge === step.label) ? '' : rawBadge;
         document.getElementById('player-cue').textContent = step.cue;
         document.getElementById('ring-fg').style.stroke = color;
 
@@ -8884,8 +9078,9 @@
           const offset = progress <= 0.0001
             ? 0
             : (progress >= 0.9995 ? RING_CIRCUMFERENCE : (2 - progress) * RING_CIRCUMFERENCE);
-          document.getElementById('ring-fg').style.strokeDashoffset = offset.toFixed(2);
-          document.getElementById('phase-timer').textContent = remainingSec;
+          const dom = getPlayerDom();
+          if (dom.ringFg) dom.ringFg.style.strokeDashoffset = offset.toFixed(2);
+          if (dom.phaseTimer) dom.phaseTimer.textContent = remainingSec;
           if (remainingSec !== lastNextUpSec) {
             const nuSecEl = document.getElementById('nu-sec');
             if (nuSecEl) nuSecEl.textContent = t('nextInSec', { s: remainingSec });
@@ -8893,12 +9088,13 @@
           }
         }
 
+        const domAll = getPlayerDom();
         const remainingTotalSec = Math.ceil(Math.max(0, totalWorkoutMs - elapsedTotalMs) / 1000);
         const overallPct = Math.min(100, (elapsedTotalMs / Math.max(1, totalWorkoutMs)) * 100);
 
-        document.getElementById('overall-fill').style.width = overallPct.toFixed(1) + '%';
-        document.getElementById('overall-pct-lbl').textContent = Math.round(overallPct) + ' %';
-        document.getElementById('player-remaining-total').textContent = t('remaining') + ': ' + formatMinutes(remainingTotalSec);
+        if (domAll.overallFill) domAll.overallFill.style.width = overallPct.toFixed(1) + '%';
+        if (domAll.overallPctLbl) domAll.overallPctLbl.textContent = Math.round(overallPct) + ' %';
+        if (domAll.remainingTotal) domAll.remainingTotal.textContent = t('remaining') + ': ' + formatMinutes(remainingTotalSec);
 
         updateGraphScroll(elapsedTotalMs, cur, stepElapsedMs, getPhaseColor(cur.type));
         updateStealthLiveFrame(elapsedTotalMs, cur, stepElapsedMs, remainingSec, overallPct);
@@ -9282,17 +9478,31 @@
           try {
             const data = JSON.parse(String(reader.result || ''));
             if (!data || typeof data.history !== 'object') throw new Error('Invalid');
-            appState.totalSessions = Number(data.totalSessions) || 0;
-            appState.totalReleases = Number(data.totalReleases) || 0;
-            appState.levelCompletions = data.levelCompletions || {};
-            appState.levelPostureCompletions = data.levelPostureCompletions || {};
-            appState.postureCounts = Object.assign({ sit: 0, stand: 0, walk: 0 }, data.postureCounts || {});
-            appState.history = data.history || {};
-            appState.releaseHistory = data.releaseHistory || {};
-            if (data.dailyGoal) appState.dailyGoal = Number(data.dailyGoal);
+            const sanitizeCountMap = (obj) => {
+              const out = {};
+              if (obj && typeof obj === 'object') {
+                Object.keys(obj).forEach((k) => {
+                  const v = Math.max(0, Math.round(Number(obj[k]) || 0));
+                  if (v > 0) out[k] = v;
+                });
+              }
+              return out;
+            };
+            appState.totalSessions = Math.max(0, Math.round(Number(data.totalSessions) || 0));
+            appState.totalReleases = Math.max(0, Math.round(Number(data.totalReleases) || 0));
+            appState.levelCompletions = sanitizeCountMap(data.levelCompletions);
+            appState.levelPostureCompletions = sanitizeCountMap(data.levelPostureCompletions);
+            appState.postureCounts = {
+              sit: Math.max(0, Math.round(Number(data.postureCounts && data.postureCounts.sit) || 0)),
+              stand: Math.max(0, Math.round(Number(data.postureCounts && data.postureCounts.stand) || 0)),
+              walk: Math.max(0, Math.round(Number(data.postureCounts && data.postureCounts.walk) || 0))
+            };
+            appState.history = sanitizeCountMap(data.history);
+            appState.releaseHistory = sanitizeCountMap(data.releaseHistory);
+            if (data.dailyGoal) appState.dailyGoal = Math.max(1, Math.min(6, Math.round(Number(data.dailyGoal) || 3)));
             if (data.selectedMode) appState.selectedMode = data.selectedMode === 'release' ? 'level' : data.selectedMode;
-            if (data.selectedLevelId) appState.selectedLevelId = Number(data.selectedLevelId);
-            if (data.unlockedLevelId) appState.unlockedLevelId = Number(data.unlockedLevelId);
+            if (data.selectedLevelId) appState.selectedLevelId = Math.max(1, Math.min(LEVELS.length, Math.round(Number(data.selectedLevelId) || 1)));
+            if (data.unlockedLevelId) appState.unlockedLevelId = Math.max(1, Math.min(LEVELS.length, Math.round(Number(data.unlockedLevelId) || 1)));
             if (data.lang) appState.lang = data.lang;
             if (data.customWorkout) {
               appState.customWorkout = Object.assign({}, appState.customWorkout, data.customWorkout);
@@ -9308,7 +9518,7 @@
               if (typeof s.stealthWaName === 'string') appState.stealthWaName = s.stealthWaName;
               if (typeof s.stealthTeamsName === 'string') appState.stealthTeamsName = s.stealthTeamsName;
               if (s.soundProfile) appState.soundProfile = s.soundProfile;
-              if (s.volume !== undefined) appState.volume = Number(s.volume);
+              if (s.volume !== undefined) appState.volume = Math.max(0.1, Math.min(1, Number(s.volume) || 0.6));
               if (s.countdownTicks !== undefined) appState.countdownTicks = !!s.countdownTicks;
               if (s.lightMode) appState.lightMode = normalizeLightMode(s.lightMode);
               if (s.vibrate !== undefined) appState.vibrate = !!s.vibrate;
@@ -9350,28 +9560,6 @@
         const online = navigator.onLine;
         const chip = document.getElementById('offline-chip');
         if (chip) chip.classList.toggle('hidden', online);
-
-        const netEl = document.getElementById('net-status');
-        if (netEl) {
-          netEl.textContent = online ? 'Online' : 'Offline';
-          netEl.style.color = online ? 'var(--primary)' : 'var(--phase-pulse)';
-          netEl.style.backgroundColor = online ? 'var(--primary-tint)' : 'var(--phase-pulse-bg)';
-        }
-
-        const dot = document.getElementById('pwa-dot');
-        const st = document.getElementById('pwa-status');
-        if (!dot || !st) return;
-
-        dot.classList.remove('active', 'warn');
-        if (swState === 'active') {
-          dot.classList.add('active');
-          st.textContent = t('pwaActive');
-        } else if (swState === 'installing') {
-          dot.classList.add('warn');
-          st.textContent = t('pwaInstalling');
-        } else {
-          st.textContent = t('pwaPreview');
-        }
       }
 
       async function registerServiceWorker() {
@@ -10810,6 +10998,14 @@
         });
         document.getElementById('btn-dash-stand').addEventListener('click', startStandSession);
         document.getElementById('btn-dash-walk').addEventListener('click', startWalkSession);
+        const streakBoxEl = document.getElementById('cont-box-streak');
+        if (streakBoxEl) {
+          streakBoxEl.style.cursor = 'pointer';
+          streakBoxEl.addEventListener('click', () => {
+            const info = getGoalStreakWithJokers();
+            showAppToast(t('jokerToastInfo', { n: info.jokers }), false);
+          });
+        }
         document.querySelectorAll('#lang-profile-group .pill-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
             appState.lang = btn.dataset.lang === 'de' ? 'de' : 'en';
@@ -10886,6 +11082,11 @@
           bd.addEventListener('click', (e) => {
             if (e.target === bd) closeSheet(bd.id);
           });
+          bd.addEventListener('touchmove', (e) => {
+            if (!e.target.closest('.sheet-body')) {
+              e.preventDefault();
+            }
+          }, { passive: false });
         });
 
         const switchLevelTab = (tabName) => {
