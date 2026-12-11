@@ -749,9 +749,10 @@
 
     /* Level List */
     .level-group-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 14px 2px 8px; }
-    .level-item { width: 100%; text-align: left; background-color: var(--surface-soft); border: 1.5px solid transparent; border-radius: 16px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--text-main); }
+    .level-item { width: 100%; text-align: left; background-color: var(--surface-soft); border: 1.5px solid transparent; border-radius: 16px; padding: 12px 13px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--text-main); }
     .level-item.selected { background-color: var(--primary-tint); border-color: var(--primary); }
-    .level-name { font-size: 15px; font-weight: 750; margin-bottom: 3px; }
+    .level-name { font-size: 14px; font-weight: 750; line-height: 1.28; margin-bottom: 3px; text-wrap: balance; }
+    .level-paren { white-space: nowrap; }
     .level-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
     .level-right-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
     .level-dur { font-size: 11.5px; font-weight: 700; color: var(--primary); background-color: var(--surface); padding: 4px 8px; border-radius: 999px; }
@@ -777,6 +778,11 @@
     .btn-primary-full { width: 100%; height: 50px; border-radius: 15px; border: none; background-color: var(--primary); color: #FFFFFF; font-size: 15px; font-weight: 750; cursor: pointer; }
     .btn-secondary-full { width: 100%; height: 46px; border-radius: 14px; border: 1px solid var(--border); background-color: var(--surface-soft); color: var(--text-main); font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-danger-full { width: 100%; height: 46px; border-radius: 14px; border: 1px solid rgba(217, 107, 82, 0.35); background-color: var(--phase-pulse-bg); color: var(--phase-pulse); font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .onb-secondary-links { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .settings-subtle-row { display: flex; justify-content: center; padding: 10px 0 2px; }
+    .subtle-text-link { border: none; background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 650; padding: 6px 4px; cursor: pointer; text-decoration: none; }
+    .subtle-text-link:active { opacity: 0.7; }
+    .subtle-sep { color: var(--text-muted); opacity: 0.4; font-size: 12px; }
 
     /* Settings — Grouped Cards & Clean Hierarchy */
     .setting-group-label {
@@ -3913,7 +3919,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v60</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v61</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4273,8 +4279,11 @@
       </div>
 
       <button class="btn-primary-full" id="btn-onb-finish">Start Training Plan</button>
-      <button class="btn-secondary-full" id="btn-onb-import">Load Backup from Files…</button>
-      <button class="btn-secondary-full" id="btn-onb-skip">Skip</button>
+      <div class="onb-secondary-links">
+        <button class="subtle-text-link" id="btn-onb-import">Load Backup from Files…</button>
+        <span class="subtle-sep" aria-hidden="true">·</span>
+        <button class="subtle-text-link" id="btn-onb-skip">Skip</button>
+      </div>
     </div>
   </div>
 
@@ -4509,19 +4518,19 @@
         <div class="setting-group-label"><span data-i18n="setDataHead">Backup &amp; Data</span></div>
         <div class="setting-group-card">
           <div class="backup-row" style="margin-top:0;">
-            <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file" data-i18n="setExportBtn">Save File…</button>
-            <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file" data-i18n="setImportBtn">Load File…</button>
+            <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file" data-i18n="setExportBtn">Save Backup…</button>
+            <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file" data-i18n="setImportBtn">Load Backup…</button>
           </div>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
           <div class="info-note hidden" id="backup-msg"></div>
 
-          <button class="btn-secondary-full" id="btn-update-cache" data-i18n="setUpdateCacheBtn">Refresh App Cache</button>
+          <div class="settings-subtle-row"><button class="subtle-text-link" id="btn-update-cache" data-i18n="setUpdateCacheBtn">Refresh App Cache</button></div>
           <div class="info-note hidden" id="sw-update-msg"></div>
           <button class="btn-danger-full" id="btn-reset" data-i18n="setResetBtn">Reset Training Data</button>
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v60</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v61</div>
       </div>
     </div>
   </div>
@@ -5290,7 +5299,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v60',
+          updateTitle: 'Updated to v61',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5354,7 +5363,7 @@
           hmLess: 'Less',
           hmMore: 'More',
           trialTag: 'Trial Run',
-          lockedHint: 'Locked · Tap for Trial Run',
+          lockedHint: 'Locked · Trial available',
           carbonLocked: '24K Carbon 🔒',
           carbonUnlocked: '24K Carbon',
           // Tabs & Maintenance
@@ -5551,8 +5560,8 @@
           setTestBtn: 'Test Audio & Light Elevator',
           setTestLink: 'Test ›',
           editPlanLink: 'Change ›',
-          setExportBtn: 'Save File…',
-          setImportBtn: 'Load File…',
+          setExportBtn: 'Save Backup…',
+          setImportBtn: 'Load Backup…',
           setUpdateCacheBtn: 'Refresh App Cache',
           swNoWorker: 'No active Service Worker in this environment.',
           swChecking: 'Checking for updates…',
@@ -5710,7 +5719,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v60 aktualisiert',
+          updateTitle: 'Auf v61 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5774,7 +5783,7 @@
           hmLess: 'Weniger',
           hmMore: 'Mehr',
           trialTag: 'Probelauf',
-          lockedHint: 'Gesperrt · Tippen für Probelauf',
+          lockedHint: 'Gesperrt · Probelauf möglich',
           carbonLocked: '24K Carbon 🔒',
           carbonUnlocked: '24K Carbon',
           // Tabs & Maintenance
@@ -5971,8 +5980,8 @@
           setTestBtn: 'Ton & Licht-Fahrstuhl testen',
           setTestLink: 'Testen ›',
           editPlanLink: 'Ändern ›',
-          setExportBtn: 'Datei speichern…',
-          setImportBtn: 'Datei laden…',
+          setExportBtn: 'Back-up speichern…',
+          setImportBtn: 'Back-up laden…',
           setUpdateCacheBtn: 'App-Cache aktualisieren',
           swNoWorker: 'Kein aktiver Service Worker in dieser Umgebung.',
           swChecking: 'Suche nach Updates…',
@@ -6146,7 +6155,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 60;
+      const APP_VERSION = 61;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6793,16 +6802,42 @@
         return '<svg width="40" height="18" viewBox="0 0 40 18" fill="none"><path d="' + pathD + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       }
 
-      function pickRandomSequence(levelsArr, count) {
-        const seq = [];
-        let prev = 0;
-        for (let i = 0; i < count; i++) {
-          const candidates = levelsArr.filter((v) => v !== prev);
-          const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-          seq.push(chosen);
-          prev = chosen;
+      function pickRandomSequence(levelsArr, count, pattern) {
+        const weightMap = pattern === 'random5'
+          ? { 20: 1, 40: 1.5, 60: 2.5, 80: 4, 100: 5 }
+          : (pattern === 'random4' ? { 25: 1, 50: 2, 75: 3.5, 100: 4 } : null);
+
+        const drawWeighted = (candidates) => {
+          if (!weightMap) return candidates[Math.floor(Math.random() * candidates.length)];
+          const totalW = candidates.reduce((acc, v) => acc + (weightMap[v] || 1), 0);
+          let r = Math.random() * totalW;
+          for (let k = 0; k < candidates.length; k++) {
+            r -= (weightMap[candidates[k]] || 1);
+            if (r <= 0) return candidates[k];
+          }
+          return candidates[candidates.length - 1];
+        };
+
+        const meetsRequirements = (seq) => {
+          if (!seq.includes(100)) return false;
+          if (pattern === 'random5' && seq.filter((v) => v >= 80).length < 2) return false;
+          return true;
+        };
+
+        for (let attempt = 0; attempt < 24; attempt++) {
+          const seq = [];
+          let prev = 0;
+          for (let i = 0; i < count; i++) {
+            const candidates = levelsArr.filter((v) => v !== prev);
+            const chosen = drawWeighted(candidates);
+            seq.push(chosen);
+            prev = chosen;
+          }
+          if (meetsRequirements(seq)) return seq;
         }
-        return seq;
+
+        // Deterministic high-load fallback if random attempts ever miss
+        return pattern === 'random5' ? [60, 100, 40, 80] : [50, 100, 75, 25];
       }
 
       function buildWorkoutSteps(w, deterministic) {
@@ -7026,7 +7061,7 @@
               const stopsCount = 4;
               const seq = deterministic
                 ? (pattern === 'random4' ? [50, 100, 25, 75] : [40, 80, 20, 100])
-                : pickRandomSequence(pool, stopsCount);
+                : pickRandomSequence(pool, stopsCount, pattern);
               const stopMs = Math.max(2, Math.round(w.contractSec / stopsCount)) * 1000;
               let prevPct = 0;
 
@@ -8138,9 +8173,9 @@
             btn.className = 'level-item' + (isSelected ? ' selected' : '') + (isLocked ? ' locked' : '');
             btn.innerHTML =
               '<div style="flex:1;min-width:0;">' +
-              '<div class="level-name">' + (isLocked ? '🔒 ' : '') + getLevelTitle(lvl) + '</div>' +
+              '<div class="level-name">' + (isLocked ? '🔒 ' : '') + escapeHtml(getLevelTitle(lvl)).replace(/\([^)]+\)/g, (m) => '<span class="level-paren">' + m + '</span>') + '</div>' +
               '<div class="level-desc">' + (isLocked ? t('lockedHint') : getLevelTagline(lvl)) + '</div>' +
-              (isLocked ? '<span class="trial-badge">' + t('trialTag') + '</span>' : '<div class="level-stars">' + starStr + '</div>') +
+              (isLocked ? '' : '<div class="level-stars">' + starStr + '</div>') +
               '</div>' +
               '<div class="level-right-meta">' +
               '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + (lang === 'de' ? ' Min.' : ' min') + '</span>' +
