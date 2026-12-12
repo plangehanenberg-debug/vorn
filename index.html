@@ -169,6 +169,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
@@ -183,7 +184,8 @@
       pointer-events: none;
       z-index: 9998;
       opacity: 0;
-      transition: opacity 0.28s ease;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
       --rail-color: var(--primary);
       --rail-opacity: 0.72;
       --rail-width: 18px;
@@ -191,6 +193,7 @@
 
     #edge-rails.active {
       opacity: 1;
+      visibility: visible;
     }
 
     #edge-rails.mode-soft {
@@ -309,7 +312,7 @@
     .app-shell {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(8px + env(safe-area-inset-top)) 15px calc(86px + env(safe-area-inset-bottom));
+      padding: calc(12px + env(safe-area-inset-top)) 15px calc(80px + env(safe-area-inset-bottom));
     }
 
     /* Header */
@@ -662,8 +665,8 @@
       z-index: 40;
       display: flex;
       justify-content: center;
-      padding: 10px 20px calc(12px + env(safe-area-inset-bottom));
-      background: linear-gradient(to top, var(--bg) 55%, rgba(0, 0, 0, 0));
+      padding: 8px 20px calc(12px + env(safe-area-inset-bottom));
+      background: transparent;
       pointer-events: none;
     }
 
@@ -3919,7 +3922,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v61</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v64</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4530,7 +4533,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v61</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v64</div>
       </div>
     </div>
   </div>
@@ -5299,7 +5302,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v61',
+          updateTitle: 'Updated to v64',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5719,7 +5722,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v61 aktualisiert',
+          updateTitle: 'Auf v64 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -6155,7 +6158,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 61;
+      const APP_VERSION = 64;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
