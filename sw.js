@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vorn-v64';
+const CACHE_NAME = 'vorn-v69';
 const ASSETS = [
   './',
   './index.html',
@@ -25,26 +25,9 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-First for app files; Cache-First with network fallback for external feed photos
+// Network-First with fast offline fallback (100% offline-capable, zero external dependencies)
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const url = event.request.url || '';
-
-  if (url.includes('picsum.photos')) {
-    event.respondWith(
-      caches.match(event.request).then((cached) => {
-        if (cached) return cached;
-        return fetch(event.request).then((resp) => {
-          if (resp && (resp.status === 200 || resp.type === 'opaque')) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return resp;
-        }).catch(() => new Response('', { status: 404 }));
-      })
-    );
-    return;
-  }
 
   const fetchWithTimeout = (req, ms) =>
     new Promise((resolve, reject) => {

@@ -312,7 +312,7 @@
     .app-shell {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 15px calc(80px + env(safe-area-inset-bottom));
+      padding: calc(22px + env(safe-area-inset-top)) 15px calc(76px + env(safe-area-inset-bottom));
     }
 
     /* Header */
@@ -325,12 +325,12 @@
     }
 
     .header-kicker {
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 750;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--primary);
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
 
     .header-title {
@@ -1208,7 +1208,66 @@
       color: var(--primary);
     }
 
-    .profile-svg { width: 100%; height: 76px; display: block; }
+    .profile-svg { width: 100%; height: 96px; display: block; }
+    .theme-swatches-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 4px 0 2px;
+    }
+    .theme-swatch-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border);
+      padding: 3px;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-swatch-btn:active { transform: scale(0.92); }
+    .theme-swatch-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-tint);
+    }
+    .theme-swatch-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+    .hero-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 12px 0 10px;
+    }
+    .pillar-intensity-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .pillar-int-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 750;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .pillar-int-btn.active {
+      background-color: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
     #curve-track-group, #curve-track-future, #curve-markers-track { will-change: transform; }
 
     .next-up-inline {
@@ -1290,9 +1349,71 @@
 
     .feedback-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
+    .preview-goal-box {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: -4px 0 12px;
+    }
+    .icon-btn.confirm-abort {
+      background-color: var(--phase-pulse-bg);
+      color: var(--phase-pulse);
+      border-color: var(--phase-pulse);
+      width: auto;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .setting-group-label.collapsible {
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 4px;
+      margin-top: 10px;
+    }
+    .setting-group-chev {
+      font-size: 11px;
+      opacity: 0.7;
+      transition: transform 0.2s ease;
+    }
+    .day-nav-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .day-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .day-nav-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+      color: var(--text-muted);
+    }
+    .stats-empty-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background-color: var(--surface-soft);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .rank-pill { cursor: pointer; }
 
     .fb-btn {
       border: 1.5px solid var(--border);
@@ -3122,7 +3243,7 @@
     .chat-input-bar.theme-teams .chat-mic-btn { background-color: #5B5FC7; border-radius: 8px; }
     .chat-mic-btn.running { background-color: #E86A42 !important; transform: scale(1.06); }
 
-    #stealth-skin-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    #stealth-skin-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
     /* ================= AUTOMATIC iOS DARK MODE FOR ALL 5 STEALTH SKINS ================= */
 
@@ -3922,7 +4043,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v64</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v69)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3943,7 +4064,7 @@
       </div>
     </div>
 
-    <!-- Card 1: Hero Performance Ring & Daily Goal (v16) -->
+    <!-- Card 1: Combined Hero (Daily Ring + Active Performance Program) -->
     <section class="card hero-card">
       <div class="hero-top" style="margin-bottom:0;">
         <div class="hero-ring-wrap">
@@ -3957,44 +4078,25 @@
           </div>
         </div>
         <div class="hero-info">
-          <div class="rank-pill" id="dash-rank-pill">Foundation</div>
           <div class="goal-text" id="dash-goal-text" style="margin-bottom:4px;">3 sessions left</div>
-          <div class="workout-sub tabular" id="dash-hero-sub">Rank progress</div>
+          <div class="workout-sub tabular" id="dash-hero-sub">Space out calmly through your day</div>
         </div>
       </div>
-    </section>
 
-    <!-- Card 2: Active Workout (v44 with 1-Tap Quick-Action Chips) -->
-    <section class="card">
+      <div class="hero-divider"></div>
+
       <div class="program-head-clean">
-        <span class="program-kicker" id="dash-mode-chip">Level 4/10</span>
+        <span class="program-kicker" id="dash-mode-chip">Auto-Mix</span>
         <button class="link-btn" id="btn-open-levels" style="min-height:28px;padding:2px 0;">Programs ›</button>
       </div>
 
-      <div class="workout-title-row" style="align-items:center;margin-bottom:10px;">
-        <h2 class="workout-title-clean" id="dash-workout-title">4-Stage Elevator</h2>
+      <div class="workout-title-row" style="align-items:center;margin-bottom:8px;">
+        <h2 class="workout-title-clean" id="dash-workout-title">Edge Control</h2>
         <div class="sparkline-clean" id="dash-sparkline" title="Tension Profile"></div>
       </div>
 
-      <div class="workout-progress-line" id="dash-level-progress-wrap" style="margin:0 0 2px;">
-        <div class="mini-track"><div class="mini-fill" id="dash-level-fill" style="width:0%"></div></div>
-      </div>
-
-      <div class="level-up-banner hidden" id="level-up-banner">
-        <span id="level-up-text">Ready for next level?</span>
-        <button class="level-up-btn" id="btn-level-up">Upgrade</button>
-      </div>
-
-      <div class="posture-transfer-bar hidden" id="posture-transfer-bar">
-        <span class="tabular" id="posture-transfer-label">Transfer: 0/2</span>
-        <div class="posture-transfer-btns">
-          <button class="posture-mini-btn" id="btn-dash-stand">🧍 Stehen</button>
-          <button class="posture-mini-btn" id="btn-dash-walk">🚶 Gehen</button>
-        </div>
-      </div>
-
       <div class="program-meta-clean">
-        <div class="workout-sub tabular" id="dash-workout-sub">0/10 · ~2:00 min</div>
+        <div class="workout-sub tabular" id="dash-workout-sub">Standard · ~2:15 min</div>
         <div class="prog-actions-right">
           <button class="hero-release-pill" id="btn-hero-release">🌿 2 Min. Lösen</button>
           <button class="details-link-clean" id="btn-workout-info">Details ›</button>
@@ -4002,7 +4104,7 @@
       </div>
     </section>
 
-    <!-- Card 3: Continuity & Milestones (v15) -->
+    <!-- Card 2: Continuity & Milestones -->
     <section class="card">
       <div class="card-head">
         <div class="card-head-left">
@@ -4011,8 +4113,9 @@
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
             </svg>
           </div>
-          <span class="card-label">Kontinuität &amp; Meilensteine</span>
+          <span class="card-label" id="lbl-continuity-title">Kontinuität</span>
         </div>
+        <button class="link-btn" id="btn-open-stats">Statistik ›</button>
       </div>
       <div class="streak-grid">
         <div class="streak-box" id="cont-box-streak">
@@ -4028,29 +4131,8 @@
         <div class="streak-box" id="cont-box-total">
           <div class="streak-cap">Aktive Tage</div>
           <div class="streak-val tabular" id="cont-val-total">0</div>
-          <div class="streak-unit tabular" id="cont-sub-total">Ziel: 7</div>
+          <div class="streak-unit tabular" id="cont-sub-total">gesamt</div>
         </div>
-      </div>
-    </section>
-
-    <!-- Card 4: 7-Day Activity -->
-    <section class="card">
-      <div class="card-head">
-        <div class="card-head-left">
-          <div class="card-badge badge-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/>
-              <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
-          </div>
-          <span class="card-label" id="lbl-daily-activity">Trainingseinheiten pro Tag</span>
-        </div>
-        <button class="link-btn" id="btn-open-stats">Statistik ›</button>
-      </div>
-      <div class="week-chart" id="week-chart"></div>
-      <div class="day-detail-caption tabular" id="day-detail-caption">
-        <span>Heute</span>
-        <span>0 Einheiten</span>
       </div>
     </section>
   </main>
@@ -4065,116 +4147,37 @@
     </button>
   </div>
 
-  <!-- Sheet: Levels & Custom Workout -->
+  <!-- Sheet: Programs & Custom (V2.0) -->
   <div class="sheet-backdrop" id="sheet-levels">
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
-        <h3 class="sheet-title" id="sheet-levels-title">Training Programs</h3>
+        <h3 class="sheet-title" id="sheet-levels-title">Training Focus</h3>
         <button class="sheet-close" data-close="sheet-levels" aria-label="Close">×</button>
       </div>
-      <div class="tabs" style="grid-template-columns: 1fr 1fr 1fr;">
-        <button class="tab-btn active" id="tab-levels" data-i18n="tabBuild">Build (1–10)</button>
-        <button class="tab-btn" id="tab-maintenance" data-i18n="tabMaint">Maintenance</button>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-levels" data-i18n="tabPillars">Focus &amp; Mix</button>
         <button class="tab-btn" id="tab-custom" data-i18n="tabCustom">Custom</button>
       </div>
       <div class="sheet-body">
         <div id="panel-levels"></div>
-        <div id="panel-maintenance" class="hidden">
-          <div class="maintenance-card-banner" data-i18n-html="maintBannerHtml">
-            <strong>Ongoing Maintenance Plan</strong><br>
-            Maintains your peak level without progression pressure. Automatically rotates between 4-Stage Elevator, 5-Stage Precision, Wave, Step Roulette, and Endurance.
-          </div>
-          <div class="control-row">
-            <div>
-              <div class="control-label" data-i18n="maintToggleTitle">Maintenance Rotation Active</div>
-              <div class="control-sub" data-i18n="maintToggleSub">Automatically switches profile after each session</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="chk-maintenance-mode" />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="info-note" id="maint-next-preview" style="margin-bottom:14px;">
-            Next Rotation: 4-Stage Elevator (25–100%)
-          </div>
-          <button class="btn-primary-full" id="btn-activate-maintenance" data-i18n="maintActivateBtn">Start / Apply Maintenance Plan</button>
-          <button class="btn-secondary-full" id="btn-skip-rotation" data-i18n="maintSkipBtn">Switch to Next Rotation Profile</button>
-        </div>
-
         <div id="panel-custom" class="hidden">
-          <div class="preset-row">
-            <button class="preset-btn" data-preset="elev4" data-i18n="presetElev4">4-Stage (25%)</button>
-            <button class="preset-btn" data-preset="elev5" data-i18n="presetElev5">5-Stage (20%)</button>
-            <button class="preset-btn" data-preset="random4" data-i18n="presetRand4">Step Roulette</button>
-          </div>
-
-          <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="customProfileLbl">Contraction &amp; Stage Profile</div>
+          <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="customProfileLbl">Tension Profile</div>
           <div class="mode-pills-grid" id="custom-pattern-group">
             <button class="mode-pill" data-pattern="standard" data-i18n="patStandard">Classic (100%)</button>
-            <button class="mode-pill" data-pattern="soft" data-i18n="patSoft">Gentle (50%)</button>
-            <button class="mode-pill" data-pattern="elevator" data-i18n="patElevator">Elevator 50/100</button>
-            <button class="mode-pill" data-pattern="elevator4" data-i18n="patElev4">4-Stage 25–100</button>
-            <button class="mode-pill" data-pattern="elevator5" data-i18n="patElev5">5-Stage 20–100</button>
-            <button class="mode-pill" data-pattern="random4" data-i18n="patRand4">Step Roulette (25–100)</button>
-            <button class="mode-pill" data-pattern="random5" data-i18n="patRand5">Step Roulette (20–100)</button>
+            <button class="mode-pill" data-pattern="elevator4" data-i18n="patElev4">4-Stage (25%)</button>
+            <button class="mode-pill" data-pattern="elevator5" data-i18n="patElev5">5-Stage (20%)</button>
             <button class="mode-pill" data-pattern="wave" data-i18n="patWave">Wave (Smooth)</button>
+            <button class="mode-pill" data-pattern="random4" data-i18n="patRand4">Step Roulette (25%)</button>
+            <button class="mode-pill" data-pattern="random5" data-i18n="patRand5">Step Roulette (20%)</button>
           </div>
 
-          <div class="control-row">
-            <div><div class="control-label" data-i18n="custDownLbl">Settle &amp; Release</div><div class="control-sub" data-i18n="custDownSub">Initial relaxation lead-in</div></div>
-            <div class="stepper">
-              <button class="step-btn" data-field="downSec" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-downSec">3s</span>
-              <button class="step-btn" data-field="downSec" data-delta="1">+</button>
-            </div>
-          </div>
           <div class="control-row">
             <div><div class="control-label" data-i18n="custContractLbl">Hold / Stage Time</div><div class="control-sub" data-i18n="custContractSub">Total contraction duration</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="contractSec" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-contractSec">8s</span>
               <button class="step-btn" data-field="contractSec" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="control-row" id="row-stage-focus">
-            <div><div class="control-label" data-i18n="custFocusLbl">Stage Weighting</div><div class="control-sub" id="sub-stage-focus">Balanced across all stages</div></div>
-            <div class="stepper">
-              <button class="step-btn" data-field="stageFocus" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-stageFocus" style="min-width:68px;font-size:12.5px;">Balanced</span>
-              <button class="step-btn" data-field="stageFocus" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="control-row" id="row-brake-sec">
-            <div><div class="control-label" data-i18n="custBrakeLbl">Brake Stage (50%)</div><div class="control-sub" data-i18n="custBrakeSub">Controlled step-down before release</div></div>
-            <div class="stepper">
-              <button class="step-btn" data-field="brakeSec" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-brakeSec">2s</span>
-              <button class="step-btn" data-field="brakeSec" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="control-row">
-            <div><div class="control-label" data-i18n="custRestLbl">Relax / Rest</div><div class="control-sub" data-i18n="custRestSub">Full pelvic floor release</div></div>
-            <div class="stepper">
-              <button class="step-btn" data-field="restSec" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-restSec">6s</span>
-              <button class="step-btn" data-field="restSec" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="control-row">
-            <div><div class="control-label" data-i18n="custRepsLbl">Repetitions</div><div class="control-sub" data-i18n="custRepsSub">Cycles per set</div></div>
-            <div class="stepper">
-              <button class="step-btn" data-field="reps" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-reps">5</span>
-              <button class="step-btn" data-field="reps" data-delta="1">+</button>
-            </div>
-          </div>
-          <div class="control-row">
-            <div><div class="control-label" data-i18n="custSetsLbl">Sets</div><div class="control-sub" data-i18n="custSetsSub">Compact rounds</div></div>
-            <div class="stepper">
-              <button class="step-btn" data-field="sets" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-sets">1</span>
-              <button class="step-btn" data-field="sets" data-delta="1">+</button>
             </div>
           </div>
           <div class="control-row">
@@ -4228,12 +4231,16 @@
         <button class="sheet-close" data-close="sheet-preview" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
+        <div class="preview-goal-box" id="preview-goal-box"></div>
         <div class="preview-curve-box">
           <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="previewCurveLbl">Single-Rep Tension Profile</div>
-          <svg width="100%" height="58" viewBox="0 0 300 58" preserveAspectRatio="none" id="preview-curve-svg">
-            <line x1="0" y1="8" x2="300" y2="8" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="0" y1="30" x2="300" y2="30" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="0" y1="52" x2="300" y2="52" stroke="var(--border)" stroke-width="1"/>
+          <svg width="100%" height="64" viewBox="0 0 320 64" preserveAspectRatio="none" id="preview-curve-svg">
+            <line x1="30" y1="10" x2="316" y2="10" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="32" x2="316" y2="32" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="54" x2="316" y2="54" stroke="var(--border)" stroke-width="1"/>
+            <text x="0" y="13" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
+            <text x="4" y="35" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
+            <text x="8" y="57" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
             <path id="preview-curve-path" d="" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
@@ -4244,7 +4251,7 @@
     </div>
   </div>
 
-  <!-- Onboarding Overlay (First Start / Recalibration) -->
+  <!-- Onboarding Overlay (V2.0 Focus & Intensity Calibration) -->
   <div id="onboarding-overlay" class="hidden">
     <div class="onb-box">
       <div class="onb-top-row">
@@ -4254,27 +4261,34 @@
           <button class="onb-lang-btn" data-onb-lang="en">EN</button>
         </div>
       </div>
-      <h2 class="onb-title">Where are you starting?</h2>
-      <p class="onb-sub">Pick your baseline — your starting level unlocks immediately, and higher levels unlock as you progress.</p>
+      <h2 class="onb-title">Choose your focus</h2>
+      <p class="onb-sub">Pick your primary performance focus — you can switch anytime, and intensity adapts automatically.</p>
 
-      <button class="onb-opt" data-onb-level="1">
-        <div class="onb-opt-title" data-i18n="onbOpt1Title">New / Beginner</div>
-        <div class="onb-opt-desc" data-i18n="onbOpt1Desc">Starts at Foundation 1 — awareness, release &amp; 50% control.</div>
+      <button class="onb-opt selected" data-onb-pillar="mix">
+        <div class="onb-opt-title" data-i18n="pillarMixTitle">Auto-Mix (Recommended)</div>
+        <div class="onb-opt-desc" data-i18n="pillarMixDesc">Rotates automatically across rigidity, edge control &amp; explosive drive.</div>
       </button>
-      <button class="onb-opt selected" data-onb-level="3">
-        <div class="onb-opt-title" data-i18n="onbOpt2Title">Occasional Training</div>
-        <div class="onb-opt-desc" data-i18n="onbOpt2Desc">Starts at Control 3 — staged elevator control &amp; first pulses.</div>
+      <button class="onb-opt" data-onb-pillar="rigidity">
+        <div class="onb-opt-title" data-i18n="pillarRigidityTitle">Rigidity &amp; Hold</div>
+        <div class="onb-opt-desc" data-i18n="pillarRigidityDesc">Peak holding strength and stability for firmer erections.</div>
       </button>
-      <button class="onb-opt" data-onb-level="all">
-        <div class="onb-opt-title" data-i18n="onbOpt3Title">Experienced / Switching Apps</div>
-        <div class="onb-opt-desc" data-i18n="onbOpt3Desc">Unlocks all 10 levels immediately — starts with Step Roulette (Level 7).</div>
+      <button class="onb-opt" data-onb-pillar="control">
+        <div class="onb-opt-title" data-i18n="pillarControlTitle">Edge Control</div>
+        <div class="onb-opt-desc" data-i18n="pillarControlDesc">Staged elevator &amp; wave control to manage arousal and timing.</div>
       </button>
-      <button class="onb-opt" data-onb-level="maintenance">
-        <div class="onb-opt-title" data-i18n="onbOpt4Title">Ongoing Maintenance Plan</div>
-        <div class="onb-opt-desc" data-i18n="onbOpt4Desc">Maintain your level with automatic profile rotation and zero pressure.</div>
+      <button class="onb-opt" data-onb-pillar="explosive">
+        <div class="onb-opt-title" data-i18n="pillarExplosiveTitle">Explosive Drive</div>
+        <div class="onb-opt-desc" data-i18n="pillarExplosiveDesc">Adaptive step roulette and fast-twitch pulses for peak power.</div>
       </button>
 
-      <div class="control-sub" style="margin-top:12px;font-weight:700;" data-i18n="onbRhythmLbl">Daily Rhythm (Sessions per Day)</div>
+      <div class="control-sub" style="margin-top:12px;font-weight:700;" data-i18n="onbIntensityLbl">Starting Intensity</div>
+      <div class="onb-rhythm-row" style="margin-bottom:12px;">
+        <button class="onb-rhythm-btn" data-onb-int="1" data-i18n="intLight">Light</button>
+        <button class="onb-rhythm-btn selected" data-onb-int="2" data-i18n="intRegular">Standard</button>
+        <button class="onb-rhythm-btn" data-onb-int="3" data-i18n="intIntense">Intense</button>
+      </div>
+
+      <div class="control-sub" style="margin-top:4px;font-weight:700;" data-i18n="onbRhythmLbl">Daily Rhythm (Sessions per Day)</div>
       <div class="onb-rhythm-row">
         <button class="onb-rhythm-btn" data-onb-goal="1" data-i18n="onbRhythm1">1× daily</button>
         <button class="onb-rhythm-btn" data-onb-goal="2" data-i18n="onbRhythm2">2× daily</button>
@@ -4295,7 +4309,7 @@
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
-        <h3 class="sheet-title" data-i18n="statsSheetTitle">Stats &amp; Mastery</h3>
+        <h3 class="sheet-title" data-i18n="statsSheetTitle">Statistics</h3>
         <button class="sheet-close" data-close="sheet-stats" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
@@ -4313,9 +4327,20 @@
             <div class="stat-lbl" data-i18n="statBestLbl">Best streak</div>
           </div>
         </div>
-        <div class="stat-balance-row tabular" id="stat-combined-balance" style="background-color:var(--surface-soft);border-color:var(--border);color:var(--text-main);justify-content:center;gap:14px;margin-bottom:12px;">
+        <div class="stat-balance-row tabular" id="stat-combined-balance" style="background-color:var(--surface-soft);border-color:var(--border);color:var(--text-main);justify-content:center;gap:14px;margin-bottom:14px;">
           <span id="stat-combined-val">🌿 0 · 🧍 0 · 🚶 0</span>
         </div>
+
+        <div class="setting-heading" id="lbl-daily-activity">Sessions per Day (7 Days)</div>
+        <div class="heatmap-wrap" style="margin-bottom:14px;">
+          <div class="week-chart" id="week-chart"></div>
+          <div class="day-detail-caption tabular" id="day-detail-caption">
+            <span>Today</span>
+            <span>0 sessions</span>
+          </div>
+        </div>
+
+        <div class="stats-empty-note hidden" id="stats-empty-note"></div>
         <div class="setting-heading" id="lbl-heatmap-heading" style="margin-top:2px;">Activity Calendar (12 Weeks)</div>
         <div class="heatmap-wrap">
           <div class="hm-months-row" id="hm-months-row"></div>
@@ -4339,12 +4364,6 @@
             <span>0 sessions</span>
           </div>
         </div>
-        <div class="setting-heading-split" style="margin-top:4px;">
-          <span class="setting-heading" id="lbl-badges-heading" style="margin-bottom:0;">Mastery Badges</span>
-          <span class="badges-count-pill tabular" id="badges-count-pill">0 / 6</span>
-        </div>
-        <div class="badges-grid" id="badges-grid"></div>
-        <div class="badge-detail-caption" id="badge-detail-caption"></div>
       </div>
     </div>
   </div>
@@ -4388,22 +4407,15 @@
           </div>
           <div class="setting-section" style="margin-bottom:0;">
             <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="setThemeHead">Color Theme</div>
-            <div class="theme-grid">
-              <button class="theme-btn" data-theme-choice="obsidian">
-                <span class="theme-dot" style="background: linear-gradient(135deg, #0D1115, #E07A3A);"></span>
-                <span>Obsidian Ember</span>
+            <div class="theme-swatches-row">
+              <button class="theme-swatch-btn" data-theme-choice="obsidian" aria-label="Dark Orange">
+                <span class="theme-swatch-fill" style="background: linear-gradient(135deg, #0D1115 48%, #E07A3A 52%);"></span>
               </button>
-              <button class="theme-btn" data-theme-choice="steel">
-                <span class="theme-dot" style="background: linear-gradient(135deg, #1E5C7B, #D96B38);"></span>
-                <span>Steel &amp; Slate</span>
+              <button class="theme-swatch-btn" data-theme-choice="steel" aria-label="Light Blue">
+                <span class="theme-swatch-fill" style="background: linear-gradient(135deg, #F1F4F8 48%, #1E5C7B 52%);"></span>
               </button>
-              <button class="theme-btn" data-theme-choice="pine">
-                <span class="theme-dot" style="background: linear-gradient(135deg, #0E1613, #2FA67E);"></span>
-                <span>Nordic Pine</span>
-              </button>
-              <button class="theme-btn" data-theme-choice="carbon" id="btn-theme-carbon">
-                <span class="theme-dot" style="background: linear-gradient(135deg, #0A0B0D, #D4AF37);"></span>
-                <span id="lbl-theme-carbon">24K Carbon</span>
+              <button class="theme-swatch-btn" data-theme-choice="pine" aria-label="Dark Green">
+                <span class="theme-swatch-fill" style="background: linear-gradient(135deg, #0E1613 48%, #2FA67E 52%);"></span>
               </button>
             </div>
           </div>
@@ -4415,9 +4427,8 @@
           <button class="link-btn" id="btn-test-signals" style="min-height:24px;padding:0;font-size:12px;" data-i18n="setTestLink">Test ›</button>
         </div>
         <div class="setting-group-card">
-          <div class="pill-group" id="sound-profile-group" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="pill-group" id="sound-profile-group" style="grid-template-columns: repeat(3, 1fr);">
             <button class="pill-opt" data-sound="soft" data-i18n="soundSoft">Soft</button>
-            <button class="pill-opt" data-sound="warm" data-i18n="soundWarm">Warm</button>
             <button class="pill-opt" data-sound="clear" data-i18n="soundClear">Clear</button>
             <button class="pill-opt" data-sound="off" data-i18n="soundOff">Mute</button>
           </div>
@@ -4437,16 +4448,15 @@
             </label>
           </div>
 
-          <div class="control-row" style="border-bottom:none;padding-bottom:4px;">
+          <div class="control-row">
             <div>
               <div class="control-label" data-i18n="setLightLbl">Side-Rail Light ("Light Elevator")</div>
               <div class="control-sub" data-i18n="setLightSub">Left &amp; right edge bars show exact tension height (0–100%)</div>
             </div>
-          </div>
-          <div class="pill-group" id="light-mode-group" style="margin-bottom:4px;">
-            <button class="pill-opt" data-light="off" data-i18n="lightOff">Off</button>
-            <button class="pill-opt" data-light="soft" data-i18n="lightSoft">Subtle</button>
-            <button class="pill-opt" data-light="strong" data-i18n="lightStrong">Strong</button>
+            <label class="switch">
+              <input type="checkbox" id="chk-light-elevator" />
+              <span class="slider"></span>
+            </label>
           </div>
 
           <div class="control-row" id="row-vibration" style="border-bottom:none;padding-bottom:2px;">
@@ -4462,7 +4472,7 @@
         </div>
 
         <!-- Group 3: Stealth Camouflage -->
-        <div class="setting-group-label">
+        <div class="setting-group-label collapsible" data-collapse-target="set-card-stealth">
           <span class="setting-heading-row">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
@@ -4470,15 +4480,14 @@
             </svg>
             <span data-i18n="setStealthHead">Stealth Camouflage</span>
           </span>
+          <span class="setting-group-chev">▾</span>
         </div>
-        <div class="setting-group-card">
+        <div class="setting-group-card hidden" id="set-card-stealth">
           <div class="pill-group" id="stealth-skin-group">
             <button class="pill-opt" data-skin="auto" data-i18n="skinAuto">Auto</button>
-            <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Teams-Chat</button>
-            <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Messenger</button>
-            <button class="pill-opt" data-skin="feed" data-i18n="skinFeed">Social Feed</button>
+            <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Teams</button>
+            <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Chat</button>
             <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
-            <button class="pill-opt" data-skin="chart" data-i18n="skinChart">Market Chart</button>
           </div>
           <div class="stealth-inline-hint" id="stealth-skin-legend"></div>
           <div class="stealth-inputs-grid" id="stealth-chat-inputs">
@@ -4504,8 +4513,11 @@
         </div>
 
         <!-- Group 4: Reminders & Backup/Data -->
-        <div class="setting-group-label"><span data-i18n="setReminderHead">Daily Reminders</span></div>
-        <div class="setting-group-card">
+        <div class="setting-group-label collapsible" data-collapse-target="set-card-reminders">
+          <span data-i18n="setReminderHead">Daily Reminders</span>
+          <span class="setting-group-chev">▾</span>
+        </div>
+        <div class="setting-group-card hidden" id="set-card-reminders">
           <div class="ics-mode-row" id="ics-mode-group">
             <button class="ics-mode-btn active" data-ics-mode="daily" data-i18n="icsDaily">Daily Recurring</button>
             <button class="ics-mode-btn" data-ics-mode="today" data-i18n="icsTodayOnly">Today Only</button>
@@ -4518,8 +4530,11 @@
           <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-ics" data-i18n="setExportIcsBtn">Add Calendar Reminders (.ics)…</button>
         </div>
 
-        <div class="setting-group-label"><span data-i18n="setDataHead">Backup &amp; Data</span></div>
-        <div class="setting-group-card">
+        <div class="setting-group-label collapsible" data-collapse-target="set-card-data">
+          <span data-i18n="setDataHead">Backup &amp; Data</span>
+          <span class="setting-group-chev">▾</span>
+        </div>
+        <div class="setting-group-card hidden" id="set-card-data">
           <div class="backup-row" style="margin-top:0;">
             <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file" data-i18n="setExportBtn">Save Backup…</button>
             <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file" data-i18n="setImportBtn">Load Backup…</button>
@@ -4533,7 +4548,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v64</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v69)</div>
       </div>
     </div>
   </div>
@@ -4563,8 +4578,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <div class="stealth-top-avatar hidden" id="stealth-top-avatar" style="background:linear-gradient(135deg,#2B5876,#4E4376);">
-          <img id="stealth-avatar-img" src="https://picsum.photos/id/64/120/120" alt="" onerror="this.dataset.loadErr='1';this.style.display='none';var s=document.getElementById('stealth-avatar-initials');if(s)s.style.display='inline';" />
-          <span id="stealth-avatar-initials" style="display:none;">AM</span>
+          <span id="stealth-avatar-initials">AM</span>
           <span class="stealth-presence-dot hidden" id="stealth-presence-dot"></span>
         </div>
         <div class="stealth-title-stack">
@@ -4587,9 +4601,8 @@
     <div class="stealth-effort-bar hidden" id="stealth-effort-bar">
       <span id="stealth-effort-lbl">Gespeichert ✓</span>
       <div class="stealth-effort-btns">
-        <button class="stealth-eff-btn" data-stealth-effort="easy" id="seff-easy">Leicht</button>
-        <button class="stealth-eff-btn" data-stealth-effort="good" id="seff-good">Passt</button>
-        <button class="stealth-eff-btn" data-stealth-effort="hard" id="seff-hard">Intensiv</button>
+        <button class="stealth-eff-btn" data-stealth-effort="easy" id="seff-easy">Zu leicht</button>
+        <button class="stealth-eff-btn" data-stealth-effort="hard" id="seff-hard">Zu intensiv</button>
       </div>
     </div>
 
@@ -4603,306 +4616,8 @@
     <!-- Pinned Global Voice-Note Player Bar (Always visible while scrolling in WhatsApp & MS Teams) -->
     <div class="chat-pinned-voice-bar hidden" id="chat-pinned-voice-bar"></div>
 
-    <!-- Pinned HUD for Social Feed (Stories Tray with Real Photos + 5-bar progress) -->
-    <div class="feed-sticky-hud hidden" id="feed-sticky-hud">
-      <div class="feed-story-bars" id="feed-story-bars">
-        <span class="feed-story-seg"></span>
-        <span class="feed-story-seg"></span>
-        <span class="feed-story-seg"></span>
-        <span class="feed-story-seg"></span>
-        <span class="feed-story-seg"></span>
-      </div>
-      <div class="feed-stories-tray">
-        <div class="feed-story-item">
-          <div class="feed-story-ring seen"><div class="feed-story-inner feed-story-own">+</div></div>
-          <span class="feed-story-lbl">Deine Story</span>
-        </div>
-        <div class="feed-story-item">
-          <div class="feed-story-ring"><div class="feed-story-inner"><img src="https://picsum.photos/id/64/120/120" alt="nordic.arch" onerror="window.fallbackStealthImg(this, 64)" /></div></div>
-          <span class="feed-story-lbl">nordic.arch</span>
-        </div>
-        <div class="feed-story-item">
-          <div class="feed-story-ring"><div class="feed-story-inner"><img src="https://picsum.photos/id/91/120/120" alt="bauhaus" onerror="window.fallbackStealthImg(this, 91)" /></div></div>
-          <span class="feed-story-lbl">bauhaus</span>
-        </div>
-        <div class="feed-story-item">
-          <div class="feed-story-ring"><div class="feed-story-inner"><img src="https://picsum.photos/id/177/120/120" alt="kyoto.sp" onerror="window.fallbackStealthImg(this, 177)" /></div></div>
-          <span class="feed-story-lbl">kyoto.sp</span>
-        </div>
-        <div class="feed-story-item">
-          <div class="feed-story-ring seen"><div class="feed-story-inner"><img src="https://picsum.photos/id/338/120/120" alt="minimal.de" onerror="window.fallbackStealthImg(this, 338)" /></div></div>
-          <span class="feed-story-lbl">minimal.de</span>
-        </div>
-      </div>
-    </div>
-
     <!-- Scrollable Main Area -->
     <div class="stealth-scroll-area" id="stealth-scroll-area">
-
-      <!-- ============ SKIN 1: BROKERAGE / MARKET CHART ============ -->
-      <div class="stealth-skin hidden" id="stealth-skin-chart">
-        <div class="mkt-head">
-          <div>
-            <div class="mkt-isin" id="mkt-isin-lbl">IE00B4L5Y983 · ETF</div>
-            <div class="mkt-name" id="mkt-name-lbl">VRN Global Core</div>
-            <div class="mkt-price-row">
-              <div class="mkt-price tabular" id="mkt-price-val">140.00 €</div>
-              <div class="mkt-delta tabular" id="mkt-status-line">+0.00%</div>
-            </div>
-          </div>
-          <button class="mkt-live-pill" id="btn-mkt-toggle">
-            <span class="mkt-live-dot"></span>
-            <span id="mkt-live-lbl">LIVE</span>
-          </button>
-        </div>
-
-        <div class="mkt-chart-card">
-          <svg width="100%" height="162" viewBox="0 0 320 162" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="mkt-area-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" id="mkt-grad-top" stop-color="#00C805" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#00C805" stop-opacity="0.0"/>
-              </linearGradient>
-            </defs>
-            <line x1="0" y1="22" x2="282" y2="22" stroke="var(--mkt-grid)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="0" y1="80" x2="282" y2="80" stroke="var(--mkt-grid)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="0" y1="138" x2="282" y2="138" stroke="var(--mkt-base-grid)" stroke-width="1" stroke-dasharray="2 3"/>
-            <text x="286" y="25" font-size="9" font-weight="650" fill="var(--mkt-axis)" id="mkt-axis-top">144.0</text>
-            <text x="286" y="83" font-size="9" font-weight="650" fill="var(--mkt-axis)" id="mkt-axis-mid">142.0</text>
-            <text x="286" y="141" font-size="9" font-weight="650" fill="var(--mkt-axis)" id="mkt-axis-bot">140.0</text>
-            <path id="mkt-chart-area" d="" fill="url(#mkt-area-grad)"/>
-            <path id="mkt-chart-line" d="" fill="none" stroke="#00C805" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle id="mkt-chart-dot" cx="276" cy="138" r="4.2" fill="#00C805" stroke="var(--mkt-dot-stroke)" stroke-width="1.6"/>
-          </svg>
-        </div>
-
-        <div class="mkt-tabs" id="mkt-tabs">
-          <button class="mkt-tab active" id="btn-mkt-1d" data-mkt-tf="1d">1T</button>
-          <button class="mkt-tab" data-mkt-tf="1w">1W</button>
-          <button class="mkt-tab" data-mkt-tf="1m">1M</button>
-          <button class="mkt-tab" data-mkt-tf="1y">1J</button>
-          <button class="mkt-tab" id="btn-mkt-max" data-mkt-tf="max">MAX</button>
-        </div>
-
-        <div class="mkt-trade-row">
-          <button class="mkt-trade-btn mkt-trade-buy" id="btn-mkt-buy">Kaufen</button>
-          <button class="mkt-trade-btn mkt-trade-sell" id="btn-mkt-sell">Sparplan</button>
-        </div>
-
-        <div class="mkt-stats">
-          <div class="mkt-stat-box">
-            <div class="mkt-stat-lbl" id="mkt-lbl-tick">Nächster Tick</div>
-            <div class="mkt-stat-val tabular" id="mkt-sync-val">Tippe LIVE</div>
-          </div>
-          <div class="mkt-stat-box">
-            <div class="mkt-stat-lbl" id="mkt-lbl-next">Nächstes Gebot</div>
-            <div class="mkt-stat-val tabular" id="mkt-next-val">+0.25%</div>
-          </div>
-          <div class="mkt-stat-box">
-            <div class="mkt-stat-lbl" id="mkt-lbl-vol">Volumen</div>
-            <div class="mkt-stat-val tabular" id="mkt-vol-val">1.42M</div>
-          </div>
-        </div>
-
-        <div class="mkt-section-lbl" id="mkt-wl-heading">Watchlist</div>
-        <div class="mkt-watchlist" id="mkt-watchlist">
-          <button class="mkt-wl-row active" data-wl="0">
-            <div>
-              <div class="mkt-wl-sym">VRN Global Core</div>
-              <div class="mkt-wl-sub">IE00B4L5Y983 · XETRA</div>
-            </div>
-            <svg width="46" height="20" viewBox="0 0 46 20" fill="none"><polyline points="2,16 10,13 18,15 26,8 34,10 44,4" stroke="#00C805" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div class="mkt-wl-right tabular">
-              <div class="mkt-wl-price">140.00 €</div>
-              <div class="mkt-wl-chg">+0.84%</div>
-            </div>
-          </button>
-          <button class="mkt-wl-row" data-wl="1">
-            <div>
-              <div class="mkt-wl-sym">MSCI World Tech</div>
-              <div class="mkt-wl-sub">IE00BM67HT60 · XETRA</div>
-            </div>
-            <svg width="46" height="20" viewBox="0 0 46 20" fill="none"><polyline points="2,15 12,11 20,12 28,6 36,7 44,3" stroke="#00C805" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div class="mkt-wl-right tabular">
-              <div class="mkt-wl-price">96.40 €</div>
-              <div class="mkt-wl-chg">+1.12%</div>
-            </div>
-          </button>
-          <button class="mkt-wl-row" data-wl="2">
-            <div>
-              <div class="mkt-wl-sym">Euro Stoxx 50</div>
-              <div class="mkt-wl-sub">DE0005933956 · XETRA</div>
-            </div>
-            <svg width="46" height="20" viewBox="0 0 46 20" fill="none"><polyline points="2,6 10,8 18,7 26,13 35,11 44,16" stroke="#FF5000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div class="mkt-wl-right tabular">
-              <div class="mkt-wl-price">52.80 €</div>
-              <div class="mkt-wl-chg neg">-0.18%</div>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <!-- ============ SKIN 2: INSTAGRAM-STYLE SOCIAL FEED (REAL PHOTOS) ============ -->
-      <div class="stealth-skin hidden" id="stealth-skin-feed">
-        <!-- Post 1 -->
-        <article class="feed-card">
-          <div class="feed-head">
-            <div class="feed-author">
-              <div class="feed-avatar"><img src="https://picsum.photos/id/64/120/120" alt="NA" onerror="window.fallbackStealthImg(this, 64)" /></div>
-              <div>
-                <div class="feed-name">nordic.architecture</div>
-                <div class="feed-time tabular" id="feed-timestamp">Aarhus · 2h</div>
-              </div>
-            </div>
-            <span class="feed-more-dots">···</span>
-          </div>
-
-          <div class="feed-media feed-photo-tap">
-            <img src="https://picsum.photos/id/1015/800/680" alt="Nordic coastal landscape" loading="eager" onerror="window.fallbackStealthImg(this, 1015)" />
-            <span class="feed-carousel-pill tabular" id="feed-carousel-badge">1/5</span>
-            <div class="feed-dbl-heart">
-              <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </div>
-          </div>
-
-          <div class="feed-dots" id="feed-dots">
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-          </div>
-
-          <div class="feed-actions">
-            <div class="feed-actions-left">
-              <button class="feed-icon-btn feed-like-btn" id="feed-heart-icon" aria-label="Like">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-              <button class="feed-icon-btn" aria-label="Comment">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </button>
-              <button class="feed-icon-btn" aria-label="Share">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-            </div>
-            <button class="feed-icon-btn feed-bm-trigger" id="btn-feed-bookmark" aria-label="Save">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            </button>
-          </div>
-
-          <div class="feed-likes-line tabular">1.284 „Gefällt mir“-Angaben</div>
-          <div class="feed-caption" id="feed-caption-1">
-            <strong>nordic.architecture</strong> Morning light over the fjord valley. Quiet proportions and natural stone along the shoreline. <span id="feed-status-tag" style="color:#0095F6;font-weight:750;"></span>
-          </div>
-          <div class="feed-comments-link">Alle 42 Kommentare ansehen</div>
-        </article>
-
-        <!-- Post 2 -->
-        <article class="feed-card">
-          <div class="feed-head">
-            <div class="feed-author">
-              <div class="feed-avatar"><img src="https://picsum.photos/id/91/120/120" alt="BK" onerror="window.fallbackStealthImg(this, 91)" /></div>
-              <div>
-                <div class="feed-name">bauhaus.archive</div>
-                <div class="feed-time">Hamburg · 5h</div>
-              </div>
-            </div>
-            <span class="feed-more-dots">···</span>
-          </div>
-
-          <div class="feed-media feed-photo-tap">
-            <img src="https://picsum.photos/id/1067/800/680" alt="Urban architecture at dusk" loading="lazy" onerror="window.fallbackStealthImg(this, 1067)" />
-            <span class="feed-carousel-pill tabular">1/5</span>
-            <div class="feed-dbl-heart">
-              <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </div>
-          </div>
-
-          <div class="feed-dots">
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-          </div>
-
-          <div class="feed-actions">
-            <div class="feed-actions-left">
-              <button class="feed-icon-btn feed-like-btn" aria-label="Like">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-              <button class="feed-icon-btn" aria-label="Comment">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </button>
-              <button class="feed-icon-btn" aria-label="Share">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-            </div>
-            <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            </button>
-          </div>
-
-          <div class="feed-likes-line tabular">892 „Gefällt mir“-Angaben</div>
-          <div class="feed-caption" id="feed-caption-2">
-            <strong>bauhaus.archive</strong> Evening reflections across glass facades and steel grid lines.
-          </div>
-          <div class="feed-comments-link">Alle 19 Kommentare ansehen</div>
-        </article>
-
-        <!-- Post 3 -->
-        <article class="feed-card">
-          <div class="feed-head">
-            <div class="feed-author">
-              <div class="feed-avatar"><img src="https://picsum.photos/id/177/120/120" alt="KL" onerror="window.fallbackStealthImg(this, 177)" /></div>
-              <div>
-                <div class="feed-name">kyoto.spaces</div>
-                <div class="feed-time">Nagano · 9h</div>
-              </div>
-            </div>
-            <span class="feed-more-dots">···</span>
-          </div>
-
-          <div class="feed-media feed-photo-tap">
-            <img src="https://picsum.photos/id/1018/800/680" alt="Highland ridge in soft mist" loading="lazy" onerror="window.fallbackStealthImg(this, 1018)" />
-            <span class="feed-carousel-pill tabular">1/5</span>
-            <div class="feed-dbl-heart">
-              <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </div>
-          </div>
-
-          <div class="feed-dots">
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-            <span class="feed-dot"></span>
-          </div>
-
-          <div class="feed-actions">
-            <div class="feed-actions-left">
-              <button class="feed-icon-btn feed-like-btn" aria-label="Like">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-              <button class="feed-icon-btn" aria-label="Comment">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </button>
-              <button class="feed-icon-btn" aria-label="Share">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-            </div>
-            <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            </button>
-          </div>
-
-          <div class="feed-likes-line tabular">2.105 „Gefällt mir“-Angaben</div>
-          <div class="feed-caption" id="feed-caption-3">
-            <strong>kyoto.spaces</strong> Quiet ridge trail after morning rain.
-          </div>
-          <div class="feed-comments-link">Alle 67 Kommentare ansehen</div>
-        </article>
-      </div>
 
       <!-- ============ SKIN 4: MESSENGER CHAT (WhatsApp Style) ============ -->
       <div class="stealth-skin chat-skin theme-wa hidden" id="stealth-skin-messenger">
@@ -4941,26 +4656,6 @@
       </div>
 
     </div>
-
-    <!-- Bottom Bar for Chart & Feed -->
-    <nav class="stealth-bottom-nav hidden" id="stealth-bottom-nav">
-      <button class="stealth-nav-item active" id="stealth-nav-0">
-        <span id="stealth-nav-ico-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-        <span id="stealth-nav-lbl-0">Märkte</span>
-      </button>
-      <button class="stealth-nav-item" id="stealth-nav-1">
-        <span id="stealth-nav-ico-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <span id="stealth-nav-lbl-1">Suche</span>
-      </button>
-      <button class="stealth-nav-item" id="stealth-nav-2">
-        <span id="stealth-nav-ico-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
-        <span id="stealth-nav-lbl-2">Watchlist</span>
-      </button>
-      <button class="stealth-nav-item" id="stealth-nav-3">
-        <span id="stealth-nav-ico-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-        <span id="stealth-nav-lbl-3">Depot</span>
-      </button>
-    </nav>
 
     <!-- Sticky Chat Input Bar for Messenger & Teams -->
     <div class="chat-input-bar hidden" id="chat-input-bar">
@@ -5056,7 +4751,7 @@
 
       <!-- Calm GPU-Scrolled Intensitäts-Graph -->
       <div class="profile-graph-card" id="profile-graph-card">
-        <svg class="profile-svg" id="profile-svg" viewBox="0 0 320 76" preserveAspectRatio="none">
+        <svg class="profile-svg" id="profile-svg" viewBox="0 0 320 96" preserveAspectRatio="none">
           <defs>
             <linearGradient id="curve-grad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.26" />
@@ -5067,23 +4762,16 @@
               <stop offset="100%" stop-color="var(--phase-pulse)" stop-opacity="0.03" />
             </linearGradient>
             <clipPath id="graph-clip-past">
-              <rect x="28" y="14" width="68" height="58" />
+              <rect x="28" y="16" width="68" height="74" />
             </clipPath>
             <clipPath id="graph-clip-future">
-              <rect x="96" y="14" width="218" height="58" />
+              <rect x="96" y="16" width="218" height="74" />
             </clipPath>
             <clipPath id="graph-clip-markers">
-              <rect x="28" y="0" width="286" height="76" />
+              <rect x="28" y="0" width="286" height="96" />
             </clipPath>
           </defs>
-          <line x1="28" y1="20" x2="314" y2="20" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-          <line x1="28" y1="31.5" x2="314" y2="31.5" stroke="var(--border)" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55" />
-          <line x1="28" y1="43" x2="314" y2="43" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-          <line x1="28" y1="54.5" x2="314" y2="54.5" stroke="var(--border)" stroke-width="0.7" stroke-dasharray="2 4" opacity="0.55" />
-          <line x1="28" y1="66" x2="314" y2="66" stroke="var(--border)" stroke-width="1" />
-          <text x="0" y="23" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
-          <text x="4" y="46" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
-          <text x="8" y="69" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
+          <g id="graph-grid-lines"></g>
           <g clip-path="url(#graph-clip-markers)">
             <g id="curve-markers-track"></g>
           </g>
@@ -5103,8 +4791,8 @@
               <path id="curve-pulse-line" d="" fill="none" stroke="var(--phase-pulse)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
             </g>
           </g>
-          <line id="curve-cursor" x1="96" y1="15" x2="96" y2="70" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="2 2"></line>
-          <circle id="curve-dot" cx="96" cy="66" r="4.8" fill="var(--primary)" stroke="#FFFFFF" stroke-width="1.8"></circle>
+          <line id="curve-cursor" x1="96" y1="16" x2="96" y2="88" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="2 2"></line>
+          <circle id="curve-dot" cx="96" cy="84" r="4.8" fill="var(--primary)" stroke="#FFFFFF" stroke-width="1.8"></circle>
         </svg>
         <div class="next-up-inline" id="player-next-up">Als Nächstes: 25 % Halten (2s)</div>
       </div>
@@ -5121,19 +4809,15 @@
         <p class="complete-sub" id="complete-sub" style="margin-bottom:16px;">Einheit abgeschlossen und gespeichert.</p>
 
         <div class="feedback-card" id="complete-feedback-card">
-          <div class="feedback-title">Wie hat sich diese Einheit angefühlt?</div>
+          <div class="feedback-title" data-i18n="effortTitle">Report intensity (optional)</div>
           <div class="feedback-grid">
             <button class="fb-btn" data-effort="easy">
               <span style="font-size:18px;">↑</span>
               <span data-i18n="effortEasy">Too Easy</span>
             </button>
-            <button class="fb-btn" data-effort="good">
-              <span style="font-size:18px;">✓</span>
-              <span data-i18n="effortGood">Just Right</span>
-            </button>
             <button class="fb-btn" data-effort="hard">
               <span style="font-size:18px;">↓</span>
-              <span data-i18n="effortHard">Intense</span>
+              <span data-i18n="effortHard">Too Intense</span>
             </button>
           </div>
           <div class="fb-advice hidden" id="fb-advice-box">
@@ -5302,7 +4986,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v64',
+          updateTitle: 'Updated to Vorn 2.0 (v69)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5319,7 +5003,7 @@
           sessionsLeftOne: '1 session left',
           sessionsLeftMany: '{n} sessions left',
           buildPhase: 'Build Phase · Level {id}/10',
-          maintPhase: 'Maintenance · Rotation',
+          maintPhase: 'Rotation · Active Flow',
           customPhase: 'Custom Protocol',
           stealthPhase: 'Focus Track',
           continuityTitle: 'Consistency & Milestones',
@@ -5354,10 +5038,10 @@
           backOverview: 'Back to Dashboard',
           repeatSession: 'Start Another Session',
           backupNow: 'Save Backup to Files',
-          effortTitle: 'How did this session feel?',
+          effortTitle: 'Report intensity (optional)',
           effortEasy: 'Too Easy',
           effortGood: 'Just Right',
-          effortHard: 'Intense',
+          effortHard: 'Too Intense',
           trialUnlocked: 'Trial passed! Level {id} is now permanently unlocked.',
           ranks: ['Foundation', 'Control', 'Stamina', 'Peak Power', 'Master'],
           badgesHeading: 'Mastery Badges',
@@ -5371,13 +5055,32 @@
           carbonUnlocked: '24K Carbon',
           // Tabs & Maintenance
           tabBuild: 'Build (1–10)',
-          tabMaint: 'Maintenance',
+          tabPillars: 'Focus & Mix',
+          pillarMixTitle: 'Auto-Mix (Recommended)',
+          pillarMixDesc: 'Rotates automatically across rigidity, edge control & explosive drive.',
+          pillarRigidityTitle: 'Rigidity & Hold',
+          pillarRigidityDesc: 'Peak holding strength and stability for firmer erections.',
+          pillarControlTitle: 'Edge Control',
+          pillarControlDesc: 'Staged elevator & wave control to manage arousal and timing.',
+          pillarExplosiveTitle: 'Explosive Drive',
+          pillarExplosiveDesc: 'Adaptive step roulette and fast-twitch pulses for peak power.',
+          onbIntensityLbl: 'Starting Intensity',
+          intLight: 'Light',
+          intRegular: 'Standard',
+          intIntense: 'Intense',
+          intUpPrompt: '2× easy in a row — increase intensity to {lvl}?',
+          intDownPrompt: '2× intense — ease intensity to {lvl}?',
+          intAdjustedUp: 'Intensity increased to {lvl}.',
+          intAdjustedDown: 'Intensity eased to {lvl}.',
+          intMaxNote: 'Strong! Already at maximum intensity.',
+          intMinNote: 'No rush — already at the gentlest intensity.',
+          tabMaint: 'Rotation',
           tabCustom: 'Custom',
-          maintBannerHtml: '<strong>Ongoing Maintenance Plan</strong><br>Maintains your peak level without progression pressure. Automatically rotates between 4-Stage Elevator, 5-Stage Precision, Wave, Step Roulette, and Endurance.',
-          maintToggleTitle: 'Maintenance Rotation Active',
+          maintBannerHtml: '<strong>Open Rotation Flow</strong><br>Fresh variety without fixed level pressure. Automatically rotates between 4-Stage Elevator, 5-Stage Precision, Wave, Step Roulette, and Endurance.',
+          maintToggleTitle: 'Automatic Rotation Active',
           maintToggleSub: 'Automatically switches profile after each session',
           maintNextPreview: 'Next Rotation ({cur}/{tot}): {title}',
-          maintActivateBtn: 'Start / Apply Maintenance Plan',
+          maintActivateBtn: 'Start / Apply Rotation',
           maintSkipBtn: 'Switch to Next Rotation Profile',
           // Custom Builder
           presetElev4: '4-Stage (25%)',
@@ -5450,8 +5153,8 @@
           onbOpt2Desc: 'Starts at Control 3 — staged elevator control & first pulses.',
           onbOpt3Title: 'Experienced / Switching Apps',
           onbOpt3Desc: 'Unlocks all 10 levels immediately — starts with Step Roulette (Level 7).',
-          onbOpt4Title: 'Ongoing Maintenance Plan',
-          onbOpt4Desc: 'Maintain your level with automatic profile rotation and zero pressure.',
+          onbOpt4Title: 'Open Rotation Flow',
+          onbOpt4Desc: 'Vary your sessions automatically across top profiles with zero pressure.',
           onbRhythmLbl: 'Daily Rhythm (Sessions per Day)',
           onbRhythm1: '1× daily',
           onbRhythm2: '2× daily',
@@ -5483,7 +5186,7 @@
           skinFeed: 'Social Feed',
           skinReader: 'Reader',
           setStealthLaunchLbl: 'Start Directly in Stealth',
-          setStealthLaunchSub: 'Opens the camouflage view immediately on app launch',
+          setStealthLaunchSub: 'Opens camouflage on launch (Exit: double-tap header or swipe right)',
           setSignalsHead: 'Audio & Light Elevator',
           releaseStartBtn: '🌿 Optional: 2-Min Contrast Release (Downtraining)',
           releaseTitle: '2-Min Contrast Release',
@@ -5599,8 +5302,8 @@
             '<li><strong>After ~30 days (Strength Gain):</strong> True muscle adaptation kicks in — noticeably stronger peak rigidity, firmer contractions, and faster recovery.</li>' +
             '<li><strong>After ~60 days / 2 months (Plateau &amp; Precision):</strong> Peak strength and fine motor control (like 4-/5-stage Elevator &amp; Step Roulette) stabilize at their full potential.</li>' +
             '</ul></div>' +
-            '<div class="help-card"><h4>When Does Maintenance Make Sense?</h4>' +
-            '<p>Switch to the <strong>Maintenance Plan</strong> after ~60 days (once Levels 8–10 feel solid) — or right away if you already start with solid baseline training. Without regular cues, muscle tone fades after 3–4 weeks. In Maintenance mode, <strong>1–2 short sessions per day</strong> (or 4–5× per week) with automatic profile rotation are enough to lock in your peak level with zero pressure.</p></div>',
+            '<div class="help-card"><h4>When Does Rotation Flow Make Sense?</h4>' +
+            '<p>Switch to the <strong>Open Rotation Flow</strong> after ~60 days (once Levels 8–10 feel solid) — or right away if you already start with solid baseline training. Without regular cues, muscle tone fades after 3–4 weeks. In Rotation mode, <strong>1–2 short sessions per day</strong> (or 4–5× per week) with automatic profile rotation keep your control and stamina sharp with zero pressure.</p></div>',
           helpHtmlStealth:
             '<div class="help-card"><h4>Focus &amp; Breathing</h4>' +
             '<p>Short, structured interval sessions help regulate breathing, lower stress, and sharpen concentration throughout the day.</p></div>' +
@@ -5621,7 +5324,7 @@
           bkInvalid: 'Invalid backup file. Please select a valid .json file.',
           // Feedback Advice
           fbMaintHard: 'Saved. Feel free to take just 1–2 lighter sessions tomorrow.',
-          fbMaintOk: 'Saved. Your next maintenance rotation is queued up.',
+          fbMaintOk: 'Saved. Your next rotation profile is queued up.',
           fbQuickOk: 'Saved. Your regular training plan remains unchanged.',
           fbEasy2x: '2× easy in a row — jump straight to {lvl}?',
           fbEasyBtn: 'Level Up',
@@ -5722,7 +5425,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v64 aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v69) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5739,7 +5442,7 @@
           sessionsLeftOne: 'Noch 1 Einheit fällig',
           sessionsLeftMany: 'Noch {n} Einheiten fällig',
           buildPhase: 'Aufbauphase · Stufe {id}/10',
-          maintPhase: 'Erhaltungsplan · Rotation',
+          maintPhase: 'Rotation · Freier Flow',
           customPhase: 'Eigene Übung',
           stealthPhase: 'Fokus-Pfad',
           continuityTitle: 'Kontinuität & Meilensteine',
@@ -5774,10 +5477,10 @@
           backOverview: 'Zurück zur Übersicht',
           repeatSession: 'Noch eine Einheit starten',
           backupNow: 'Backup jetzt in „Dateien“ sichern',
-          effortTitle: 'Wie hat sich diese Einheit angefühlt?',
+          effortTitle: 'Abweichung melden (optional)',
           effortEasy: 'Zu leicht',
           effortGood: 'Genau richtig',
-          effortHard: 'Anstrengend',
+          effortHard: 'Zu anstrengend',
           trialUnlocked: 'Probelauf bestanden! Stufe {id} ist jetzt dauerhaft freigeschaltet.',
           ranks: ['Basis', 'Kontrolle', 'Ausdauer', 'Spitzenkraft', 'Master'],
           badgesHeading: 'Meisterschafts-Abzeichen',
@@ -5791,13 +5494,32 @@
           carbonUnlocked: '24K Carbon',
           // Tabs & Maintenance
           tabBuild: 'Aufbau (1–10)',
-          tabMaint: 'Erhaltung',
+          tabPillars: 'Fokus & Mix',
+          pillarMixTitle: 'Auto-Mix (Empfohlen)',
+          pillarMixDesc: 'Rotiert automatisch durch Steifigkeit, Kontrolle & Explosivität.',
+          pillarRigidityTitle: 'Steifigkeit & Halt',
+          pillarRigidityDesc: 'Maximalkraft & lange Haltephasen für stabile Festigkeit.',
+          pillarControlTitle: 'Erregungs-Kontrolle',
+          pillarControlDesc: 'Fahrstuhl & Welle zur präzisen Steuerung von Erregung & Timing.',
+          pillarExplosiveTitle: 'Explosivität & Tempo',
+          pillarExplosiveDesc: 'Step Roulette & schnelle Pulse für kraftvolle Kontraktionen.',
+          onbIntensityLbl: 'Start-Intensität',
+          intLight: 'Einstieg',
+          intRegular: 'Regulär',
+          intIntense: 'Intensiv',
+          intUpPrompt: '2× in Folge leicht – Intensität auf {lvl} erhöhen?',
+          intDownPrompt: '2× sehr intensiv – Intensität auf {lvl} senken?',
+          intAdjustedUp: 'Intensität auf {lvl} erhöht.',
+          intAdjustedDown: 'Intensität auf {lvl} gesenkt.',
+          intMaxNote: 'Stark! Du trainierst bereits auf maximaler Intensität.',
+          intMinNote: 'Kein Druck – du bist bereits auf der sanftesten Stufe.',
+          tabMaint: 'Rotation',
           tabCustom: 'Eigene Übung',
-          maintBannerHtml: '<strong>Dauerhafter Erhaltungsplan</strong><br>Hält dein erreichtes Niveau ohne Steigerungsdruck. Jede Einheit rotiert automatisch zwischen 4-Stufen-Fahrstuhl, 5-Stufen-Präzision, Welle, Step Roulette und Kraftausdauer.',
-          maintToggleTitle: 'Erhaltungs-Rotation aktiv',
+          maintBannerHtml: '<strong>Offener Rotations-Flow</strong><br>Wechselnde Reize für Kontrolle, Tempo und Alltagstauglichkeit – ohne starren Stufenzwang. Jede Einheit rotiert automatisch zwischen 4-Stufen-Fahrstuhl, 5-Stufen-Präzision, Welle, Step Roulette und Fokus-Halten.',
+          maintToggleTitle: 'Automatische Rotation aktiv',
           maintToggleSub: 'Wechselt nach jeder Session automatisch das Profil',
           maintNextPreview: 'Nächste Rotation ({cur}/{tot}): {title}',
-          maintActivateBtn: 'Erhaltungsplan starten / übernehmen',
+          maintActivateBtn: 'Rotation starten / übernehmen',
           maintSkipBtn: 'Nächstes Rotations-Profil wählen',
           // Custom Builder
           presetElev4: '4-Stufen (25%)',
@@ -5870,8 +5592,8 @@
           onbOpt2Desc: 'Startet mit Aufbau 3 – Stufen-Kontrolle (Fahrstuhl) & erste Pulse.',
           onbOpt3Title: 'Erfahren / Umsteiger (alle 10 Stufen frei)',
           onbOpt3Desc: 'Schaltet alle 10 Stufen sofort frei – startet mit Step Roulette (Stufe 7).',
-          onbOpt4Title: 'Dauerhafter Erhaltungsplan',
-          onbOpt4Desc: 'Niveau halten mit automatischer Profil-Rotation ohne Steigerungsdruck.',
+          onbOpt4Title: 'Offener Rotations-Flow',
+          onbOpt4Desc: 'Abwechslungsreiche Profil-Rotation für Kontrolle & Alltag – ohne Stufenzwang.',
           onbRhythmLbl: 'Tagesrhythmus (Einheiten pro Tag)',
           onbRhythm1: '1× täglich',
           onbRhythm2: '2× täglich',
@@ -5903,7 +5625,7 @@
           skinFeed: 'Social-Feed',
           skinReader: 'Artikel',
           setStealthLaunchLbl: 'Direkt im Stealth-Modus starten',
-          setStealthLaunchSub: 'Öffnet beim App-Start sofort die gewählte Tarn-Ansicht',
+          setStealthLaunchSub: 'Startet getarnt (Zurück: Doppeltipp Kopfzeile oder nach rechts wischen)',
           setSignalsHead: 'Signale & Licht-Fahrstuhl',
           releaseStartBtn: '🌿 Optional: 2-Min.-Kontrast-Lösen (Downtraining)',
           releaseTitle: '2-Min. Kontrast-Lösen',
@@ -6019,8 +5741,8 @@
             '<li><strong>Nach ca. 30 Tagen (Kraftaufbau):</strong> Echte Muskelanpassung setzt ein – im Schnitt spürbar höhere Maximalhärte (Rigidität), kräftigere Kontraktionen beim Höhepunkt und schnellere Erholung.</li>' +
             '<li><strong>Nach ca. 60 Tagen / 2 Monaten (Plateau &amp; Feinsteuerung):</strong> Maximalkraft und feine Stufenkontrolle (Fahrstuhl &amp; Step Roulette) erreichen ihr stabiles Leistungsplateau.</li>' +
             '</ul></div>' +
-            '<div class="help-card"><h4>Wann ist das Erhaltungstraining sinnvoll?</h4>' +
-            '<p>Wechsle nach rund 60 Tagen (sobald Stufe 8–10 sauber sitzt) in den <strong>Erhaltungsplan</strong> – oder direkt früher, wenn du bereits mit gutem Grundtraining startest. Ohne Reiz baut der Muskel nach 3–4 Wochen wieder ab. Im Erhaltungsmodus reichen <strong>1–2 kurze Einheiten pro Tag</strong> (oder 4–5× pro Woche) mit automatischer Profil-Rotation aus, um dein Plateau dauerhaft und ohne Steigerungsdruck zu halten.</p></div>',
+            '<div class="help-card"><h4>Wann ist der Rotations-Flow sinnvoll?</h4>' +
+            '<p>Wechsle nach rund 60 Tagen (sobald Stufe 8–10 sauber sitzt) in den <strong>Offenen Rotations-Flow</strong> – oder direkt früher, wenn du bereits mit gutem Grundtraining startest. Ohne regelmäßige Reize lässt die Muskelspannung nach 3–4 Wochen wieder nach. In der Rotation reichen <strong>1–2 kurze Einheiten pro Tag</strong> (oder 4–5× pro Woche) mit automatischem Profilwechsel aus, um Kontrolle, Tempo und Alltagstauglichkeit dauerhaft hochzuhalten.</p></div>',
           helpHtmlStealth:
             '<div class="help-card"><h4>Atem- &amp; Fokus-Training</h4>' +
             '<p>Kurze, strukturierte Intervall-Einheiten helfen dabei, den Atem zu beruhigen, Stress abzubauen und die Konzentration im Alltag zu schärfen.</p></div>' +
@@ -6041,7 +5763,7 @@
           bkInvalid: 'Ungültige Backup-Datei. Bitte eine gültige .json-Datei wählen.',
           // Feedback Advice
           fbMaintHard: 'Gespeichert. Nimm dir morgen gerne nur 1–2 lockere Einheiten.',
-          fbMaintOk: 'Gespeichert. Die nächste Erhaltungs-Rotation wartet schon auf dich.',
+          fbMaintOk: 'Gespeichert. Das nächste Rotations-Profil steht schon bereit.',
           fbQuickOk: 'Gespeichert. Dein regulärer Trainingsplan bleibt unverändert.',
           fbEasy2x: '2× in Folge leicht – direkt weiter zu {lvl}?',
           fbEasyBtn: 'Aufsteigen',
@@ -6158,7 +5880,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 64;
+      const APP_VERSION = 69;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6170,10 +5892,14 @@
         unlockedLevelId: 4,
         stealthSkin: 'auto',
         stealthOnLaunch: false,
+        stealthHintSeen: false,
         stealthWaName: 'Alex M.',
         stealthTeamsName: '',
         dailyGoal: 3,
-        selectedMode: 'level',
+        selectedMode: 'pillar',
+        selectedPillar: 'mix',
+        intensityLevel: 2,
+        mixIndex: 0,
         selectedLevelId: 4,
         customWorkout: {
           title: 'Eigene Übung',
@@ -6289,7 +6015,16 @@
           if (!Array.isArray(merged.reminderTimes) || merged.reminderTimes.length !== 3) {
             merged.reminderTimes = ['09:00', '14:00', '19:00'];
           }
-          if (merged.selectedMode === 'release') merged.selectedMode = 'level';
+          if (merged.selectedMode === 'release' || merged.selectedMode === 'level' || merged.selectedMode === 'maintenance') {
+            merged.selectedMode = 'pillar';
+          }
+          if (!['mix', 'rigidity', 'control', 'explosive'].includes(merged.selectedPillar)) {
+            merged.selectedPillar = 'mix';
+          }
+          merged.intensityLevel = Math.max(1, Math.min(3, Number(merged.intensityLevel) || 2));
+          if (merged.theme === 'carbon') merged.theme = 'obsidian';
+          if (merged.soundProfile === 'warm') merged.soundProfile = 'soft';
+          if (merged.stealthSkin === 'chart' || merged.stealthSkin === 'feed') merged.stealthSkin = 'auto';
           if (!parsed.unlockedLevelId) merged.unlockedLevelId = Math.max(4, Number(merged.selectedLevelId) || 4);
           syncUnlockedLevelFromCompletions(merged);
           if (merged.totalSessions > 0) merged.onboarded = true;
@@ -6599,8 +6334,8 @@
           {
             id: 'maintenance',
             earned: ((appState.levelCompletions && appState.levelCompletions.maintenance) || 0) >= 10,
-            title: isDe ? 'Plateau-Hüter' : 'Maintenance Keeper',
-            desc: isDe ? '10+ Einheiten im Erhaltungsplan' : '10+ Maintenance sessions',
+            title: isDe ? 'Rotations-Flow' : 'Rotation Flow',
+            desc: isDe ? '10+ Einheiten in der Rotation' : '10+ Rotation sessions',
             svg: '<svg viewBox="0 0 36 36" fill="none"><path d="M18 4L30 9V18C30 25 24.5 30 18 32C11.5 30 6 25 6 18V9L18 4Z" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><path d="M13 18.5L16.5 22L23.5 14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
           },
           {
@@ -6699,17 +6434,60 @@
         };
       }
 
-      function getBaseProgramWorkout() {
-        if (appState.selectedMode === 'maintenance') {
-          const base = getMaintenanceLevel();
-          const locTitle = getLevelTitle(base);
-          const part = locTitle.includes('–') ? locTitle.split('–')[1].trim() : locTitle;
-          return Object.assign({}, base, {
-            isMaintenance: true,
-            title: t('tabMaint') + ' · ' + part,
-            tagline: getLevelTagline(base)
-          });
+      const PILLAR_ROTATION = ['rigidity', 'control', 'explosive'];
+
+      function getIntensityLabel(lvl) {
+        if (lvl === 1) return t('intLight');
+        if (lvl === 3) return t('intIntense');
+        return t('intRegular');
+      }
+
+      function buildPillarWorkout(pillarKey, intensity) {
+        const iLvl = Math.max(1, Math.min(3, Number(intensity) || 2));
+        if (pillarKey === 'rigidity') {
+          const cfg = iLvl === 1
+            ? { pattern: 'soft', contractSec: 6, restSec: 6, reps: 8, sets: 1, pulses: 4 }
+            : (iLvl === 2
+              ? { pattern: 'standard', contractSec: 8, restSec: 7, reps: 8, sets: 1, pulses: 6 }
+              : { pattern: 'standard', contractSec: 10, restSec: 8, reps: 10, sets: 1, pulses: 10 });
+          return Object.assign({
+            id: 'rigidity',
+            pillar: 'rigidity',
+            title: t('pillarRigidityTitle'),
+            tagline: t('pillarRigidityDesc'),
+            downSec: 3, setRestSec: 12, pulseSec: 1
+          }, cfg);
         }
+        if (pillarKey === 'explosive') {
+          const cfg = iLvl === 1
+            ? { pattern: 'random4', contractSec: 8, restSec: 6, reps: 5, sets: 1, pulses: 8 }
+            : (iLvl === 2
+              ? { pattern: 'random4', contractSec: 8, restSec: 6, reps: 6, sets: 1, pulses: 10 }
+              : { pattern: 'random5', contractSec: 10, restSec: 6, reps: 6, sets: 1, pulses: 14 });
+          return Object.assign({
+            id: 'explosive',
+            pillar: 'explosive',
+            title: t('pillarExplosiveTitle'),
+            tagline: t('pillarExplosiveDesc'),
+            downSec: 3, setRestSec: 12, pulseSec: 1
+          }, cfg);
+        }
+        const useWave = (appState.totalSessions || 0) % 2 === 1 && iLvl === 2;
+        const cfg = iLvl === 1
+          ? { pattern: 'elevator', contractSec: 6, restSec: 6, reps: 8, sets: 1, pulses: 4 }
+          : (iLvl === 2
+            ? { pattern: useWave ? 'wave' : 'elevator4', contractSec: 8, restSec: 6, reps: 6, sets: 1, pulses: 6 }
+            : { pattern: 'elevator5', contractSec: 10, restSec: 6, reps: 6, sets: 1, pulses: 8 });
+        return Object.assign({
+          id: 'control',
+          pillar: 'control',
+          title: t('pillarControlTitle'),
+          tagline: t('pillarControlDesc'),
+          downSec: 3, setRestSec: 12, pulseSec: 1
+        }, cfg);
+      }
+
+      function getBaseProgramWorkout() {
         if (appState.selectedMode === 'custom') {
           const cw = appState.customWorkout;
           const mapNames = {
@@ -6728,12 +6506,13 @@
             tagline: (mapNames[cw.pattern] || t('customPhase')) + ' · ' + cw.reps + '×' + cw.sets + (cw.pulses > 0 ? ' + ' + cw.pulses + ' ' + (getLang() === 'de' ? 'Pulse' : 'Pulses') : '')
           }, cw);
         }
-        const baseLvl = LEVELS.find((l) => l.id === appState.selectedLevelId) || LEVELS[0];
-        return Object.assign({}, baseLvl, {
-          title: getLevelTitle(baseLvl),
-          tagline: getLevelTagline(baseLvl),
-          isTrial: false
-        });
+        const isMix = (appState.selectedPillar || 'mix') === 'mix';
+        const activePillar = isMix
+          ? PILLAR_ROTATION[(appState.mixIndex || 0) % PILLAR_ROTATION.length]
+          : appState.selectedPillar;
+        const w = buildPillarWorkout(activePillar, appState.intensityLevel || 2);
+        w.isMix = isMix;
+        return w;
       }
 
       function getActiveWorkout() {
@@ -7272,9 +7051,8 @@
         } else if (activeQuickLevelId) {
           const qKey = String(activeQuickLevelId);
           appState.levelCompletions[qKey] = (appState.levelCompletions[qKey] || 0) + 1;
-        } else if (appState.selectedMode === 'maintenance') {
-          appState.levelCompletions['maintenance'] = (appState.levelCompletions['maintenance'] || 0) + 1;
-          appState.maintenanceIndex = ((appState.maintenanceIndex || 0) + 1) % MAINTENANCE_ROTATION_IDS.length;
+        } else if (appState.selectedMode === 'pillar' && (appState.selectedPillar || 'mix') === 'mix') {
+          appState.mixIndex = ((appState.mixIndex || 0) + 1) % PILLAR_ROTATION.length;
         } else {
           const activeKey = appState.selectedMode === 'custom' ? 'custom' : String(appState.selectedLevelId);
           appState.levelCompletions[activeKey] = (appState.levelCompletions[activeKey] || 0) + 1;
@@ -7324,12 +7102,12 @@
 
       function applyTheme(themeKey) {
         let valid = normalizeTheme(themeKey);
-        if (valid === 'carbon' && !isCarbonUnlocked()) valid = 'obsidian';
+        if (valid === 'carbon') valid = 'obsidian';
         appState.theme = valid;
         document.body.setAttribute('data-theme', valid);
         const metaEl = document.getElementById('meta-theme-color');
         if (metaEl) metaEl.setAttribute('content', THEME_META[valid].bg);
-        document.querySelectorAll('.theme-btn').forEach((btn) => {
+        document.querySelectorAll('.theme-swatch-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.themeChoice === valid);
         });
         generateAppIcon(valid);
@@ -7767,26 +7545,26 @@
         document.getElementById('hdr-title').textContent = t('welcome');
 
         document.getElementById('btn-open-levels').textContent = t('programsBtn');
-        
         document.getElementById('lbl-today-short').textContent = t('todayShort');
         document.getElementById('btn-workout-info').textContent = t('details') + ' ›';
-        document.getElementById('lbl-daily-activity').textContent = t('dailyActivity');
+        const dailyActEl = document.getElementById('lbl-daily-activity');
+        if (dailyActEl) dailyActEl.textContent = t('dailyActivity');
         document.getElementById('btn-open-stats').textContent = t('statsBtn');
         document.getElementById('btn-discreet').classList.toggle('active', stealthActive);
         document.getElementById('btn-player-discreet').classList.toggle('active', stealthActive);
 
-        // Continuity labels
-        const contCardLabel = document.querySelector('#cont-box-streak').closest('.card').querySelector('.card-label');
-        if (contCardLabel) contCardLabel.textContent = t('continuityTitle');
+        const contTitleEl = document.getElementById('lbl-continuity-title');
+        if (contTitleEl) contTitleEl.textContent = t('continuityTitle');
         document.querySelector('#cont-box-streak .streak-cap').textContent = t('goalStreak');
         document.querySelector('#cont-box-week .streak-cap').textContent = t('thisWeek');
         document.getElementById('cont-sub-week').textContent = t('daysActive');
         document.querySelector('#cont-box-total .streak-cap').textContent = t('activeDays');
 
-        // Onboarding & Complete labels
         document.querySelector('.onb-kicker').textContent = t('onbKicker');
-        document.querySelector('.onb-title').textContent = t('onbTitle');
-        document.querySelector('.onb-sub').textContent = t('onbSub');
+        document.querySelector('.onb-title').textContent = lang === 'de' ? 'Wähle deinen Fokus' : 'Choose your focus';
+        document.querySelector('.onb-sub').textContent = lang === 'de'
+          ? 'Wähle deinen Schwerpunkt – du kannst jederzeit wechseln, und die Intensität passt sich automatisch an.'
+          : 'Pick your primary performance focus — you can switch anytime, and intensity adapts automatically.';
         document.getElementById('btn-onb-finish').textContent = t('onbFinish');
         document.getElementById('btn-onb-import').textContent = t('onbImport');
         document.getElementById('btn-onb-skip').textContent = t('onbSkip');
@@ -7801,101 +7579,34 @@
 
         const active = getBaseProgramWorkout();
         const durText = formatMinutes(estimateDurationSec(active)) + (lang === 'de' ? ' Min.' : ' min');
-        const cleanTitle = (function(raw, isMaint) {
-          let base = String(raw || '').replace(/\s*\([^)]*\)/g, '').trim();
-          if (isMaint && base.includes('·')) {
-            base = base.split('·').slice(1).join('·').trim();
-          } else {
-            const parts = base.split(/\s+[–—-]\s+/);
-            base = parts.length > 1 ? parts.slice(1).join(' – ') : base;
-          }
-          return base.trim();
-        })(active.title, appState.selectedMode === 'maintenance');
-        document.getElementById('dash-workout-title').textContent = cleanTitle;
+        document.getElementById('dash-workout-title').textContent = active.title;
         document.getElementById('dash-sparkline').innerHTML = getSparklineSVG(active.pattern || 'standard');
 
         const modeChip = document.getElementById('dash-mode-chip');
-        const lvlKey = appState.selectedMode === 'custom' ? 'custom' : (appState.selectedMode === 'maintenance' ? 'maintenance' : String(active.id));
-        const doneInLevel = appState.levelCompletions[lvlKey] || 0;
-        const progWrap = document.getElementById('dash-level-progress-wrap');
-        const lvlBanner = document.getElementById('level-up-banner');
-        const lvlUpBtn = document.getElementById('btn-level-up');
-
-        const postureBar = document.getElementById('posture-transfer-bar');
-        const btnDashStand = document.getElementById('btn-dash-stand');
-        const btnDashWalk = document.getElementById('btn-dash-walk');
-        if (btnDashStand) btnDashStand.textContent = t('standBtnShort');
-        if (btnDashWalk) btnDashWalk.textContent = t('walkBtnShort');
-
-        if (appState.selectedMode === 'maintenance') {
-          modeChip.textContent = t('maintPhase');
-          modeChip.className = 'program-kicker maintenance';
-          progWrap.classList.add('hidden');
-          lvlBanner.classList.add('hidden');
-          if (postureBar) postureBar.classList.add('hidden');
-          document.getElementById('dash-workout-sub').textContent =
-            'Rotation ' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + ' · ~' + durText;
-        } else if (appState.selectedMode === 'level') {
-          modeChip.textContent = (lang === 'de' ? 'Stufe ' + active.id + '/10' : 'Level ' + active.id + '/10');
-          modeChip.className = 'program-kicker';
-          const target = active.targetSessions || 10;
-          const pctLvl = Math.min(100, Math.round((doneInLevel / target) * 100));
-          const reqPosture = active.id >= POSTURE_REQ_MIN_LEVEL;
-          const postureDone = reqPosture ? getLevelPostureDone(appState, active.id) : 0;
-          const postureMissing = reqPosture && postureDone < POSTURE_REQ_COUNT;
-
-          progWrap.classList.remove('hidden');
-          document.getElementById('dash-level-fill').style.width = pctLvl + '%';
-          document.getElementById('dash-workout-sub').textContent = (reqPosture && postureMissing)
-            ? (doneInLevel + '/' + target + ' · 🚶 ' + postureDone + '/' + POSTURE_REQ_COUNT + ' · ~' + durText)
-            : (doneInLevel + '/' + target + ' · ~' + durText);
-
-          if (postureBar) {
-            if (postureMissing) {
-              document.getElementById('posture-transfer-label').textContent =
-                t('postureTransferLbl', { done: postureDone, req: POSTURE_REQ_COUNT });
-              postureBar.classList.remove('hidden');
-            } else {
-              postureBar.classList.add('hidden');
-            }
-          }
-
-          if (doneInLevel >= target && !postureMissing && active.id < LEVELS.length) {
-            lvlBanner.classList.remove('hidden');
-            lvlUpBtn.textContent = lang === 'de' ? 'Wechseln' : 'Level Up';
-            document.getElementById('level-up-text').textContent = lang === 'de'
-              ? 'Stufe gemeistert – bereit für Stufe ' + (active.id + 1) + '?'
-              : 'Level mastered — unlock Level ' + (active.id + 1) + '?';
-          } else if (doneInLevel >= target && !postureMissing && active.id === LEVELS.length) {
-            lvlBanner.classList.remove('hidden');
-            lvlUpBtn.textContent = lang === 'de' ? 'Starten' : 'Switch';
-            document.getElementById('level-up-text').textContent = lang === 'de'
-              ? 'Aufbau abgeschlossen – in den Erhaltungsplan wechseln?'
-              : 'Build complete — switch to Maintenance Plan?';
-          } else {
-            lvlBanner.classList.add('hidden');
-          }
-
-        } else {
+        if (appState.selectedMode === 'custom') {
           modeChip.textContent = t('customPhase');
           modeChip.className = 'program-kicker';
-          progWrap.classList.add('hidden');
-          lvlBanner.classList.add('hidden');
-          if (postureBar) postureBar.classList.add('hidden');
-          document.getElementById('dash-workout-sub').textContent = doneInLevel + '× · ~' + durText;
+          document.getElementById('dash-workout-sub').textContent = '~' + durText;
+        } else if (active.isMix) {
+          modeChip.textContent = 'Auto-Mix · ' + (((appState.mixIndex || 0) % PILLAR_ROTATION.length) + 1) + '/3';
+          modeChip.className = 'program-kicker maintenance';
+          document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
+        } else {
+          modeChip.textContent = lang === 'de' ? 'Performance-Fokus' : 'Performance Focus';
+          modeChip.className = 'program-kicker';
+          document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
         }
 
-        // Hero Activity Ring & Rank
         const todayCount = appState.history[getTodayKey()] || 0;
         const goal = appState.dailyGoal;
         const remaining = Math.max(0, goal - todayCount);
-        document.getElementById('dash-rank-pill').textContent = getUserRank();
         document.getElementById('dash-goal-text').textContent = remaining === 0
           ? t('dailyGoalDone')
           : (remaining === 1 ? t('sessionsLeftOne') : t('sessionsLeftMany', { n: remaining }));
         document.getElementById('dash-goal-count').textContent = todayCount + '/' + goal;
-        document.getElementById('dash-hero-sub').textContent =
-          (lang === 'de' ? 'Freigeschaltet: Stufe ' : 'Unlocked: Level ') + (appState.unlockedLevelId || 1) + '/10';
+        document.getElementById('dash-hero-sub').textContent = remaining === 0
+          ? (lang === 'de' ? 'Tagesziel erledigt · optional 2 Min. Lösen' : 'Daily goal done · optional 2-Min Release')
+          : (lang === 'de' ? 'Heute locker über den Tag verteilen' : 'Space out calmly through your day');
 
         const heroCirc = 2 * Math.PI * 38;
         const heroFrac = Math.min(1, todayCount / Math.max(1, goal));
@@ -7911,7 +7622,6 @@
           heroRelBtn.textContent = releasedToday > 0 ? t('heroRelDone') : t('heroRelPill');
         }
 
-        // Continuity Tiles
         const streakInfo = getGoalStreakWithJokers();
         document.getElementById('cont-val-streak').textContent = streakInfo.streak;
         const jokerBadge = document.getElementById('cont-joker-badge');
@@ -7927,9 +7637,8 @@
 
         const totalInfo = getTotalActiveDaysAndMilestone();
         document.getElementById('cont-val-total').textContent = totalInfo.activeDays;
-        document.getElementById('cont-sub-total').textContent = t('nextTarget', { n: totalInfo.nextMilestone });
+        document.getElementById('cont-sub-total').textContent = lang === 'de' ? 'gesamt' : 'total';
 
-        renderWeekChart(streakInfo);
         renderNudgeBanners();
       }
 
@@ -7962,21 +7671,8 @@
       }
 
       function getDayGimmickHtml(count, hasRelease, isJokerDay) {
-        if (isJokerDay) {
-          return '<span>🛡</span>' + (hasRelease ? '<span>🌿</span>' : '');
-        }
-        let icons = '';
-        if (count >= 5) {
-          icons += '<span>🍆</span>';
-        } else if (count === 4) {
-          icons += '<span>💪</span>';
-        } else if (count === 3) {
-          icons += '<span class="g-star">✦</span>';
-        }
-        if (hasRelease) {
-          icons += '<span>🌿</span>';
-        }
-        return icons;
+        if (isJokerDay) return '<span>🛡</span>' + (hasRelease ? '<span>🌿</span>' : '');
+        return hasRelease ? '<span>🌿</span>' : '';
       }
 
       function renderWeekChart(precomputedStreakInfo) {
@@ -8035,8 +7731,32 @@
         const relSuffix = selRelease > 0
           ? (' · 🌿 ' + (getLang() === 'de' ? (selRelease + '× gelöst') : (selRelease + '× release')))
           : '';
-        document.getElementById('day-detail-caption').innerHTML =
-          '<span>' + labelPrefix + '</span><span>' + unitTxt + jokerSuffix + relSuffix + '</span>';
+        const oldestDate = new Date(today);
+        oldestDate.setDate(today.getDate() - 6);
+        const oldestKey = formatDateKey(oldestDate);
+        const canPrev = selectedChartDateKey > oldestKey;
+        const canNext = selectedChartDateKey < todayKey;
+        const capEl = document.getElementById('day-detail-caption');
+        capEl.innerHTML =
+          '<span class="day-nav-wrap">' +
+          '<button type="button" class="day-nav-btn" id="btn-chart-prev"' + (canPrev ? '' : ' disabled') + ' aria-label="Previous day">‹</button>' +
+          '<span>' + labelPrefix + '</span>' +
+          '<button type="button" class="day-nav-btn" id="btn-chart-next"' + (canNext ? '' : ' disabled') + ' aria-label="Next day">›</button>' +
+          '</span><span>' + unitTxt + jokerSuffix + relSuffix + '</span>';
+        const prevBtn = document.getElementById('btn-chart-prev');
+        const nextBtn = document.getElementById('btn-chart-next');
+        if (prevBtn) prevBtn.addEventListener('click', () => {
+          const dShift = new Date(selectedDateObj);
+          dShift.setDate(dShift.getDate() - 1);
+          const kShift = formatDateKey(dShift);
+          if (kShift >= oldestKey) { selectedChartDateKey = kShift; renderWeekChart(); }
+        });
+        if (nextBtn) nextBtn.addEventListener('click', () => {
+          const dShift = new Date(selectedDateObj);
+          dShift.setDate(dShift.getDate() + 1);
+          const kShift = formatDateKey(dShift);
+          if (kShift <= todayKey) { selectedChartDateKey = kShift; renderWeekChart(); }
+        });
       }
 
       /* =========================================================
@@ -8118,92 +7838,69 @@
 
       function renderLevelsSheet() {
         const lang = getLang();
-        document.getElementById('sheet-levels-title').textContent = lang === 'de' ? 'Trainingsprogramme' : 'Training Programs';
+        document.getElementById('sheet-levels-title').textContent = lang === 'de' ? 'Trainings-Fokus' : 'Training Focus';
         const container = document.getElementById('panel-levels');
         container.innerHTML = '';
-        const groups = [
-          'Basis (Wahrnehmung & 50 %)',
-          'Aufbau (Koordination & Fahrstuhl)',
-          'Fortgeschritten (Präzision & Zufall)',
-          'Experte (Kompakt-Performance)'
-        ];
-        const groupEn = ['Foundation (50% Control)', 'Control (Elevator)', 'Stamina & Precision', 'Peak & Master'];
-        const maxUnlocked = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId || 1);
 
-        const activeLvlId = Number(appState.selectedLevelId) || 1;
-        groups.forEach((group, gIdx) => {
-          const groupLevels = LEVELS.filter((l) => l.group === group);
-          const maxIdInGroup = Math.max(...groupLevels.map((l) => l.id));
-          const hasSelectedInGroup = appState.selectedMode === 'level' && groupLevels.some((l) => l.id === activeLvlId);
-          const isEarlierGroup = maxIdInGroup < activeLvlId && !hasSelectedInGroup && maxUnlocked > maxIdInGroup;
+        const intHead = document.createElement('div');
+        intHead.className = 'level-group-title';
+        intHead.style.marginTop = '2px';
+        intHead.textContent = lang === 'de' ? 'Intensität' : 'Intensity';
+        container.appendChild(intHead);
 
-          const itemsWrap = document.createElement('div');
-          if (isEarlierGroup) itemsWrap.className = 'hidden';
-
-          if (isEarlierGroup) {
-            const toggleBtn = document.createElement('button');
-            toggleBtn.className = 'level-group-toggle';
-            const grpTitle = lang === 'de' ? group : groupEn[gIdx];
-            toggleBtn.innerHTML =
-              '<span>' + grpTitle + '</span>' +
-              '<span class="grp-check">' + (lang === 'de' ? '✓ Abgeschlossen ▾' : '✓ Completed ▾') + '</span>';
-            toggleBtn.addEventListener('click', () => {
-              const nowHidden = itemsWrap.classList.toggle('hidden');
-              const badge = toggleBtn.querySelector('.grp-check');
-              if (badge) {
-                badge.textContent = nowHidden
-                  ? (lang === 'de' ? '✓ Abgeschlossen ▾' : '✓ Completed ▾')
-                  : (lang === 'de' ? 'Einklappen ▴' : 'Collapse ▴');
-              }
-            });
-            container.appendChild(toggleBtn);
-          } else {
-            const heading = document.createElement('div');
-            heading.className = 'level-group-title';
-            heading.textContent = lang === 'de' ? group : groupEn[gIdx];
-            container.appendChild(heading);
-          }
-
-          groupLevels.forEach((lvl) => {
-            const btn = document.createElement('button');
-            const isLocked = lvl.id > maxUnlocked;
-            const isSelected = !isLocked && appState.selectedMode === 'level' && appState.selectedLevelId === lvl.id;
-            const doneCount = appState.levelCompletions[String(lvl.id)] || 0;
-            const targetCount = lvl.targetSessions || 10;
-            const stars = getMasteryStars(lvl.id, targetCount);
-            const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-
-            btn.className = 'level-item' + (isSelected ? ' selected' : '') + (isLocked ? ' locked' : '');
-            btn.innerHTML =
-              '<div style="flex:1;min-width:0;">' +
-              '<div class="level-name">' + (isLocked ? '🔒 ' : '') + escapeHtml(getLevelTitle(lvl)).replace(/\([^)]+\)/g, (m) => '<span class="level-paren">' + m + '</span>') + '</div>' +
-              '<div class="level-desc">' + (isLocked ? t('lockedHint') : getLevelTagline(lvl)) + '</div>' +
-              (isLocked ? '' : '<div class="level-stars">' + starStr + '</div>') +
-              '</div>' +
-              '<div class="level-right-meta">' +
-              '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + (lang === 'de' ? ' Min.' : ' min') + '</span>' +
-              '<span class="level-sessions-tag tabular">' + doneCount + '/' + targetCount + (lvl.id >= POSTURE_REQ_MIN_LEVEL && !isLocked ? ' · 🚶 ' + Math.min(getLevelPostureDone(appState, lvl.id), POSTURE_REQ_COUNT) + '/' + POSTURE_REQ_COUNT : '') + '</span>' +
-              '</div>';
-            btn.addEventListener('click', () => {
-              activeQuickLevelId = null;
-              if (isLocked) {
-                activeTrialLevelId = lvl.id;
-                closeSheet('sheet-levels');
-                startWorkout();
-                return;
-              }
-              activeTrialLevelId = null;
-              activeReleaseSession = false;
-              activePostureSession = null;
-              appState.selectedMode = 'level';
-              appState.selectedLevelId = lvl.id;
-              saveState();
-              updateDashboard();
-              closeSheet('sheet-levels');
-            });
-            itemsWrap.appendChild(btn);
+        const intRow = document.createElement('div');
+        intRow.className = 'pillar-intensity-row';
+        [1, 2, 3].forEach((lvl) => {
+          const b = document.createElement('button');
+          b.className = 'pillar-int-btn' + ((appState.intensityLevel || 2) === lvl ? ' active' : '');
+          b.textContent = getIntensityLabel(lvl);
+          b.addEventListener('click', () => {
+            appState.intensityLevel = lvl;
+            appState.effortStreak = { type: null, count: 0 };
+            saveState();
+            updateDashboard();
+            renderLevelsSheet();
           });
-          container.appendChild(itemsWrap);
+          intRow.appendChild(b);
+        });
+        container.appendChild(intRow);
+
+        const pillarsHead = document.createElement('div');
+        pillarsHead.className = 'level-group-title';
+        pillarsHead.textContent = lang === 'de' ? 'Performance-Säulen' : 'Performance Pillars';
+        container.appendChild(pillarsHead);
+
+        const pillarList = [
+          { key: 'mix', title: t('pillarMixTitle'), desc: t('pillarMixDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout(PILLAR_ROTATION[(appState.mixIndex || 0) % 3], appState.intensityLevel || 2))) },
+          { key: 'rigidity', title: t('pillarRigidityTitle'), desc: t('pillarRigidityDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('rigidity', appState.intensityLevel || 2))) },
+          { key: 'control', title: t('pillarControlTitle'), desc: t('pillarControlDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('control', appState.intensityLevel || 2))) },
+          { key: 'explosive', title: t('pillarExplosiveTitle'), desc: t('pillarExplosiveDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('explosive', appState.intensityLevel || 2))) }
+        ];
+
+        pillarList.forEach((p) => {
+          const isSelected = appState.selectedMode === 'pillar' && (appState.selectedPillar || 'mix') === p.key;
+          const btn = document.createElement('button');
+          btn.className = 'level-item' + (isSelected ? ' selected' : '');
+          btn.innerHTML =
+            '<div style="flex:1;min-width:0;">' +
+            '<div class="level-name">' + escapeHtml(p.title) + '</div>' +
+            '<div class="level-desc">' + escapeHtml(p.desc) + '</div>' +
+            '</div>' +
+            '<div class="level-right-meta">' +
+            '<span class="level-dur tabular">~' + p.dur + (lang === 'de' ? ' Min.' : ' min') + '</span>' +
+            '</div>';
+          btn.addEventListener('click', () => {
+            activeTrialLevelId = null;
+            activeQuickLevelId = null;
+            activeReleaseSession = false;
+            activePostureSession = null;
+            appState.selectedMode = 'pillar';
+            appState.selectedPillar = p.key;
+            saveState();
+            updateDashboard();
+            closeSheet('sheet-levels');
+          });
+          container.appendChild(btn);
         });
 
         const transferHead = document.createElement('div');
@@ -8224,7 +7921,8 @@
           '</div>';
         standCard.addEventListener('click', () => {
           closeSheet('sheet-levels');
-          startStandSession();
+          renderPreviewSheet('stand');
+          openSheet('sheet-preview');
         });
         container.appendChild(standCard);
 
@@ -8241,7 +7939,8 @@
           '</div>';
         walkCard.addEventListener('click', () => {
           closeSheet('sheet-levels');
-          startWalkSession();
+          renderPreviewSheet('walk');
+          openSheet('sheet-preview');
         });
         container.appendChild(walkCard);
 
@@ -8251,38 +7950,19 @@
         relBtn.textContent = t('releaseStartBtn');
         relBtn.addEventListener('click', () => {
           closeSheet('sheet-levels');
-          startReleaseSession();
+          renderPreviewSheet('release');
+          openSheet('sheet-preview');
         });
         container.appendChild(relBtn);
       }
 
       function renderCustomBuilder() {
         const cw = appState.customWorkout;
-        const pat = cw.pattern || 'standard';
+        const pat = cw.pattern || 'elevator4';
         document.querySelectorAll('#custom-pattern-group .mode-pill').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.pattern === pat);
         });
-        document.getElementById('val-downSec').textContent = (cw.downSec !== undefined ? cw.downSec : 3) + 's';
         document.getElementById('val-contractSec').textContent = cw.contractSec + 's';
-
-        const isStaged = ['elevator', 'elevator4', 'elevator5'].includes(pat);
-        document.getElementById('row-stage-focus').classList.toggle('hidden', !isStaged);
-        document.getElementById('row-brake-sec').classList.toggle('hidden', !isStaged);
-
-        const focusMap = { '-1': t('custFocusNeg'), '0': t('custFocusZero'), '1': t('custFocusPos') };
-        const focusSubMap = {
-          '-1': t('custFocusSubNeg'),
-          '0': t('custFocusSubZero'),
-          '1': t('custFocusSubPos')
-        };
-        const fKey = String(cw.stageFocus || 0);
-        document.getElementById('val-stageFocus').textContent = focusMap[fKey] || t('custFocusZero');
-        document.getElementById('sub-stage-focus').textContent = focusSubMap[fKey] || '';
-        document.getElementById('val-brakeSec').textContent = (cw.brakeSec !== undefined ? cw.brakeSec : 2) + 's';
-
-        document.getElementById('val-restSec').textContent = cw.restSec + 's';
-        document.getElementById('val-reps').textContent = cw.reps;
-        document.getElementById('val-sets').textContent = cw.sets;
         document.getElementById('val-pulses').textContent = cw.pulses;
         document.getElementById('custom-duration').textContent = '~' + formatMinutes(estimateDurationSec(cw)) + (getLang() === 'de' ? ' Min.' : ' min');
       }
@@ -8292,7 +7972,7 @@
         document.querySelectorAll('#lang-profile-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.lang === curLang);
         });
-        document.querySelectorAll('.theme-btn').forEach((btn) => {
+        document.querySelectorAll('.theme-swatch-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme);
         });
         document.getElementById('chk-stealth-launch').checked = !!appState.stealthOnLaunch;
@@ -8330,9 +8010,8 @@
         document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.sound === appState.soundProfile);
         });
-        document.querySelectorAll('#light-mode-group .pill-opt').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.light === (appState.lightMode || 'off'));
-        });
+        const chkLight = document.getElementById('chk-light-elevator');
+        if (chkLight) chkLight.checked = (appState.lightMode || 'off') !== 'off';
         document.getElementById('rng-volume').value = appState.volume;
         document.getElementById('chk-ticks').checked = appState.countdownTicks !== false;
         document.getElementById('chk-vibrate').checked = !!appState.vibrate;
@@ -8343,11 +8022,7 @@
         resetStep = false;
         document.getElementById('btn-reset').textContent = t('setResetBtn');
         document.getElementById('reset-msg').classList.add('hidden');
-        const carbonBtn = document.getElementById('btn-theme-carbon');
-        const carbonLbl = document.getElementById('lbl-theme-carbon');
-        const carbonOpen = isCarbonUnlocked();
-        if (carbonBtn) carbonBtn.classList.toggle('locked-theme', !carbonOpen);
-        if (carbonLbl) carbonLbl.textContent = carbonOpen ? t('carbonUnlocked') : t('carbonLocked');
+
         const goalSubEl = document.getElementById('set-daily-goal-sub');
         if (goalSubEl) goalSubEl.textContent = t('setDailyGoalVal', { n: appState.dailyGoal || 3 });
         document.querySelectorAll('#set-goal-pills .goal-pill-opt').forEach((b) => {
@@ -8362,7 +8037,7 @@
           if (inp) inp.value = remTimes[idx] || '';
         });
         const verEl = document.getElementById('app-version-footer');
-        if (verEl) verEl.textContent = 'Vorn v' + APP_VERSION;
+        if (verEl) verEl.textContent = 'Vorn 2.0 (v' + APP_VERSION + ')';
       }
 
       function renderHelpSheet() {
@@ -8370,34 +8045,108 @@
         document.getElementById('help-sheet-body').innerHTML = t('helpHtml');
       }
 
-      function renderPreviewSheet() {
-        const w = workoutSessionActive ? getActiveWorkout() : getBaseProgramWorkout();
-        document.getElementById('preview-title').textContent = t('previewTitle');
+      let previewTargetMode = 'active'; // 'active' | 'release' | 'stand' | 'walk'
+
+      function renderPreviewSheet(modeOverride) {
+        previewTargetMode = ['release', 'stand', 'walk'].includes(modeOverride) ? modeOverride : 'active';
+        const isDe = getLang() === 'de';
+        const isRel = previewTargetMode === 'release';
+        const isStand = previewTargetMode === 'stand';
+        const isWalk = previewTargetMode === 'walk';
+        const w = isRel ? {
+          id: 'release', isRelease: true, isPureRelease: true, pattern: 'release',
+          title: t('releaseTitle'), downSec: 4, contractSec: 2, restSec: 12, reps: 8, sets: 1, pulses: 0
+        } : (isWalk ? getWalkWorkoutSpec() : (workoutSessionActive ? getActiveWorkout() : getBaseProgramWorkout()));
+
+        const cleanName = (function(raw, isMaint) {
+          let base = String(raw || '').replace(/\s*\([^)]*\)/g, '').trim();
+          if (isMaint && base.includes('·')) base = base.split('·').slice(1).join('·').trim();
+          else {
+            const parts = base.split(/\s+[–—-]\s+/);
+            base = parts.length > 1 ? parts.slice(1).join(' – ') : base;
+          }
+          return base.trim();
+        })(w.title, !!w.isMaintenance);
+
+        const titlePrefix = isStand
+          ? ('🧍 ' + t('standPrefix') + ' · ')
+          : (isWalk ? '🚶 ' : ((!isRel && appState.selectedMode === 'level' && w.id)
+            ? (isDe ? 'Stufe ' + w.id + ' · ' : 'Level ' + w.id + ' · ')
+            : ''));
+        document.getElementById('preview-title').textContent = titlePrefix + cleanName;
+
+        const goalMapDe = {
+          release: 'Löst gezielt Restspannung über absteigende Kontraste (40 → 10 %) und führt den Beckenboden zurück in den ruhigen Ruhetonus.',
+          soft: 'Schult saubere Isolation im mittleren Spannungsbereich – ohne Mitspannen von Bauch oder Gesäß.',
+          standard: 'Baut maximale Haltekraft und Ermüdungsresistenz über konstante 100-%-Phasen auf.',
+          elevator: 'Trainiert kontrolliertes Ansteuern und bewusstes Abbremsen über die 50-%-Stufe.',
+          elevator4: 'Schult feine 25-%-Abstufungen vom sanften Anheben bis zur Spitzenkraft.',
+          elevator5: 'Maximale neuromuskuläre Feinsteuerung in präzisen 20-%-Schritten.',
+          random4: 'Fordert schnelle Anpassung an wechselnde Zielstufen (25–100 %) mit Schwerpunkt im Hochlastbereich.',
+          random5: 'Experten-Steuerung unter wechselnden Reizen (20–100 %) – kombiniert hohe Last mit explosiver Reaktivität.',
+          walk: 'Alltags-Transfer im Gehen (Audio-Fokus): 10× sanftes 65-%-Anheben im Schritt + 6 Pulse – ideal mit Kopfhörern ohne Display.',
+          wave: 'Trainiert fließenden Spannungsaufbau, ruhige Atmung am Gipfel und gleichmäßiges Lösen.'
+        };
+        const goalMapEn = {
+          release: 'Releases residual tension via descending contrast (40 → 10%) and restores a calm resting tone.',
+          soft: 'Builds clean isolation at moderate tension without recruiting abs or glutes.',
+          standard: 'Develops peak holding strength and endurance across steady 100% holds.',
+          elevator: 'Trains controlled climbing and deliberate braking at the 50% stage.',
+          elevator4: 'Refines 25% tier control from gentle lift to full peak power.',
+          elevator5: 'Maximum neuromuscular precision across fine 20% steps.',
+          random4: 'Challenges rapid adaptation to changing targets (25–100%) with high-load bias.',
+          random5: 'Expert control under shifting targets (20–100%) combining high load and explosive reactivity.',
+          walk: 'Everyday walking transfer (audio-only): 10× 65% lift in stride + 6 pulses — ideal with headphones, no screen needed.',
+          wave: 'Trains smooth tension ramp-up, steady peak breathing, and even release.'
+        };
+        const goalEl = document.getElementById('preview-goal-box');
+        if (goalEl) {
+          const gMap = isDe ? goalMapDe : goalMapEn;
+          goalEl.textContent = isStand
+            ? (isDe ? 'Schwerkraft-Transfer im Stehen mit deinem aktuellen Profil – Knie weich, Bauch & Gesäß locker.' : 'Gravity transfer while standing with your active profile — knees soft, abs & glutes relaxed.')
+            : (gMap[w.pattern] || gMap.standard);
+        }
 
         const pathMap = {
-          soft: 'M4 52 L34 52 L34 30 L170 30 L170 52 L296 52',
-          standard: 'M4 52 L34 52 L34 8 L170 8 L170 52 L296 52',
-          elevator: 'M4 52 L26 52 L26 30 L96 30 L96 8 L176 8 L176 30 L220 30 L220 52 L296 52',
-          elevator4: 'M4 52 L20 52 L20 41 L64 41 L64 30 L108 30 L108 19 L152 19 L152 8 L200 8 L200 30 L236 30 L236 52 L296 52',
-          elevator5: 'M4 52 L16 52 L16 43 L52 43 L52 34 L88 34 L88 25 L124 25 L124 16 L160 16 L160 8 L202 8 L202 34 L236 34 L236 52 L296 52',
-          random4: 'M4 52 L20 52 L20 30 L76 30 L76 8 L136 8 L136 41 L192 41 L192 19 L246 19 L246 52 L296 52',
-          random5: 'M4 52 L20 52 L20 34 L76 34 L76 16 L136 16 L136 43 L192 43 L192 8 L246 8 L246 52 L296 52',
-          wave: 'M4 52 C45 52, 65 8, 120 8 L168 8 C205 8, 225 52, 260 52 L296 52'
+          release: 'M30 54 L46 54 L46 36 L68 36 L68 54 L126 54 L126 41 L148 41 L148 54 L206 54 L206 46 L228 46 L228 54 L314 54',
+          walk: 'M30 54 L58 54 L58 25 L190 25 L190 54 L314 54',
+          soft: 'M30 54 L58 54 L58 32 L190 32 L190 54 L314 54',
+          standard: 'M30 54 L58 54 L58 10 L190 10 L190 54 L314 54',
+          elevator: 'M30 54 L50 54 L50 32 L120 32 L120 10 L198 10 L198 32 L240 32 L240 54 L314 54',
+          elevator4: 'M30 54 L46 54 L46 43 L90 43 L90 32 L134 32 L134 21 L178 21 L178 10 L224 10 L224 32 L258 32 L258 54 L314 54',
+          elevator5: 'M30 54 L42 54 L42 45 L78 45 L78 36 L114 36 L114 27 L150 27 L150 18 L186 18 L186 10 L226 10 L226 36 L258 36 L258 54 L314 54',
+          random4: 'M30 54 L46 54 L46 32 L102 32 L102 10 L160 10 L160 43 L216 43 L216 21 L268 21 L268 54 L314 54',
+          random5: 'M30 54 L46 54 L46 36 L102 36 L102 18 L160 18 L160 45 L216 45 L216 10 L268 10 L268 54 L314 54',
+          wave: 'M30 54 C70 54, 90 10, 144 10 L192 10 C228 10, 248 54, 282 54 L314 54'
         };
         document.getElementById('preview-curve-path').setAttribute('d', pathMap[w.pattern] || pathMap.standard);
 
         const list = document.getElementById('preview-steps-list');
-        const dSec = w.downSec !== undefined ? Number(w.downSec) : 3;
-        const step1Desc = dSec > 0 ? t('previewStep1', { s: dSec }) : t('previewStep1Direct');
-        const mainDesc = t('previewStep2', { reps: w.reps, sets: w.sets, c: w.contractSec, r: w.restSec });
-        const pulseDesc = w.pulses > 0 ? t('previewStep3Pulses', { p: w.pulses }) : t('previewStep3None');
-        list.innerHTML =
-          '<div class="preview-step-row"><span class="preview-step-num">1</span><span>' + step1Desc + '</span></div>' +
-          '<div class="preview-step-row"><span class="preview-step-num">2</span><span>' + mainDesc + '</span></div>' +
-          '<div class="preview-step-row"><span class="preview-step-num">3</span><span>' + pulseDesc + '</span></div>';
+        const durTotal = formatMinutes(estimateDurationSec(w)) + (isDe ? ' Min.' : ' min');
+        if (isRel) {
+          list.innerHTML =
+            '<div class="preview-step-row"><span class="preview-step-num">1</span><span>' + (isDe ? '4s Ankommen & ruhige Bauchatmung' : '4s settle & calm belly breathing') + '</span></div>' +
+            '<div class="preview-step-row"><span class="preview-step-num">2</span><span>' + (isDe ? '8 Kontrast-Zyklen absteigend (40 → 30 → 20 → 10 %)' : '8 descending contrast cycles (40 → 30 → 20 → 10%)') + '</span></div>' +
+            '<div class="preview-step-row"><span class="preview-step-num">3</span><span>' + (isDe ? 'Ruhiger Ausklang · Gesamtdauer ~' + durTotal : 'Calm finish · Total ~' + durTotal) + '</span></div>';
+          document.getElementById('preview-tech-tip').textContent = isDe
+            ? 'Technik & Atmung: Bei jedem Ausatmen Kiefer, Schultern und Beckenboden schwer sinken lassen – kein aktives Pressen.'
+            : 'Technique & Breath: Let jaw, shoulders, and pelvic floor drop heavy on every exhale — never push down.';
+        } else {
+          const dSec = w.downSec !== undefined ? Number(w.downSec) : 3;
+          const step1Desc = dSec > 0 ? t('previewStep1', { s: dSec }) : t('previewStep1Direct');
+          const setsText = w.sets > 1
+            ? (isDe ? (w.sets + ' Sätze à ' + w.reps + ' Wdh.') : (w.sets + ' sets × ' + w.reps + ' reps'))
+            : (isDe ? (w.reps + ' Wiederholungen') : (w.reps + ' repetitions'));
+          const mainDesc = setsText + ' (' + w.contractSec + 's ' + (isDe ? 'Spannung' : 'hold') + ' · ' + w.restSec + 's ' + (isDe ? 'Lösen' : 'rest') + ')';
+          const pulseDesc = (w.pulses > 0 ? t('previewStep3Pulses', { p: w.pulses }) : t('previewStep3None')) + ' · ~' + durTotal;
+          list.innerHTML =
+            '<div class="preview-step-row"><span class="preview-step-num">1</span><span>' + step1Desc + '</span></div>' +
+            '<div class="preview-step-row"><span class="preview-step-num">2</span><span>' + mainDesc + '</span></div>' +
+            '<div class="preview-step-row"><span class="preview-step-num">3</span><span>' + pulseDesc + '</span></div>';
 
-        const dict = I18N[getLang()] || I18N.en;
-        document.getElementById('preview-tech-tip').textContent = dict.tips[w.pattern] || dict.tips.standard;
+          const dict = I18N[getLang()] || I18N.en;
+          document.getElementById('preview-tech-tip').textContent = dict.tips[w.pattern] || dict.tips.standard;
+        }
       }
 
       function renderMaintenancePanel() {
@@ -8420,21 +8169,34 @@
           b.classList.toggle('selected', isSel);
           b.classList.toggle('locked-out', !isSel);
         });
-        if (activeTrialLevelId && (effort === 'good' || effort === 'easy')) {
-          if (activeTrialLevelId > (appState.unlockedLevelId || 1)) {
-            appState.unlockedLevelId = activeTrialLevelId;
-          }
-          appState.selectedMode = 'level';
-          appState.selectedLevelId = activeTrialLevelId;
-          const unlockedId = activeTrialLevelId;
+        const trialSnap = window._lastTrialSnapshot;
+        if (trialSnap) {
+          window._lastTrialSnapshot = null;
           activeTrialLevelId = null;
-          saveState();
-          updateDashboard();
-          document.querySelectorAll('.fb-btn').forEach((b) => b.classList.toggle('selected', b.dataset.effort === effort));
           const adviceBox = document.getElementById('fb-advice-box');
           adviceBox.classList.remove('hidden');
           document.getElementById('btn-fb-action').classList.add('hidden');
-          document.getElementById('fb-advice-text').textContent = t('trialUnlocked', { id: unlockedId });
+          if (effort === 'hard') {
+            appState.unlockedLevelId = trialSnap.prevUnlocked;
+            appState.selectedLevelId = trialSnap.prevSelected;
+            appState.selectedMode = trialSnap.prevMode;
+            saveState();
+            updateDashboard();
+            document.getElementById('fb-advice-text').textContent = getLang() === 'de'
+              ? ('Stufe bleibt im Probelauf – wir bleiben noch auf Stufe ' + appState.selectedLevelId + '.')
+              : ('Level stays in trial — staying on Level ' + appState.selectedLevelId + '.');
+            const offerBox = document.getElementById('release-offer-box');
+            if (offerBox) {
+              document.getElementById('release-offer-title').textContent = t('relOfferHardTitle');
+              document.getElementById('release-offer-sub').textContent = t('relOfferSub');
+              document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
+              document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
+              document.getElementById('btn-offer-log-release').disabled = false;
+              offerBox.classList.remove('hidden');
+            }
+          } else {
+            document.getElementById('fb-advice-text').textContent = t('trialUnlocked', { id: trialSnap.trialId });
+          }
           return;
         }
         activeTrialLevelId = null;
@@ -8467,8 +8229,10 @@
           return;
         }
 
-        if (appState.effortStreak && appState.effortStreak.type === effort) {
-          appState.effortStreak.count += 1;
+        const baseStreak = window._prevEffortStreak || appState.effortStreak;
+        window._prevEffortStreak = null;
+        if (baseStreak && baseStreak.type === effort) {
+          appState.effortStreak = { type: effort, count: (baseStreak.count || 0) + 1 };
         } else {
           appState.effortStreak = { type: effort, count: 1 };
         }
@@ -8479,31 +8243,26 @@
           return;
         }
 
+        const curInt = Math.max(1, Math.min(3, Number(appState.intensityLevel) || 2));
         if (effort === 'easy') {
-          if (appState.selectedMode === 'level') {
-            const key = String(appState.selectedLevelId);
-            appState.levelCompletions[key] = (appState.levelCompletions[key] || 0) + 1;
-          }
-          if (appState.effortStreak.count >= 2 && appState.selectedMode === 'level' && appState.selectedLevelId < LEVELS.length) {
-            const nextLvl = LEVELS.find((l) => l.id === appState.selectedLevelId + 1);
-            adviceTxt.textContent = t('fbEasy2x', { lvl: getLevelTitle(nextLvl).split('–')[0].trim() });
+          if (appState.effortStreak.count >= 2 && curInt < 3) {
+            adviceTxt.textContent = t('intUpPrompt', { lvl: getIntensityLabel(curInt + 1) });
             actionBtn.textContent = t('fbEasyBtn');
             actionBtn.classList.remove('hidden');
-            pendingFeedbackAction = 'levelUp';
+            pendingFeedbackAction = 'intUp';
           } else {
-            adviceTxt.textContent = t('fbEasy1x');
+            adviceTxt.textContent = curInt >= 3 ? t('intMaxNote') : t('fbGood');
           }
         } else if (effort === 'good') {
           adviceTxt.textContent = t('fbGood');
         } else if (effort === 'hard') {
-          if (appState.effortStreak.count >= 2 && appState.selectedMode === 'level' && appState.selectedLevelId > 1) {
-            const prevLvl = LEVELS.find((l) => l.id === appState.selectedLevelId - 1);
-            adviceTxt.textContent = t('fbHard2x', { lvl: getLevelTitle(prevLvl).split('–')[0].trim() });
+          if (appState.effortStreak.count >= 2 && curInt > 1) {
+            adviceTxt.textContent = t('intDownPrompt', { lvl: getIntensityLabel(curInt - 1) });
             actionBtn.textContent = t('fbHardBtn');
             actionBtn.classList.remove('hidden');
-            pendingFeedbackAction = 'levelDown';
+            pendingFeedbackAction = 'intDown';
           } else {
-            adviceTxt.textContent = t('fbHard1x');
+            adviceTxt.textContent = curInt <= 1 ? t('intMinNote') : t('fbHard1x');
           }
           const offerBox = document.getElementById('release-offer-box');
           if (offerBox) {
@@ -8519,21 +8278,20 @@
         updateDashboard();
       }
 
-      let onbSelectedLevel = '3';
+      let onbSelectedPillar = 'mix';
+      let onbSelectedInt = 2;
       let onbSelectedGoal = 3;
       function openOnboarding() {
-        if (appState.selectedMode === 'maintenance') {
-          onbSelectedLevel = 'maintenance';
-        } else {
-          const curLvl = Number(appState.selectedLevelId) || 3;
-          if ((appState.unlockedLevelId || 1) >= 10 || curLvl >= 6) onbSelectedLevel = 'all';
-          else onbSelectedLevel = curLvl <= 2 ? '1' : '3';
-        }
+        onbSelectedPillar = ['mix', 'rigidity', 'control', 'explosive'].includes(appState.selectedPillar) ? appState.selectedPillar : 'mix';
+        onbSelectedInt = Math.max(1, Math.min(3, Number(appState.intensityLevel) || 2));
         onbSelectedGoal = [1, 2, 3].includes(Number(appState.dailyGoal)) ? Number(appState.dailyGoal) : 3;
         document.querySelectorAll('.onb-opt').forEach((b) => {
-          b.classList.toggle('selected', b.dataset.onbLevel === onbSelectedLevel);
+          b.classList.toggle('selected', b.dataset.onbPillar === onbSelectedPillar);
         });
-        document.querySelectorAll('.onb-rhythm-btn').forEach((b) => {
+        document.querySelectorAll('[data-onb-int]').forEach((b) => {
+          b.classList.toggle('selected', Number(b.dataset.onbInt) === onbSelectedInt);
+        });
+        document.querySelectorAll('[data-onb-goal]').forEach((b) => {
           b.classList.toggle('selected', Number(b.dataset.onbGoal) === onbSelectedGoal);
         });
         const curLang = getLang();
@@ -8603,6 +8361,16 @@
         const isDe = getLang() === 'de';
         const dict = I18N[getLang()] || I18N.en;
         document.getElementById('stat-total-sessions').textContent = appState.totalSessions;
+        const emptyNote = document.getElementById('stats-empty-note');
+        if (emptyNote) {
+          const isEmpty = (appState.totalSessions || 0) === 0;
+          emptyNote.classList.toggle('hidden', !isEmpty);
+          if (isEmpty) {
+            emptyNote.textContent = isDe
+              ? 'Dein 12-Wochen-Kalender füllt sich automatisch ab deiner ersten Einheit.'
+              : 'Your 12-week calendar fills automatically from your first session.';
+          }
+        }
 
         const hmGrid = document.getElementById('heatmap-grid');
         const monthsRow = document.getElementById('hm-months-row');
@@ -8691,9 +8459,8 @@
             ? ('🌿 ' + (appState.totalReleases || 0) + '× Lösen · 🧍 ' + (pc.stand || 0) + '× Stehen · 🚶 ' + (pc.walk || 0) + '× Gehen')
             : ('🌿 ' + (appState.totalReleases || 0) + ' Release · 🧍 ' + (pc.stand || 0) + ' Stand · 🚶 ' + (pc.walk || 0) + ' Walk');
         }
-        document.getElementById('lbl-badges-heading').textContent = t('badgesHeading');
         document.getElementById('lbl-heatmap-heading').textContent = t('heatmapHeading');
-        renderBadgesGrid();
+        renderWeekChart();
       }
 
       /* =========================================================
@@ -8701,15 +8468,34 @@
          ========================================================= */
       const GRAPH_PX_PER_SEC = 12;
       const GRAPH_CURSOR_X = 96;
-      const GRAPH_Y_ZERO = 66;
-      const GRAPH_Y_TOP = 20;
+      const GRAPH_Y_ZERO = 84;
+      const GRAPH_Y_TOP = 22;
 
       function levelToY(lvl) {
         const clamped = Math.max(0, Math.min(1, lvl));
         return GRAPH_Y_ZERO - clamped * (GRAPH_Y_ZERO - GRAPH_Y_TOP);
       }
 
+      function renderGraphGridLines(pattern) {
+        const gEl = document.getElementById('graph-grid-lines');
+        if (!gEl) return;
+        const is20 = pattern === 'elevator5' || pattern === 'random5';
+        const ticks = is20 ? [100, 80, 60, 40, 20, 0] : [100, 75, 50, 25, 0];
+        let gHtml = '';
+        ticks.forEach((pct) => {
+          const y = levelToY(pct / 100);
+          const isZero = pct === 0;
+          const isMajor = isZero || pct === 100 || (!is20 && pct === 50) || (is20 && (pct === 60 || pct === 40));
+          gHtml += '<line x1="28" y1="' + y.toFixed(1) + '" x2="314" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width="' + (isZero ? '1' : (isMajor ? '0.9' : '0.7')) + '"' + (isZero ? '' : ' stroke-dasharray="3 3"') + (isMajor ? '' : ' opacity="0.6"') + ' />';
+          const xTxt = pct === 100 ? 0 : (pct === 0 ? 8 : 4);
+          gHtml += '<text x="' + xTxt + '" y="' + (y + 2.8).toFixed(1) + '" font-size="8" font-weight="700" fill="var(--text-muted)">' + pct + '%</text>';
+        });
+        gEl.innerHTML = gHtml;
+      }
+
       function buildStaticGraphPath() {
+        const activeW = getActiveWorkout();
+        renderGraphGridLines(activeW.pattern || 'standard');
         let tSec = 0;
         let mainLineD = 'M' + GRAPH_CURSOR_X.toFixed(1) + ' ' + GRAPH_Y_ZERO.toFixed(1) + ' ';
         let mainEndX = GRAPH_CURSOR_X;
@@ -9256,6 +9042,7 @@
         lastRenderedElapsedMs = 0;
         workoutSessionActive = true;
         effortFeedbackSubmitted = false;
+        window._prevEffortStreak = null;
         lastCompletedQuickLevelId = null;
         isPaused = false;
         const ebStart = document.getElementById('stealth-effort-bar');
@@ -9452,6 +9239,30 @@
         document.getElementById('player-active-view').classList.add('hidden');
         document.getElementById('player-bottom-controls').classList.add('hidden');
         effortFeedbackSubmitted = false;
+        if (!wasRelease && activeTrialLevelId) {
+          window._lastTrialSnapshot = {
+            prevUnlocked: appState.unlockedLevelId || 1,
+            prevSelected: appState.selectedLevelId || 1,
+            prevMode: appState.selectedMode || 'level',
+            trialId: activeTrialLevelId
+          };
+          if (activeTrialLevelId > (appState.unlockedLevelId || 1)) {
+            appState.unlockedLevelId = activeTrialLevelId;
+          }
+          appState.selectedMode = 'level';
+          appState.selectedLevelId = activeTrialLevelId;
+          saveState();
+          updateDashboard();
+        } else {
+          window._lastTrialSnapshot = null;
+        }
+        if (!wasRelease && appState.effortStreak && appState.effortStreak.type) {
+          window._prevEffortStreak = Object.assign({}, appState.effortStreak);
+          appState.effortStreak = { type: 'good', count: 0 };
+          saveState();
+        } else {
+          window._prevEffortStreak = null;
+        }
         document.querySelectorAll('.fb-btn').forEach((b) => {
           b.classList.remove('selected');
           b.classList.remove('locked-out');
@@ -9921,7 +9732,7 @@
         }
       }
 
-      const STEALTH_SKIN_ORDER = ['teams', 'messenger', 'feed', 'reader', 'chart'];
+      const STEALTH_SKIN_ORDER = ['teams', 'messenger', 'reader'];
       let stealthSessionOverrideSkin = null;
 
       function resolveStealthSkin() {
@@ -10604,8 +10415,7 @@
         const isChat = skin === 'messenger' || skin === 'teams';
         document.getElementById('teams-subtabs').classList.toggle('hidden', skin !== 'teams');
         document.getElementById('chat-pinned-voice-bar').classList.toggle('hidden', !isChat);
-        document.getElementById('feed-sticky-hud').classList.toggle('hidden', skin !== 'feed');
-        document.getElementById('stealth-bottom-nav').classList.toggle('hidden', skin === 'reader' || isChat);
+
         document.getElementById('reader-bottom-bar').classList.toggle('hidden', skin !== 'reader');
 
         const chatBar = document.getElementById('chat-input-bar');
@@ -10622,22 +10432,15 @@
 
         // Adaptive topbar avatar & presence dot with dynamic initials
         const avEl = document.getElementById('stealth-top-avatar');
-        const avImg = document.getElementById('stealth-avatar-img');
         const avTxt = document.getElementById('stealth-avatar-initials');
         const presDot = document.getElementById('stealth-presence-dot');
         if (avEl) avEl.classList.toggle('hidden', !isChat);
         if (presDot) presDot.classList.toggle('hidden', skin !== 'teams');
         if (skin === 'teams') {
-          if (avImg) avImg.style.display = 'none';
-          if (avTxt) { avTxt.style.display = 'inline'; avTxt.textContent = getInitials(teamsCustom, 'PS'); }
+          if (avTxt) avTxt.textContent = getInitials(teamsCustom, 'PS');
           if (avEl) avEl.style.background = 'linear-gradient(135deg,#4F52B2,#6264A7)';
         } else {
-          const imgFailed = avImg && (avImg.dataset.loadErr === '1' || (avImg.complete && avImg.naturalWidth === 0));
-          if (avImg) avImg.style.display = imgFailed ? 'none' : 'block';
-          if (avTxt) {
-            avTxt.textContent = getInitials(waCustom, 'AM');
-            avTxt.style.display = imgFailed ? 'inline' : 'none';
-          }
+          if (avTxt) avTxt.textContent = getInitials(waCustom, 'AM');
           if (avEl) avEl.style.background = 'linear-gradient(135deg,#2B5876,#4E4376)';
         }
 
@@ -10664,32 +10467,6 @@
 
         if (isChat) {
           renderChatSkinMessages(skin);
-        } else if (skin === 'chart') {
-          document.getElementById('mkt-lbl-tick').textContent = isDe ? 'Nächster Tick' : 'Next Tick';
-          document.getElementById('mkt-lbl-next').textContent = isDe ? 'Nächstes Gebot' : 'Next Bid';
-          document.getElementById('mkt-lbl-vol').textContent = isDe ? 'Volumen' : 'Volume';
-          document.getElementById('mkt-wl-heading').textContent = isDe ? 'Beobachtungsliste' : 'Watchlist';
-          document.getElementById('btn-mkt-buy').textContent = isDe ? 'Kaufen' : 'Buy';
-          document.getElementById('btn-mkt-sell').textContent = isDe ? 'Sparplan' : 'Recurring';
-          document.getElementById('stealth-nav-ico-0').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>';
-          document.getElementById('stealth-nav-ico-1').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-          document.getElementById('stealth-nav-ico-2').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
-          document.getElementById('stealth-nav-ico-3').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
-          document.getElementById('stealth-nav-lbl-0').textContent = isDe ? 'Märkte' : 'Markets';
-          document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Search';
-          document.getElementById('stealth-nav-lbl-2').textContent = 'Watchlist';
-          document.getElementById('stealth-nav-lbl-3').textContent = isDe ? 'Depot' : 'Portfolio';
-          renderStealthTickerMeta();
-          if (!stealthChartHistory.length) initStealthChartBaseline();
-        } else if (skin === 'feed') {
-          document.getElementById('stealth-nav-ico-0').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V21h-6v-6H9v6H3V10.5L12 3z"/></svg>';
-          document.getElementById('stealth-nav-ico-1').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-          document.getElementById('stealth-nav-ico-2').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>';
-          document.getElementById('stealth-nav-ico-3').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
-          document.getElementById('stealth-nav-lbl-0').textContent = 'Home';
-          document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Search';
-          document.getElementById('stealth-nav-lbl-2').textContent = 'Reels';
-          document.getElementById('stealth-nav-lbl-3').textContent = isDe ? 'Profil' : 'Profile';
         } else if (skin === 'reader') {
           renderStealthArticle();
         }
@@ -10853,6 +10630,14 @@
         document.getElementById('player-overlay').classList.add('hidden');
         hideEdgeRails();
         updateDockVisibility();
+        const isDeFeed = getLang() === 'de';
+        if (!appState.stealthHintSeen) {
+          appState.stealthHintSeen = true;
+          saveState();
+          showAppToast(isDeFeed
+            ? 'Zurück zu Vorn: Doppeltipp auf Kopfzeile oder nach rechts wischen'
+            : 'Exit Stealth: Double-tap header or swipe right', false);
+        }
       }
 
       function exitStealthMode() {
@@ -11026,9 +10811,8 @@
             eb.classList.add('hidden');
           } else {
             document.getElementById('stealth-effort-lbl').textContent = isDe ? 'Gespeichert ✓' : 'Saved ✓';
-            document.getElementById('seff-easy').textContent = isDe ? 'Leicht' : 'Easy';
-            document.getElementById('seff-good').textContent = isDe ? 'Passt' : 'Good';
-            document.getElementById('seff-hard').textContent = isDe ? 'Intensiv' : 'Hard';
+            document.getElementById('seff-easy').textContent = isDe ? 'Zu leicht' : 'Too Easy';
+            document.getElementById('seff-hard').textContent = isDe ? 'Zu intensiv' : 'Too Hard';
             eb.querySelectorAll('.stealth-eff-btn').forEach((b) => b.classList.remove('selected'));
             eb.classList.remove('hidden');
           }
@@ -11140,8 +10924,7 @@
           activePostureSession = null;
           startWorkout();
         });
-        document.getElementById('btn-dash-stand').addEventListener('click', startStandSession);
-        document.getElementById('btn-dash-walk').addEventListener('click', startWalkSession);
+
         const streakBoxEl = document.getElementById('cont-box-streak');
         if (streakBoxEl) {
           streakBoxEl.style.cursor = 'pointer';
@@ -11158,22 +10941,21 @@
             renderSettingsSheet();
           });
         });
+
+        document.querySelectorAll('.setting-group-label.collapsible').forEach((hdr) => {
+          hdr.addEventListener('click', () => {
+            const targetId = hdr.dataset.collapseTarget;
+            const card = targetId ? document.getElementById(targetId) : null;
+            if (!card) return;
+            const isHidden = card.classList.toggle('hidden');
+            const chev = hdr.querySelector('.setting-group-chev');
+            if (chev) chev.textContent = isHidden ? '▾' : '▴';
+          });
+        });
         document.getElementById('btn-discreet').addEventListener('click', toggleDiscreetMode);
         document.getElementById('btn-player-discreet').addEventListener('click', toggleDiscreetMode);
 
-        document.getElementById('btn-level-up').addEventListener('click', () => {
-          if (appState.selectedMode === 'level') {
-            if (appState.selectedLevelId < LEVELS.length) {
-              appState.selectedLevelId += 1;
-              appState.unlockedLevelId = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId);
-            } else {
-              appState.selectedMode = 'maintenance';
-            }
-            appState.effortStreak = { type: null, count: 0 };
-            saveState();
-            updateDashboard();
-          }
-        });
+
 
         document.getElementById('btn-open-levels').addEventListener('click', () => {
           renderLevelsSheet();
@@ -11187,12 +10969,20 @@
         });
 
         document.getElementById('btn-preview-start').addEventListener('click', () => {
-          activeTrialLevelId = null;
-          activeQuickLevelId = null;
-          activeReleaseSession = false;
-          activePostureSession = null;
           closeSheet('sheet-preview');
-          startWorkout();
+          if (previewTargetMode === 'release') {
+            startReleaseSession();
+          } else if (previewTargetMode === 'stand') {
+            startStandSession();
+          } else if (previewTargetMode === 'walk') {
+            startWalkSession();
+          } else {
+            activeTrialLevelId = null;
+            activeQuickLevelId = null;
+            activeReleaseSession = false;
+            activePostureSession = null;
+            startWorkout();
+          }
         });
 
         document.getElementById('btn-help-top').addEventListener('click', () => {
@@ -11235,19 +11025,18 @@
         });
 
         const switchLevelTab = (tabName) => {
-          ['levels', 'maintenance', 'custom'].forEach((t) => {
-            document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
-            document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
+          ['levels', 'custom'].forEach((tKey) => {
+            document.getElementById('tab-' + tKey).classList.toggle('active', tKey === tabName);
+            document.getElementById('panel-' + tKey).classList.toggle('hidden', tKey !== tabName);
           });
           if (tabName === 'custom') renderCustomBuilder();
-          if (tabName === 'maintenance') renderMaintenancePanel();
         };
         document.getElementById('tab-levels').addEventListener('click', () => switchLevelTab('levels'));
-        document.getElementById('tab-maintenance').addEventListener('click', () => switchLevelTab('maintenance'));
         document.getElementById('tab-custom').addEventListener('click', () => switchLevelTab('custom'));
 
         document.getElementById('btn-hero-release').addEventListener('click', () => {
-          startReleaseSession();
+          renderPreviewSheet('release');
+          openSheet('sheet-preview');
         });
 
         document.getElementById('btn-offer-start-release').addEventListener('click', () => {
@@ -11265,84 +11054,57 @@
           }, 950);
         });
 
-        document.getElementById('chk-maintenance-mode').addEventListener('change', (e) => {
-          activePostureSession = null;
-          appState.selectedMode = e.target.checked ? 'maintenance' : 'level';
-          saveState();
-          updateDashboard();
-          renderMaintenancePanel();
-        });
 
-        document.getElementById('btn-activate-maintenance').addEventListener('click', () => {
-          activePostureSession = null;
-          appState.selectedMode = 'maintenance';
-          saveState();
-          updateDashboard();
-          closeSheet('sheet-levels');
-        });
-
-        document.getElementById('btn-skip-rotation').addEventListener('click', () => {
-          appState.maintenanceIndex = ((appState.maintenanceIndex || 0) + 1) % MAINTENANCE_ROTATION_IDS.length;
-          saveState();
-          renderMaintenancePanel();
-          updateDashboard();
-        });
 
         document.querySelectorAll('.fb-btn').forEach((btn) => {
           btn.addEventListener('click', () => handleEffortFeedback(btn.dataset.effort));
         });
 
         document.getElementById('btn-fb-action').addEventListener('click', () => {
-          if (pendingFeedbackAction === 'levelUp' && appState.selectedLevelId < LEVELS.length) {
-            appState.selectedLevelId += 1;
-            appState.unlockedLevelId = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId);
+          const curInt = Math.max(1, Math.min(3, Number(appState.intensityLevel) || 2));
+          if (pendingFeedbackAction === 'intUp' && curInt < 3) {
+            appState.intensityLevel = curInt + 1;
             appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
-            document.getElementById('fb-advice-text').textContent = t('fbLeveledUp');
+            document.getElementById('fb-advice-text').textContent = t('intAdjustedUp', { lvl: getIntensityLabel(appState.intensityLevel) });
             document.getElementById('btn-fb-action').classList.add('hidden');
-          } else if (pendingFeedbackAction === 'levelDown' && appState.selectedLevelId > 1) {
-            appState.selectedLevelId -= 1;
+          } else if (pendingFeedbackAction === 'intDown' && curInt > 1) {
+            appState.intensityLevel = curInt - 1;
             appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
-            document.getElementById('fb-advice-text').textContent = t('fbLeveledDown');
+            document.getElementById('fb-advice-text').textContent = t('intAdjustedDown', { lvl: getIntensityLabel(appState.intensityLevel) });
             document.getElementById('btn-fb-action').classList.add('hidden');
           }
         });
 
         document.querySelectorAll('.onb-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
-            onbSelectedLevel = btn.dataset.onbLevel;
+            onbSelectedPillar = btn.dataset.onbPillar || 'mix';
             document.querySelectorAll('.onb-opt').forEach((b) => b.classList.toggle('selected', b === btn));
-            if (onbSelectedLevel === 'maintenance' && onbSelectedGoal === 3) {
-              onbSelectedGoal = 2;
-              document.querySelectorAll('.onb-rhythm-btn').forEach((b) => b.classList.toggle('selected', Number(b.dataset.onbGoal) === 2));
-            }
           });
         });
 
-        document.querySelectorAll('.onb-rhythm-btn').forEach((btn) => {
+        document.querySelectorAll('[data-onb-int]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            onbSelectedGoal = Number(btn.dataset.onbGoal);
-            document.querySelectorAll('.onb-rhythm-btn').forEach((b) => b.classList.toggle('selected', b === btn));
+            onbSelectedInt = Number(btn.dataset.onbInt) || 2;
+            document.querySelectorAll('[data-onb-int]').forEach((b) => b.classList.toggle('selected', b === btn));
+          });
+        });
+
+        document.querySelectorAll('[data-onb-goal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            onbSelectedGoal = Number(btn.dataset.onbGoal) || 3;
+            document.querySelectorAll('[data-onb-goal]').forEach((b) => b.classList.toggle('selected', b === btn));
           });
         });
 
         document.getElementById('btn-onb-finish').addEventListener('click', () => {
-          if (onbSelectedLevel === 'maintenance') {
-            appState.selectedMode = 'maintenance';
-            appState.unlockedLevelId = 10;
-          } else if (onbSelectedLevel === 'all') {
-            appState.selectedMode = 'level';
-            appState.selectedLevelId = 7;
-            appState.unlockedLevelId = 10;
-          } else {
-            appState.selectedMode = 'level';
-            appState.selectedLevelId = Number(onbSelectedLevel) || 3;
-            appState.unlockedLevelId = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId);
-          }
           appState.dailyGoal = onbSelectedGoal;
+          appState.selectedMode = 'pillar';
+          appState.selectedPillar = onbSelectedPillar;
+          appState.intensityLevel = onbSelectedInt;
           closeOnboarding();
         });
 
@@ -11430,7 +11192,7 @@
           });
         });
 
-        document.querySelectorAll('.theme-btn').forEach((btn) => {
+        document.querySelectorAll('.theme-swatch-btn').forEach((btn) => {
           btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
         });
 
@@ -11607,9 +11369,9 @@
           lastTopbarTap = now;
         });
 
-        document.getElementById('btn-mkt-toggle').addEventListener('click', toggleStealthWorkout);
-        document.getElementById('btn-mkt-buy').addEventListener('click', toggleStealthWorkout);
-        document.getElementById('btn-mkt-sell').addEventListener('click', (e) => {
+        const _el_btn_mkt_toggle = document.getElementById('btn-mkt-toggle'); if (_el_btn_mkt_toggle) _el_btn_mkt_toggle.addEventListener('click', toggleStealthWorkout);
+        const _el_btn_mkt_buy = document.getElementById('btn-mkt-buy'); if (_el_btn_mkt_buy) _el_btn_mkt_buy.addEventListener('click', toggleStealthWorkout);
+        const _el_btn_mkt_sell = document.getElementById('btn-mkt-sell'); if (_el_btn_mkt_sell) _el_btn_mkt_sell.addEventListener('click', (e) => {
           const b = e.currentTarget;
           const isDe = getLang() === 'de';
           const active = b.dataset.saved === '1';
@@ -11737,13 +11499,14 @@
           });
         });
 
-        document.querySelectorAll('#light-mode-group .pill-opt').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            appState.lightMode = btn.dataset.light;
+        const chkLightEl = document.getElementById('chk-light-elevator');
+        if (chkLightEl) {
+          chkLightEl.addEventListener('change', (e) => {
+            appState.lightMode = e.target.checked ? 'strong' : 'off';
             saveState();
-            renderSettingsSheet();
+            if (appState.lightMode !== 'off') runLightElevatorDemo();
           });
-        });
+        }
 
         document.getElementById('rng-volume').addEventListener('input', (e) => {
           appState.volume = Number(e.target.value);
@@ -11800,7 +11563,34 @@
           }
         });
 
-        document.getElementById('btn-player-close').addEventListener('click', stopWorkout);
+        let playerAbortConfirmTimer = null;
+        let playerAbortPending = false;
+        const resetPlayerCloseBtn = () => {
+          playerAbortPending = false;
+          if (playerAbortConfirmTimer) { clearTimeout(playerAbortConfirmTimer); playerAbortConfirmTimer = null; }
+          const cb = document.getElementById('btn-player-close');
+          if (cb) {
+            cb.classList.remove('confirm-abort');
+            cb.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+          }
+        };
+        document.getElementById('btn-player-close').addEventListener('click', () => {
+          const isRunningMidSession = workoutSessionActive &&
+            !document.getElementById('player-active-view').classList.contains('hidden') &&
+            lastRenderedElapsedMs >= 15000;
+          if (isRunningMidSession && !playerAbortPending) {
+            playerAbortPending = true;
+            const cb = document.getElementById('btn-player-close');
+            if (cb) {
+              cb.classList.add('confirm-abort');
+              cb.textContent = getLang() === 'de' ? 'Beenden?' : 'End?';
+            }
+            playerAbortConfirmTimer = setTimeout(resetPlayerCloseBtn, 3200);
+            return;
+          }
+          resetPlayerCloseBtn();
+          stopWorkout();
+        });
         document.getElementById('btn-complete-done').addEventListener('click', stopWorkout);
         document.getElementById('btn-complete-repeat').addEventListener('click', () => {
           activeReleaseSession = false;
