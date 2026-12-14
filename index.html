@@ -312,7 +312,7 @@
     .app-shell {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(22px + env(safe-area-inset-top)) 15px calc(76px + env(safe-area-inset-bottom));
+      padding: calc(28px + env(safe-area-inset-top)) 15px calc(88px + env(safe-area-inset-bottom));
     }
 
     /* Header */
@@ -367,8 +367,9 @@
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
+      touch-action: manipulation;
       border-radius: 13px;
       border: 1px solid var(--border);
       background-color: var(--surface);
@@ -393,8 +394,8 @@
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 11px 14px;
-      margin-bottom: 8px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-md);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
@@ -447,6 +448,9 @@
       align-items: center;
       gap: 2px;
       min-height: 36px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      touch-action: manipulation;
     }
 
     .link-btn.goal-color { color: var(--accent-goal); }
@@ -672,6 +676,7 @@
 
     .start-btn {
       pointer-events: auto;
+      touch-action: manipulation;
       width: min(290px, calc(100vw - 44px));
       height: 58px;
       border-radius: 999px;
@@ -770,7 +775,7 @@
     .mode-pill { border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; padding: 8px 6px; border-radius: 9px; cursor: pointer; text-align: center; }
     .mode-pill.active { background-color: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 
-    .control-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .control-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .control-label { font-size: 14.5px; font-weight: 650; }
     .control-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
     .stepper { display: inline-flex; align-items: center; gap: 10px; background-color: var(--surface-soft); padding: 4px; border-radius: 12px; }
@@ -843,12 +848,8 @@
       background-color: var(--surface);
     }
     .setting-group-card .step-btn,
-    .setting-group-card .pill-opt.active,
-    .setting-group-card .theme-btn {
+    .setting-group-card .pill-opt.active {
       background-color: var(--surface-soft);
-    }
-    .setting-group-card .theme-btn.active {
-      background-color: var(--primary-tint);
     }
     .setting-section { margin-bottom: 14px; }
     .setting-section:last-child { margin-bottom: 0; }
@@ -903,8 +904,6 @@
       flex-shrink: 0;
     }
     .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .theme-btn { display: flex; align-items: center; gap: 8px; padding: 10px 10px; border-radius: 13px; border: 1.5px solid var(--border); background-color: var(--surface-soft); color: var(--text-main); font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .theme-btn.active { border-color: var(--primary); background-color: var(--primary-tint); }
     .theme-dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.7); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); }
 
     .switch { position: relative; display: inline-block; width: 50px; height: 30px; flex-shrink: 0; }
@@ -1370,12 +1369,21 @@
     .setting-group-label.collapsible {
       cursor: pointer;
       user-select: none;
-      padding: 6px 4px;
-      margin-top: 10px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 14px;
+      margin: 10px 0 6px;
+      color: var(--text-main);
+      touch-action: manipulation;
+    }
+    .setting-group-label.collapsible:active {
+      opacity: 0.8;
     }
     .setting-group-chev {
-      font-size: 11px;
-      opacity: 0.7;
+      font-size: 14px;
+      opacity: 0.85;
+      color: var(--primary);
       transition: transform 0.2s ease;
     }
     .day-nav-wrap {
@@ -1473,15 +1481,16 @@
       background-color: var(--bg);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+      justify-content: flex-start;
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .onb-box {
       max-width: 440px;
       width: 100%;
-      margin: 0 auto;
+      margin: auto;
     }
 
     .onb-kicker {
@@ -2047,10 +2056,6 @@
       margin-bottom: 4px;
     }
 
-    .theme-btn.locked-theme {
-      opacity: 0.55;
-    }
-
   
     /* v19: Streamlined Active Program Card & Cohesive Color Hierarchy */
     .program-head-clean {
@@ -2515,7 +2520,6 @@
     .mkt-wl-chg.neg { color: #E03E1A; }
 
     /* ================= SKIN 2: INSTAGRAM-STYLE SOCIAL FEED (LIGHT) ================= */
-    #stealth-skin-feed { padding: 0 0 24px !important; }
 
     .feed-sticky-hud {
       position: sticky;
@@ -4043,7 +4047,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v69)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v71)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4548,7 +4552,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v69)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v71)</div>
       </div>
     </div>
   </div>
@@ -4986,7 +4990,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v69)',
+          updateTitle: 'Updated to Vorn 2.0 (v71)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5425,7 +5429,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v69) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v71) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5880,7 +5884,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 69;
+      const APP_VERSION = 71;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6295,77 +6299,6 @@
         if (done >= 6) return 2;
         if (done >= 3) return 1;
         return 0;
-      }
-
-      function renderBadgesGrid() {
-        const grid = document.getElementById('badges-grid');
-        if (!grid) return;
-        const activeDays = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0).length;
-        const isDe = getLang() === 'de';
-        const badges = [
-          {
-            id: 'control',
-            earned: (appState.unlockedLevelId || 1) >= 4 || appState.totalSessions >= 5,
-            title: isDe ? 'Eisen-Kontrolle' : 'Iron Control',
-            desc: isDe ? 'Stufe 4 oder 5+ Sessions' : 'Level 4 or 5+ sessions',
-            svg: '<svg viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,10 31,26 18,33 5,26 5,10" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><circle cx="18" cy="18" r="5" fill="currentColor"/></svg>'
-          },
-          {
-            id: 'stamina',
-            earned: appState.totalSessions >= 15,
-            title: isDe ? 'Ausdauer-Motor' : 'Stamina Engine',
-            desc: isDe ? '15+ Einheiten absolviert' : '15+ sessions completed',
-            svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><polygon points="19,8 12,20 18,20 17,28 24,16 18,16" fill="currentColor"/></svg>'
-          },
-          {
-            id: 'peak',
-            earned: (appState.unlockedLevelId || 1) >= 7,
-            title: isDe ? 'Spitzenkraft' : 'Peak Power',
-            desc: isDe ? 'Stufe 7+ freigeschaltet' : 'Level 7+ unlocked',
-            svg: '<svg viewBox="0 0 36 36" fill="none"><path d="M18 4L30 28H6L18 4Z" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><circle cx="18" cy="20" r="3.5" fill="currentColor"/></svg>'
-          },
-          {
-            id: 'mastery',
-            earned: activeDays >= 30,
-            title: isDe ? '30-Tage-Meister' : '30-Day Mastery',
-            desc: isDe ? '30 aktive Tage gesamt' : '30 total active days',
-            svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><path d="M12 18L16 22L24 14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-          },
-          {
-            id: 'maintenance',
-            earned: ((appState.levelCompletions && appState.levelCompletions.maintenance) || 0) >= 10,
-            title: isDe ? 'Rotations-Flow' : 'Rotation Flow',
-            desc: isDe ? '10+ Einheiten in der Rotation' : '10+ Rotation sessions',
-            svg: '<svg viewBox="0 0 36 36" fill="none"><path d="M18 4L30 9V18C30 25 24.5 30 18 32C11.5 30 6 25 6 18V9L18 4Z" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><path d="M13 18.5L16.5 22L23.5 14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-          },
-          {
-            id: 'routine90',
-            earned: activeDays >= 90 || (appState.totalSessions || 0) >= 100,
-            title: isDe ? '90-Tage-Routine' : '90-Day Routine',
-            desc: isDe ? '90 aktive Tage oder 100 Sessions' : '90 active days or 100 sessions',
-            svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><polygon points="18,8 20.8,14.2 27.5,14.8 22.4,19.2 23.9,25.8 18,22.2 12.1,25.8 13.6,19.2 8.5,14.8 15.2,14.2" fill="currentColor"/></svg>'
-          }
-        ];
-
-        grid.innerHTML = badges.map((b, idx) =>
-          '<div class="badge-card' + (b.earned ? ' earned' : '') + '" data-badge-idx="' + idx + '">' +
-          '<div class="badge-icon-wrap" style="color:var(--primary);">' + b.svg + '</div>' +
-          '<div class="badge-title">' + b.title + '</div>' +
-          '</div>'
-        ).join('');
-        const earnedCount = badges.filter((b) => b.earned).length;
-        const countPill = document.getElementById('badges-count-pill');
-        if (countPill) countPill.textContent = earnedCount + ' / ' + badges.length;
-        const capEl = document.getElementById('badge-detail-caption');
-        if (capEl) capEl.textContent = '';
-        grid.querySelectorAll('.badge-card').forEach((cardEl) => {
-          cardEl.addEventListener('click', () => {
-            const b = badges[Number(cardEl.dataset.badgeIdx)];
-            if (b && capEl) {
-              capEl.textContent = (b.earned ? '✓ ' : '🔒 ') + b.title + ': ' + b.desc;
-            }
-          });
-        });
       }
 
       function getMaintenanceLevel() {
@@ -7095,11 +7028,6 @@
         } catch (e) {}
       }
 
-      function isCarbonUnlocked() {
-        const activeDays = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0).length;
-        return (appState.unlockedLevelId || 1) >= 5 || activeDays >= 30 || appState.totalSessions >= 25;
-      }
-
       function applyTheme(themeKey) {
         let valid = normalizeTheme(themeKey);
         if (valid === 'carbon') valid = 'obsidian';
@@ -7785,8 +7713,14 @@
       function openSheet(id) {
         const el = document.getElementById(id);
         if (!el) return;
+        document.querySelectorAll('.sheet-backdrop.open').forEach((other) => {
+          if (other.id !== id) other.classList.remove('open');
+        });
         const sheet = el.querySelector('.sheet');
-        if (sheet) sheet.style.transform = '';
+        if (sheet) {
+          sheet.style.transition = '';
+          sheet.style.transform = '';
+        }
         el.classList.add('open');
         syncBodyScrollLock();
         updateDockVisibility();
@@ -8070,9 +8004,7 @@
 
         const titlePrefix = isStand
           ? ('🧍 ' + t('standPrefix') + ' · ')
-          : (isWalk ? '🚶 ' : ((!isRel && appState.selectedMode === 'level' && w.id)
-            ? (isDe ? 'Stufe ' + w.id + ' · ' : 'Level ' + w.id + ' · ')
-            : ''));
+          : (isWalk ? '🚶 ' : '');
         document.getElementById('preview-title').textContent = titlePrefix + cleanName;
 
         const goalMapDe = {
@@ -8149,16 +8081,6 @@
         }
       }
 
-      function renderMaintenancePanel() {
-        document.getElementById('chk-maintenance-mode').checked = appState.selectedMode === 'maintenance';
-        const nextM = getMaintenanceLevel();
-        document.getElementById('maint-next-preview').textContent = t('maintNextPreview', {
-          cur: ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1),
-          tot: MAINTENANCE_ROTATION_IDS.length,
-          title: getLevelTitle(nextM)
-        });
-      }
-
       let pendingFeedbackAction = null;
       let effortFeedbackSubmitted = false;
       function handleEffortFeedback(effort) {
@@ -8169,36 +8091,7 @@
           b.classList.toggle('selected', isSel);
           b.classList.toggle('locked-out', !isSel);
         });
-        const trialSnap = window._lastTrialSnapshot;
-        if (trialSnap) {
-          window._lastTrialSnapshot = null;
-          activeTrialLevelId = null;
-          const adviceBox = document.getElementById('fb-advice-box');
-          adviceBox.classList.remove('hidden');
-          document.getElementById('btn-fb-action').classList.add('hidden');
-          if (effort === 'hard') {
-            appState.unlockedLevelId = trialSnap.prevUnlocked;
-            appState.selectedLevelId = trialSnap.prevSelected;
-            appState.selectedMode = trialSnap.prevMode;
-            saveState();
-            updateDashboard();
-            document.getElementById('fb-advice-text').textContent = getLang() === 'de'
-              ? ('Stufe bleibt im Probelauf – wir bleiben noch auf Stufe ' + appState.selectedLevelId + '.')
-              : ('Level stays in trial — staying on Level ' + appState.selectedLevelId + '.');
-            const offerBox = document.getElementById('release-offer-box');
-            if (offerBox) {
-              document.getElementById('release-offer-title').textContent = t('relOfferHardTitle');
-              document.getElementById('release-offer-sub').textContent = t('relOfferSub');
-              document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
-              document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
-              document.getElementById('btn-offer-log-release').disabled = false;
-              offerBox.classList.remove('hidden');
-            }
-          } else {
-            document.getElementById('fb-advice-text').textContent = t('trialUnlocked', { id: trialSnap.trialId });
-          }
-          return;
-        }
+        window._lastTrialSnapshot = null;
         activeTrialLevelId = null;
         document.querySelectorAll('.fb-btn').forEach((b) => {
           b.classList.toggle('selected', b.dataset.effort === effort);
@@ -9028,11 +8921,15 @@
       }
 
       function startWorkout() {
+        try {
         setAudioSessionPlayback();
         stopWorkoutAudioTrack();
 
         const w = getActiveWorkout();
         playerSteps = buildWorkoutSteps(w, false);
+        if (!playerSteps || !playerSteps.length) {
+          throw new Error('No workout steps');
+        }
         totalWorkoutMs = playerSteps.reduce((acc, s) => acc + s.durationMs, 0);
         currentStepIdx = 0;
         stepElapsedMs = 0;
@@ -9131,6 +9028,13 @@
             syncWorkoutFromWallClock();
           }
         }, 250);
+        } catch (err) {
+          console.error('startWorkout error:', err);
+          workoutSessionActive = false;
+          showAppToast(getLang() === 'de'
+            ? 'Start fehlgeschlagen – bitte erneut tippen.'
+            : 'Start failed — please tap again.', true);
+        }
       }
 
       function togglePlayerPause(fromExternalAudioEvent) {
@@ -9239,23 +9143,7 @@
         document.getElementById('player-active-view').classList.add('hidden');
         document.getElementById('player-bottom-controls').classList.add('hidden');
         effortFeedbackSubmitted = false;
-        if (!wasRelease && activeTrialLevelId) {
-          window._lastTrialSnapshot = {
-            prevUnlocked: appState.unlockedLevelId || 1,
-            prevSelected: appState.selectedLevelId || 1,
-            prevMode: appState.selectedMode || 'level',
-            trialId: activeTrialLevelId
-          };
-          if (activeTrialLevelId > (appState.unlockedLevelId || 1)) {
-            appState.unlockedLevelId = activeTrialLevelId;
-          }
-          appState.selectedMode = 'level';
-          appState.selectedLevelId = activeTrialLevelId;
-          saveState();
-          updateDashboard();
-        } else {
-          window._lastTrialSnapshot = null;
-        }
+        window._lastTrialSnapshot = null;
         if (!wasRelease && appState.effortStreak && appState.effortStreak.type) {
           window._prevEffortStreak = Object.assign({}, appState.effortStreak);
           appState.effortStreak = { type: 'good', count: 0 };
@@ -9360,6 +9248,9 @@
           releaseHistory: appState.releaseHistory || {},
           dailyGoal: appState.dailyGoal,
           selectedMode: appState.selectedMode,
+          selectedPillar: appState.selectedPillar || 'mix',
+          intensityLevel: appState.intensityLevel || 2,
+          mixIndex: appState.mixIndex || 0,
           selectedLevelId: appState.selectedLevelId,
           unlockedLevelId: appState.unlockedLevelId,
           lang: appState.lang,
@@ -9455,7 +9346,16 @@
             appState.history = sanitizeCountMap(data.history);
             appState.releaseHistory = sanitizeCountMap(data.releaseHistory);
             if (data.dailyGoal) appState.dailyGoal = Math.max(1, Math.min(6, Math.round(Number(data.dailyGoal) || 3)));
-            if (data.selectedMode) appState.selectedMode = data.selectedMode === 'release' ? 'level' : data.selectedMode;
+            if (data.selectedMode) {
+              appState.selectedMode = data.selectedMode === 'custom' ? 'custom' : 'pillar';
+            }
+            if (['mix', 'rigidity', 'control', 'explosive'].includes(data.selectedPillar)) {
+              appState.selectedPillar = data.selectedPillar;
+            } else {
+              appState.selectedPillar = 'mix';
+            }
+            appState.intensityLevel = Math.max(1, Math.min(3, Math.round(Number(data.intensityLevel) || 2)));
+            if (data.mixIndex !== undefined) appState.mixIndex = Math.max(0, Math.round(Number(data.mixIndex) || 0));
             if (data.selectedLevelId) appState.selectedLevelId = Math.max(1, Math.min(LEVELS.length, Math.round(Number(data.selectedLevelId) || 1)));
             if (data.unlockedLevelId) appState.unlockedLevelId = Math.max(1, Math.min(LEVELS.length, Math.round(Number(data.unlockedLevelId) || 1)));
             if (data.lang) appState.lang = data.lang;
@@ -9467,12 +9367,12 @@
             if (data.effortStreak) appState.effortStreak = data.effortStreak;
             if (data.settings && typeof data.settings === 'object') {
               const s = data.settings;
-              if (s.theme) appState.theme = s.theme;
-              if (s.stealthSkin && (s.stealthSkin === 'auto' || STEALTH_SKIN_ORDER.includes(s.stealthSkin))) appState.stealthSkin = s.stealthSkin;
+              if (s.theme) appState.theme = s.theme === 'carbon' ? 'obsidian' : normalizeTheme(s.theme);
+              if (s.stealthSkin) appState.stealthSkin = (s.stealthSkin === 'auto' || STEALTH_SKIN_ORDER.includes(s.stealthSkin)) ? s.stealthSkin : 'auto';
               if (s.stealthOnLaunch !== undefined) appState.stealthOnLaunch = !!s.stealthOnLaunch;
               if (typeof s.stealthWaName === 'string') appState.stealthWaName = s.stealthWaName;
               if (typeof s.stealthTeamsName === 'string') appState.stealthTeamsName = s.stealthTeamsName;
-              if (s.soundProfile) appState.soundProfile = s.soundProfile;
+              if (s.soundProfile) appState.soundProfile = s.soundProfile === 'warm' ? 'soft' : s.soundProfile;
               if (s.volume !== undefined) appState.volume = Math.max(0.1, Math.min(1, Number(s.volume) || 0.6));
               if (s.countdownTicks !== undefined) appState.countdownTicks = !!s.countdownTicks;
               if (s.lightMode) appState.lightMode = normalizeLightMode(s.lightMode);
@@ -9577,11 +9477,6 @@
       let stealthWatchlistIdx = 0;
       let stealthArticleIdx = 0;
 
-      const STEALTH_TICKERS = [
-        { name: 'VRN Global Core', isin: 'IE00B4L5Y983 · ETF', base: 140.0, span: 4.0, vol: '1.42M' },
-        { name: 'MSCI World Tech', isin: 'IE00BM67HT60 · ETF', base: 96.0, span: 4.0, vol: '2.85M' },
-        { name: 'Euro Stoxx 50', isin: 'DE0005933956 · ETF', base: 52.0, span: 4.0, vol: '4.18M' }
-      ];
 
       const STEALTH_ARTICLES = {
         de: [
@@ -9644,69 +9539,6 @@
 
       function isWorkoutRunning() {
         return workoutSessionActive && playerSteps.length > 0;
-      }
-
-      let stealthChartNoise = 0;
-      const STEALTH_CHART_POINTS = 64;
-
-      function initStealthChartBaseline() {
-        stealthChartHistory = [];
-        stealthChartNoise = 0;
-        let val = 0.08 + Math.random() * 0.05;
-        for (let i = 0; i < STEALTH_CHART_POINTS; i++) {
-          const step = (Math.random() - 0.49) * 0.045;
-          const micro = (Math.random() - 0.5) * 0.025;
-          val += step + micro;
-          // Gentle mean reversion so idle chart stays in realistic intraday range
-          val += (0.09 - val) * 0.08;
-          val = Math.max(0.01, Math.min(0.22, val));
-          stealthChartHistory.push(val);
-        }
-        renderStealthChartSVG('#2FA67E', stealthChartHistory[stealthChartHistory.length - 1]);
-      }
-
-      function renderStealthChartSVG(color, curLvl) {
-        const n = stealthChartHistory.length;
-        if (!n) return;
-        const maxIdx = Math.max(1, STEALTH_CHART_POINTS - 1);
-        let lineD = '';
-        for (let i = 0; i < n; i++) {
-          const x = (i / maxIdx) * 276;
-          const y = 138 - Math.max(0, Math.min(1, stealthChartHistory[i])) * 116;
-          lineD += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-        }
-        const lastX = ((n - 1) / maxIdx) * 276;
-        const lastY = 138 - Math.max(0, Math.min(1, curLvl)) * 116;
-        const areaD = lineD + 'L' + lastX.toFixed(1) + ' 138 L0 138 Z';
-
-        const lineEl = document.getElementById('mkt-chart-line');
-        const areaEl = document.getElementById('mkt-chart-area');
-        const dotEl = document.getElementById('mkt-chart-dot');
-        const gradTop = document.getElementById('mkt-grad-top');
-        if (lineEl) { lineEl.setAttribute('d', lineD.trim()); lineEl.setAttribute('stroke', color); }
-        if (areaEl) areaEl.setAttribute('d', areaD.trim());
-        if (gradTop) gradTop.setAttribute('stop-color', color);
-        if (dotEl) {
-          dotEl.setAttribute('cx', lastX.toFixed(1));
-          dotEl.setAttribute('cy', lastY.toFixed(1));
-          dotEl.setAttribute('fill', color);
-        }
-      }
-
-      function renderStealthTickerMeta() {
-        const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
-        document.getElementById('mkt-isin-lbl').textContent = tk.isin;
-        document.getElementById('mkt-name-lbl').textContent = tk.name;
-        document.getElementById('mkt-vol-val').textContent = tk.vol;
-        document.getElementById('mkt-axis-top').textContent = (tk.base + tk.span).toFixed(1);
-        document.getElementById('mkt-axis-mid').textContent = (tk.base + tk.span / 2).toFixed(1);
-        document.getElementById('mkt-axis-bot').textContent = tk.base.toFixed(1);
-        if (!isWorkoutRunning()) {
-          document.getElementById('mkt-price-val').textContent = tk.base.toFixed(2) + ' €';
-        }
-        document.querySelectorAll('#mkt-watchlist .mkt-wl-row').forEach((row) => {
-          row.classList.toggle('active', Number(row.dataset.wl) === stealthWatchlistIdx);
-        });
       }
 
       function renderStealthArticle() {
@@ -10478,11 +10310,6 @@
         const running = isWorkoutRunning() && !isPaused;
         const paused = isWorkoutRunning() && isPaused;
 
-        const mktBtn = document.getElementById('btn-mkt-toggle');
-        if (mktBtn) mktBtn.classList.toggle('running', running);
-        const mktLbl = document.getElementById('mkt-live-lbl');
-        if (mktLbl) mktLbl.textContent = running ? 'LIVE' : (paused ? (isDe ? 'PAUSE' : 'PAUSED') : 'LIVE');
-
         const masterPlay = document.getElementById('btn-stealth-master-play');
         if (masterPlay) {
           masterPlay.textContent = running ? '❚❚' : '▶';
@@ -10496,7 +10323,6 @@
           if (b) b.textContent = running ? '❚❚' : '▶';
         });
 
-        document.querySelectorAll('.feed-bm-trigger').forEach((b) => b.classList.toggle('bookmarked', running));
         const rBm = document.getElementById('btn-reader-bm');
         if (rBm) rBm.classList.toggle('bookmarked', running);
 
@@ -10509,18 +10335,11 @@
         }
 
         if (!isWorkoutRunning()) {
-          const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
-          document.getElementById('stealth-progress-fill').style.width = '0%';
-          document.getElementById('mkt-price-val').textContent = tk.base.toFixed(2) + ' €';
-          document.getElementById('mkt-status-line').textContent = '+0.00%';
-          document.getElementById('mkt-status-line').style.color = '#2FA67E';
-          document.getElementById('mkt-sync-val').textContent = isDe ? 'Tippe LIVE' : 'Tap LIVE';
-          document.getElementById('mkt-next-val').textContent = '+0.25%';
-          document.getElementById('feed-timestamp').textContent = 'Aarhus · 2h';
-          document.getElementById('feed-status-tag').textContent = '';
-          document.getElementById('chat-input-next').textContent = '';
-          document.querySelectorAll('.feed-carousel-pill').forEach((b) => { b.textContent = '1/5'; });
-          document.querySelectorAll('.feed-dots .feed-dot, #feed-story-bars .feed-story-seg, #reader-pace-dots .reader-pace-dot').forEach((el) => {
+          const spf = document.getElementById('stealth-progress-fill');
+          if (spf) spf.style.width = '0%';
+          const cin = document.getElementById('chat-input-next');
+          if (cin) cin.textContent = '';
+          document.querySelectorAll('#reader-pace-dots .reader-pace-dot').forEach((el) => {
             el.classList.remove('lit');
             el.style.backgroundColor = '';
           });
@@ -10538,10 +10357,14 @@
             const el = document.getElementById(id);
             if (el) el.textContent = '0:00';
           });
-          document.getElementById('reader-pct-val').textContent = '0 %';
-          document.getElementById('reader-footer-right').textContent = '§ —';
-          document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
-          document.getElementById('reader-rail-r').style.transform = 'translate3d(0, 100%, 0)';
+          const rpv = document.getElementById('reader-pct-val');
+          if (rpv) rpv.textContent = '0 %';
+          const rfr = document.getElementById('reader-footer-right');
+          if (rfr) rfr.textContent = '§ —';
+          const rrl = document.getElementById('reader-rail-l');
+          const rrr = document.getElementById('reader-rail-r');
+          if (rrl) rrl.style.transform = 'translate3d(0, 100%, 0)';
+          if (rrr) rrr.style.transform = 'translate3d(0, 100%, 0)';
         }
       }
 
@@ -10570,9 +10393,7 @@
         const rows = [
           { skin: 'teams', av: getInitials(teamsName, 'PS'), bg: '#4F52B2', name: teamsName, time: '14:11', msg: isDe ? 'Sarah Klein: Super, ich habe die Agenda ergänzt.' : 'Hannah Meyer: Updated tomorrow’s agenda.' },
           { skin: 'messenger', av: getInitials(waName, 'AM'), bg: '#2B5876', name: waName, time: '14:18', msg: isDe ? 'Top, bringe ich mit. Bis gleich!' : 'Got it — see you shortly!' },
-          { skin: 'feed', av: 'NA', bg: '#5D4037', name: 'nordic.architecture', time: '2h', msg: isDe ? 'Neuer Beitrag im Architektur-Feed' : 'New post in Architecture Feed' },
-          { skin: 'reader', av: 'J14', bg: '#2E7D6F', name: isDe ? 'Journal · Ausgabe 14' : 'Journal · Issue 14', time: '4 Min.', msg: isDe ? 'Stille Materialien in modernen Arbeitsräumen' : 'Quiet Materials in Modern Workspaces' },
-          { skin: 'chart', av: 'ETF', bg: '#1E5C7B', name: 'VRN Global Core · XETRA', time: '14:05', msg: '140,00 € · +0,84 %' }
+          { skin: 'reader', av: 'J14', bg: '#2E7D6F', name: isDe ? 'Journal · Ausgabe 14' : 'Journal · Issue 14', time: '4 Min.', msg: isDe ? 'Stille Materialien in modernen Arbeitsräumen' : 'Quiet Materials in Modern Workspaces' }
         ];
         const relRowHtml =
           '<div class="fake-list-row" id="fake-list-start-release" style="margin-top:6px;">' +
@@ -10661,7 +10482,6 @@
 
       function toggleStealthWorkout() {
         if (!isWorkoutRunning()) {
-          initStealthChartBaseline();
           startWorkout();
         } else {
           togglePlayerPause(false);
@@ -10714,47 +10534,6 @@
           document.getElementById('stealth-topbar-pill').textContent = statusTxt;
           const nextArrow = nextStep ? (nextLvl > lvl + 0.04 ? '↑ ' : (nextLvl < lvl - 0.04 ? '↓ ' : '')) : '';
           document.getElementById('chat-input-next').textContent = nextStep ? ('→ ' + nextArrow + Math.round(nextLvl * 100) + '%') : '✓';
-        } else if (skin === 'chart') {
-          const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
-          const now = Date.now();
-          if (now - lastStealthChartTick >= 140) {
-            lastStealthChartTick = now;
-            // Mean-reverting Ornstein-Uhlenbeck style market noise so plateaus look like real exchange ticks
-            const spread = lvl > 0.04 ? 0.055 : 0.028;
-            stealthChartNoise = stealthChartNoise * 0.62 + (Math.random() - 0.5) * spread;
-            const spike = Math.random() < 0.14 ? (Math.random() - 0.5) * 0.035 : 0;
-            const plotVal = Math.max(0.005, Math.min(0.995, lvl + stealthChartNoise + spike));
-            stealthChartHistory.push(plotVal);
-            if (stealthChartHistory.length > STEALTH_CHART_POINTS) stealthChartHistory.shift();
-            renderStealthChartSVG(color, plotVal);
-          }
-          const fakePrice = (tk.base + (lvl + stealthChartNoise * 0.4) * tk.span).toFixed(2);
-          document.getElementById('mkt-price-val').textContent = fakePrice + ' €';
-          const stLine = document.getElementById('mkt-status-line');
-          stLine.textContent = '+' + lvl.toFixed(2) + '%';
-          stLine.style.color = color;
-          document.getElementById('mkt-sync-val').textContent = remainingSec + 's';
-          document.getElementById('mkt-next-val').textContent = '+' + nextLvl.toFixed(2) + '%';
-          document.getElementById('stealth-topbar-pill').textContent = 'XETRA · ' + remainingSec + 's';
-        } else if (skin === 'feed') {
-          document.getElementById('stealth-topbar-pill').textContent = 'Live · ' + remainingSec + 's';
-          document.getElementById('feed-timestamp').textContent = 'Aarhus · ' + remainingSec + 's';
-          const litCount = lvl <= 0.04 ? 0 : Math.min(5, Math.max(1, Math.round(lvl * 5)));
-          document.querySelectorAll('.feed-carousel-pill').forEach((badgeEl) => {
-            badgeEl.textContent = Math.max(1, litCount) + '/5';
-          });
-          document.querySelectorAll('.feed-dots').forEach((dotsRow) => {
-            dotsRow.querySelectorAll('.feed-dot').forEach((dot, idx) => {
-              dot.classList.toggle('lit', idx < litCount);
-              dot.style.backgroundColor = idx < litCount ? color : '';
-            });
-          });
-          document.querySelectorAll('#feed-story-bars .feed-story-seg').forEach((seg, idx) => {
-            seg.classList.toggle('lit', idx < litCount);
-            seg.style.backgroundColor = idx < litCount ? color : '';
-          });
-          const heart = document.getElementById('feed-heart-icon');
-          if (heart) heart.classList.toggle('pulse-hit', step.type === 'pulse');
         } else if (skin === 'reader') {
           const translatePct = ((1 - Math.max(0, Math.min(1, lvl))) * 100).toFixed(1);
           const tr = 'translate3d(0, ' + translatePct + '%, 0)';
@@ -10780,9 +10559,7 @@
         const isDe = getLang() === 'de';
         updateStealthIdleUI();
         document.getElementById('stealth-progress-fill').style.width = '100%';
-        document.getElementById('mkt-status-line').textContent = isDe ? '+1.00% · Geschlossen ✓' : '+1.00% · Closed ✓';
-        document.getElementById('mkt-sync-val').textContent = isDe ? 'Gespeichert ✓' : 'Synced ✓';
-        document.getElementById('feed-status-tag').textContent = isDe ? '✓ Gespeichert' : '✓ Saved';
+
         document.getElementById('reader-pct-val').textContent = '100 % ✓';
         document.getElementById('reader-footer-right').textContent = isDe ? 'Gelesen ✓' : 'Read ✓';
         ['wa-voice-pct', 'teams-voice-pct'].forEach((id) => {
@@ -11005,7 +10782,11 @@
         });
 
         document.getElementById('btn-settings').addEventListener('click', () => {
-          renderSettingsSheet();
+          try {
+            renderSettingsSheet();
+          } catch (e) {
+            console.error('renderSettingsSheet error:', e);
+          }
           openSheet('sheet-settings');
         });
 
@@ -11267,7 +11048,6 @@
           () => {
             if (isWorkoutRunning()) {
               stopWorkout();
-              initStealthChartBaseline();
               updateStealthIdleUI();
             }
           }
@@ -11369,65 +11149,6 @@
           lastTopbarTap = now;
         });
 
-        const _el_btn_mkt_toggle = document.getElementById('btn-mkt-toggle'); if (_el_btn_mkt_toggle) _el_btn_mkt_toggle.addEventListener('click', toggleStealthWorkout);
-        const _el_btn_mkt_buy = document.getElementById('btn-mkt-buy'); if (_el_btn_mkt_buy) _el_btn_mkt_buy.addEventListener('click', toggleStealthWorkout);
-        const _el_btn_mkt_sell = document.getElementById('btn-mkt-sell'); if (_el_btn_mkt_sell) _el_btn_mkt_sell.addEventListener('click', (e) => {
-          const b = e.currentTarget;
-          const isDe = getLang() === 'de';
-          const active = b.dataset.saved === '1';
-          b.dataset.saved = active ? '0' : '1';
-          b.textContent = active ? (isDe ? 'Sparplan' : 'Recurring') : (isDe ? 'Sparplan ✓' : 'Recurring ✓');
-        });
-        document.querySelectorAll('#mkt-tabs .mkt-tab').forEach((tab) => {
-          tab.addEventListener('click', () => {
-            const tf = tab.dataset.mktTf;
-            document.querySelectorAll('#mkt-tabs .mkt-tab').forEach((tEl) => tEl.classList.toggle('active', tEl === tab));
-            if (tf === '1d') {
-              toggleStealthWorkout();
-            } else if (tf === 'max') {
-              if (isWorkoutRunning() && isPaused) {
-                stopWorkout();
-                initStealthChartBaseline();
-                updateStealthIdleUI();
-              } else if (!isWorkoutRunning()) {
-                initStealthChartBaseline();
-              }
-            } else if (!isWorkoutRunning()) {
-              initStealthChartBaseline();
-            }
-          });
-        });
-        document.querySelectorAll('#mkt-watchlist .mkt-wl-row').forEach((row) => {
-          row.addEventListener('click', () => {
-            stealthWatchlistIdx = Number(row.dataset.wl) || 0;
-            renderStealthTickerMeta();
-          });
-        });
-
-        document.querySelectorAll('.feed-bm-trigger').forEach((btn) => {
-          btn.addEventListener('click', toggleStealthWorkout);
-        });
-        document.querySelectorAll('.feed-like-btn').forEach((btn) => {
-          btn.addEventListener('click', () => btn.classList.toggle('liked'));
-        });
-        document.querySelectorAll('.feed-photo-tap').forEach((media) => {
-          let lastTap = 0;
-          media.addEventListener('click', () => {
-            const now = Date.now();
-            if (now - lastTap < 320) {
-              const heart = media.querySelector('.feed-dbl-heart');
-              if (heart) {
-                heart.classList.add('show');
-                setTimeout(() => heart.classList.remove('show'), 650);
-              }
-              const card = media.closest('.feed-card');
-              const likeBtn = card && card.querySelector('.feed-like-btn');
-              if (likeBtn) likeBtn.classList.add('liked');
-            }
-            lastTap = now;
-          });
-        });
-
         document.getElementById('btn-reader-toggle').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-reader-bm').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-chat-toggle').addEventListener('click', toggleStealthWorkout);
@@ -11447,7 +11168,7 @@
             let sx = 0, sy = 0, ignore = false;
             ov.addEventListener('touchstart', (e) => {
               if (!e.touches || e.touches.length !== 1) return;
-              ignore = !!(e.target && e.target.closest && e.target.closest('.feed-stories-tray'));
+              ignore = false;
               sx = e.touches[0].clientX;
               sy = e.touches[0].clientY;
             }, { passive: true });
