@@ -3972,6 +3972,133 @@
       }
     
     }
+
+    /* v72: Dark Custom Scrollbars for Sheets & Overlays */
+    .sheet-body,
+    #onboarding-overlay,
+    .stealth-scroll-area {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+    [data-theme="steel"] .sheet-body,
+    [data-theme="steel"] #onboarding-overlay {
+      scrollbar-color: rgba(19, 32, 44, 0.22) transparent;
+    }
+    .sheet-body::-webkit-scrollbar,
+    #onboarding-overlay::-webkit-scrollbar,
+    .stealth-scroll-area::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sheet-body::-webkit-scrollbar-track,
+    #onboarding-overlay::-webkit-scrollbar-track,
+    .stealth-scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sheet-body::-webkit-scrollbar-thumb,
+    #onboarding-overlay::-webkit-scrollbar-thumb,
+    .stealth-scroll-area::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+    [data-theme="steel"] .sheet-body::-webkit-scrollbar-thumb,
+    [data-theme="steel"] #onboarding-overlay::-webkit-scrollbar-thumb {
+      background-color: rgba(19, 32, 44, 0.22);
+    }
+
+    /* v72: Compact 3-Chip Dashboard Quick Row (Stand / Walk / 2-Min Release) */
+    .dash-quick-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+    .dash-quick-chip {
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .dash-quick-chip:active { transform: scale(0.95); }
+    .dash-quick-chip.is-release {
+      border-color: rgba(74, 144, 184, 0.30);
+      background-color: var(--phase-rest-bg);
+      color: var(--phase-rest);
+    }
+    .dash-quick-chip.is-release.done {
+      border-color: transparent;
+      opacity: 0.9;
+    }
+
+    /* v72: Visible 7-Day Bar Tracks inside Stats Sheet */
+    .heatmap-wrap .day-bar-wrap {
+      background-color: var(--surface);
+      border-color: var(--border);
+    }
+    .heatmap-wrap .day-col.selected .day-bar-wrap {
+      border-color: var(--primary);
+    }
+
+    /* v72: Onboarding Radio Indicator & Compact Vertical Rhythm */
+    .onb-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      margin-bottom: 7px;
+    }
+    .onb-opt-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .onb-opt::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #FFFFFF;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .onb-opt.selected::after {
+      content: "✓";
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .onb-title {
+      font-size: 23px;
+      margin-bottom: 5px;
+    }
+    .onb-sub {
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .onb-rhythm-row {
+      margin: 6px 0 12px;
+    }
+    .onb-rhythm-btn {
+      height: 42px;
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -4047,7 +4174,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v71)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v72)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4101,10 +4228,13 @@
 
       <div class="program-meta-clean">
         <div class="workout-sub tabular" id="dash-workout-sub">Standard · ~2:15 min</div>
-        <div class="prog-actions-right">
-          <button class="hero-release-pill" id="btn-hero-release">🌿 2 Min. Lösen</button>
-          <button class="details-link-clean" id="btn-workout-info">Details ›</button>
-        </div>
+        <button class="details-link-clean" id="btn-workout-info">Details ›</button>
+      </div>
+
+      <div class="dash-quick-bar">
+        <button class="dash-quick-chip" id="btn-dash-stand">🧍 Stehen</button>
+        <button class="dash-quick-chip" id="btn-dash-walk">🚶 Gehen</button>
+        <button class="dash-quick-chip is-release" id="btn-hero-release">🌿 2 Min. Lösen</button>
       </div>
     </section>
 
@@ -4238,14 +4368,15 @@
         <div class="preview-goal-box" id="preview-goal-box"></div>
         <div class="preview-curve-box">
           <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="previewCurveLbl">Single-Rep Tension Profile</div>
-          <svg width="100%" height="64" viewBox="0 0 320 64" preserveAspectRatio="none" id="preview-curve-svg">
-            <line x1="30" y1="10" x2="316" y2="10" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="30" y1="32" x2="316" y2="32" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="30" y1="54" x2="316" y2="54" stroke="var(--border)" stroke-width="1"/>
-            <text x="0" y="13" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
-            <text x="4" y="35" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
-            <text x="8" y="57" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
+          <svg width="100%" height="74" viewBox="0 0 320 74" preserveAspectRatio="none" id="preview-curve-svg">
+            <line x1="30" y1="12" x2="316" y2="12" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="34" x2="316" y2="34" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="56" x2="316" y2="56" stroke="var(--border)" stroke-width="1"/>
+            <text x="0" y="15" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
+            <text x="4" y="37" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
+            <text x="8" y="59" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
             <path id="preview-curve-path" d="" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="preview-curve-labels"></g>
           </svg>
         </div>
         <div class="preview-steps-list" id="preview-steps-list"></div>
@@ -4269,20 +4400,20 @@
       <p class="onb-sub">Pick your primary performance focus — you can switch anytime, and intensity adapts automatically.</p>
 
       <button class="onb-opt selected" data-onb-pillar="mix">
-        <div class="onb-opt-title" data-i18n="pillarMixTitle">Auto-Mix (Recommended)</div>
-        <div class="onb-opt-desc" data-i18n="pillarMixDesc">Rotates automatically across rigidity, edge control &amp; explosive drive.</div>
+        <div class="onb-opt-body"><div class="onb-opt-title" data-i18n="pillarMixTitle">Auto-Mix (Recommended)</div>
+        <div class="onb-opt-desc" data-i18n="pillarMixDesc">Rotates automatically across rigidity, edge control &amp; explosive drive.</div></div>
       </button>
       <button class="onb-opt" data-onb-pillar="rigidity">
-        <div class="onb-opt-title" data-i18n="pillarRigidityTitle">Rigidity &amp; Hold</div>
-        <div class="onb-opt-desc" data-i18n="pillarRigidityDesc">Peak holding strength and stability for firmer erections.</div>
+        <div class="onb-opt-body"><div class="onb-opt-title" data-i18n="pillarRigidityTitle">Rigidity &amp; Hold</div>
+        <div class="onb-opt-desc" data-i18n="pillarRigidityDesc">Peak holding strength and stability for firmer erections.</div></div>
       </button>
       <button class="onb-opt" data-onb-pillar="control">
-        <div class="onb-opt-title" data-i18n="pillarControlTitle">Edge Control</div>
-        <div class="onb-opt-desc" data-i18n="pillarControlDesc">Staged elevator &amp; wave control to manage arousal and timing.</div>
+        <div class="onb-opt-body"><div class="onb-opt-title" data-i18n="pillarControlTitle">Edge Control</div>
+        <div class="onb-opt-desc" data-i18n="pillarControlDesc">Staged elevator &amp; wave control to manage arousal and timing.</div></div>
       </button>
       <button class="onb-opt" data-onb-pillar="explosive">
-        <div class="onb-opt-title" data-i18n="pillarExplosiveTitle">Explosive Drive</div>
-        <div class="onb-opt-desc" data-i18n="pillarExplosiveDesc">Adaptive step roulette and fast-twitch pulses for peak power.</div>
+        <div class="onb-opt-body"><div class="onb-opt-title" data-i18n="pillarExplosiveTitle">Explosive Drive</div>
+        <div class="onb-opt-desc" data-i18n="pillarExplosiveDesc">Adaptive step roulette and fast-twitch pulses for peak power.</div></div>
       </button>
 
       <div class="control-sub" style="margin-top:12px;font-weight:700;" data-i18n="onbIntensityLbl">Starting Intensity</div>
@@ -4363,7 +4494,7 @@
             </span>
             <span class="hm-legend-joker"><span class="hm-dot is-joker"></span> 🛡 Joker</span>
           </div>
-          <div class="hm-detail-bar tabular" id="hm-detail-bar">
+          <div class="hm-detail-bar tabular hidden" id="hm-detail-bar">
             <span>Today</span>
             <span>0 sessions</span>
           </div>
@@ -4552,7 +4683,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v71)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v72)</div>
       </div>
     </div>
   </div>
@@ -4990,7 +5121,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v71)',
+          updateTitle: 'Updated to Vorn 2.0 (v72)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5010,7 +5141,7 @@
           maintPhase: 'Rotation · Active Flow',
           customPhase: 'Custom Protocol',
           stealthPhase: 'Focus Track',
-          continuityTitle: 'Consistency & Milestones',
+          continuityTitle: 'Consistency',
           goalStreak: 'Goal Streak',
           thisWeek: 'This Week',
           activeDays: 'Active Days',
@@ -5231,7 +5362,7 @@
           heroRelPill: '🌿 2-Min Release',
           heroRelDone: '🌿 Released ✓',
           transferSectionTitle: 'Daily Transfer (Stand & Walk)',
-          standCardTitle: 'Standing (Current Level)',
+          standCardTitle: 'Standing (Active Focus)',
           standCardDesc: 'Gravity transfer with your active profile — knees soft, glutes relaxed',
           walkCardTitle: 'Walking (Audio-Only · ~2 min)',
           walkCardDesc: 'Simplified AirPods walk — 10× (4s lift / 6s release) + 6 pulses, no screen needed',
@@ -5429,7 +5560,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v71) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v72) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5449,7 +5580,7 @@
           maintPhase: 'Rotation · Freier Flow',
           customPhase: 'Eigene Übung',
           stealthPhase: 'Fokus-Pfad',
-          continuityTitle: 'Kontinuität & Meilensteine',
+          continuityTitle: 'Kontinuität',
           goalStreak: 'Ziel-Serie',
           thisWeek: 'Diese Woche',
           activeDays: 'Aktive Tage',
@@ -5670,7 +5801,7 @@
           heroRelPill: '🌿 2 Min. Lösen',
           heroRelDone: '🌿 Gelöst ✓',
           transferSectionTitle: 'Alltags-Transfer (Stehen & Gehen)',
-          standCardTitle: 'Stehen (Aktuelle Stufe)',
+          standCardTitle: 'Stehen (Aktiver Fokus)',
           standCardDesc: 'Schwerkraft-Transfer mit deinem aktuellen Profil – Knie weich, Gesäß locker',
           walkCardTitle: 'Gehen (Audio-Fokus · ~2 Min.)',
           walkCardDesc: 'Vereinfacht für unterwegs (AirPods): 10× (4s anheben / 6s lösen) + 6 Pulse – ohne Display',
@@ -5884,7 +6015,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 71;
+      const APP_VERSION = 72;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -7543,6 +7674,10 @@
           heroRingFg.style.strokeDashoffset = (heroCirc * (1 - heroFrac)).toFixed(2);
         }
 
+        const dashStandBtn = document.getElementById('btn-dash-stand');
+        if (dashStandBtn) dashStandBtn.textContent = t('standBtnShort');
+        const dashWalkBtn = document.getElementById('btn-dash-walk');
+        if (dashWalkBtn) dashWalkBtn.textContent = t('walkBtnShort');
         const releasedToday = (appState.releaseHistory && appState.releaseHistory[getTodayKey()]) || 0;
         const heroRelBtn = document.getElementById('btn-hero-release');
         if (heroRelBtn) {
@@ -8052,6 +8187,16 @@
           wave: 'M30 54 C70 54, 90 10, 144 10 L192 10 C228 10, 248 54, 282 54 L314 54'
         };
         document.getElementById('preview-curve-path').setAttribute('d', pathMap[w.pattern] || pathMap.standard);
+        const lblG = document.getElementById('preview-curve-labels');
+        if (lblG) {
+          const holdLabel = isRel ? '2s' : ((w.contractSec || 8) + 's');
+          const restLabel = isRel ? '11–15s' : ((w.restSec || 6) + 's');
+          const holdX = (w.pattern === 'standard' || w.pattern === 'soft' || w.pattern === 'walk') ? 124 : 156;
+          const restX = (w.pattern === 'standard' || w.pattern === 'soft' || w.pattern === 'walk') ? 252 : 284;
+          lblG.innerHTML =
+            '<text x="' + holdX + '" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--primary)">' + holdLabel + '</text>' +
+            '<text x="' + restX + '" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-muted)">' + restLabel + '</text>';
+        }
 
         const list = document.getElementById('preview-steps-list');
         const durTotal = formatMinutes(estimateDurationSec(w)) + (isDe ? ' Min.' : ' min');
@@ -8332,6 +8477,8 @@
                 selectedHeatmapDateKey = cKey;
                 hmGrid.querySelectorAll('.hm-cell.is-selected').forEach((el) => el.classList.remove('is-selected'));
                 cell.classList.add('is-selected');
+                const hmBar = document.getElementById('hm-detail-bar');
+                if (hmBar) hmBar.classList.remove('hidden');
                 updateHeatmapDetailBar(cKey, todayKey);
               });
             }
@@ -8340,7 +8487,8 @@
           hmGrid.appendChild(col);
         }
         if (monthsRow) monthsRow.innerHTML = monthHeadersHtml;
-        updateHeatmapDetailBar(selectedHeatmapDateKey, todayKey);
+        const hmBarInit = document.getElementById('hm-detail-bar');
+        if (hmBarInit) hmBarInit.classList.add('hidden');
 
         document.getElementById('stat-avg-week').textContent = isDe ? (sum28 / 28).toFixed(1).replace('.', ',') : (sum28 / 28).toFixed(1);
         document.getElementById('stat-best-streak').textContent = getBestStreak(1);
@@ -10701,6 +10849,20 @@
           activePostureSession = null;
           startWorkout();
         });
+        const btnDashStand = document.getElementById('btn-dash-stand');
+        if (btnDashStand) {
+          btnDashStand.addEventListener('click', () => {
+            renderPreviewSheet('stand');
+            openSheet('sheet-preview');
+          });
+        }
+        const btnDashWalk = document.getElementById('btn-dash-walk');
+        if (btnDashWalk) {
+          btnDashWalk.addEventListener('click', () => {
+            renderPreviewSheet('walk');
+            openSheet('sheet-preview');
+          });
+        }
 
         const streakBoxEl = document.getElementById('cont-box-streak');
         if (streakBoxEl) {
