@@ -4731,6 +4731,43 @@
     .player-top-right {
       justify-self: end;
     }
+
+    /* v76: Full-Width Centered Continuity Tiles */
+    .streak-grid {
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .streak-box {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* v76: High-Contrast Inputs inside Settings Accordions */
+    .setting-acc-body .reminder-time-inp,
+    .setting-acc-body .stealth-text-input {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* v76: Top Safe-Area Mask on Onboarding Overlay */
+    #onboarding-overlay::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top);
+      background-color: var(--bg);
+      z-index: 160;
+      pointer-events: none;
+    }
+
+    /* v76: Crisp Proportional Preview SVG */
+    #preview-curve-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -4806,7 +4843,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v75)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v76)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4987,13 +5024,13 @@
         <div class="preview-goal-box" id="preview-goal-box"></div>
         <div class="preview-curve-box">
           <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="previewCurveLbl">Single-Rep Tension Profile</div>
-          <svg width="100%" height="74" viewBox="0 0 320 74" preserveAspectRatio="none" id="preview-curve-svg">
-            <line x1="30" y1="12" x2="316" y2="12" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="30" y1="34" x2="316" y2="34" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="30" y1="56" x2="316" y2="56" stroke="var(--border)" stroke-width="1"/>
-            <text x="0" y="15" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
-            <text x="4" y="37" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
-            <text x="8" y="59" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
+          <svg viewBox="0 0 360 88" id="preview-curve-svg">
+            <line x1="38" y1="14" x2="352" y2="14" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="38" y1="40" x2="352" y2="40" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="38" y1="66" x2="352" y2="66" stroke="var(--border)" stroke-width="1"/>
+            <text x="2" y="17.5" font-size="10" font-weight="700" fill="var(--text-muted)">100%</text>
+            <text x="7" y="43.5" font-size="10" font-weight="700" fill="var(--text-muted)">50%</text>
+            <text x="13" y="69.5" font-size="10" font-weight="700" fill="var(--text-muted)">0%</text>
             <path id="preview-curve-path" d="" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
             <g id="preview-curve-labels"></g>
           </svg>
@@ -5291,7 +5328,7 @@
           </div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v75)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v76)</div>
       </div>
     </div>
   </div>
@@ -5729,7 +5766,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v75)',
+          updateTitle: 'Updated to Vorn 2.0 (v76)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5887,7 +5924,7 @@
           },
           tipStealth: 'Focus: Breathe calmly and steadily in through your nose and exhale softly.',
           // Onboarding
-          onbKicker: 'Quick Calibration',
+          onbKicker: 'Training Plan',
           onbTitle: 'Where are you starting?',
           onbSub: 'Pick your baseline — your starting level unlocks immediately, and higher levels unlock as you progress.',
           onbOpt1Title: 'New / Beginner',
@@ -5905,6 +5942,7 @@
           onbFinish: 'Start Training Plan',
           onbImport: 'Load Backup from Files…',
           onbSkip: 'Skip',
+          onbCancel: 'Cancel',
           // Stats
           statsSheetTitle: 'Statistics',
           statTotalLbl: 'Total',
@@ -5913,7 +5951,7 @@
           // Settings
           settingsTitle: 'Settings',
           grpGoalTheme: 'Goal & Appearance',
-          grpAppearance: 'Appearance',
+          grpAppearance: 'General',
           setDailyGoalLbl: 'Daily Goal',
           setDailyGoalVal: '{n} sessions / day',
           icsDaily: 'Daily Recurring',
@@ -5925,7 +5963,7 @@
           setStealthHead: 'Stealth Mode',
           skinAuto: 'Auto',
           skinMessenger: 'Messenger',
-          skinTeams: 'Teams Chat',
+          skinTeams: 'Teams',
           skinChart: 'Market Chart',
           skinFeed: 'Social Feed',
           skinReader: 'Reader',
@@ -6010,8 +6048,8 @@
           setTestBtn: 'Test Audio & Light Elevator',
           setTestLink: 'Test ›',
           editPlanLink: 'Change ›',
-          setExportBtn: 'Save Backup…',
-          setImportBtn: 'Load Backup…',
+          setExportBtn: 'Save Backup',
+          setImportBtn: 'Load Backup',
           setUpdateCacheBtn: 'Check for App Update',
           swNoWorker: 'No active Service Worker in this environment.',
           swChecking: 'Checking for updates…',
@@ -6054,7 +6092,7 @@
             '<div class="help-card"><h4>Recommended Rhythm</h4>' +
             '<p>2–3 brief sessions per day (2–4 minutes each) are ideal for building a sustainable daily habit.</p></div>',
           setDataHead: 'Backup & Data',
-          setRecalBtn: 'Recalibrate / Change Plan',
+          setRecalBtn: 'Training Plan',
           setResetBtn: 'Reset Training Data',
           setResetConfirm: 'Really delete everything? (Tap again)',
           setResetWarn: 'All saved sessions and streaks will be permanently erased.',
@@ -6169,7 +6207,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v75) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v76) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -6327,7 +6365,7 @@
           },
           tipStealth: 'Fokus: Ruhig und gleichmäßig durch die Nase ein- und entspannt ausatmen.',
           // Onboarding
-          onbKicker: 'Kurze Einstufung',
+          onbKicker: 'Trainingsplan',
           onbTitle: 'Wo stehst du aktuell?',
           onbSub: 'Wähle deinen Einstiegspunkt – dein Start-Level wird sofort freigeschaltet, höhere Stufen spielst du dir frei.',
           onbOpt1Title: 'Neu / Einstieg',
@@ -6345,6 +6383,7 @@
           onbFinish: 'Trainingsplan übernehmen',
           onbImport: 'Backup aus Dateien laden…',
           onbSkip: 'Überspringen',
+          onbCancel: 'Abbrechen',
           // Stats
           statsSheetTitle: 'Statistik',
           statTotalLbl: 'Gesamt',
@@ -6353,7 +6392,7 @@
           // Settings
           settingsTitle: 'Einstellungen',
           grpGoalTheme: 'Ziel & Darstellung',
-          grpAppearance: 'Darstellung',
+          grpAppearance: 'Allgemein',
           setDailyGoalLbl: 'Tagesziel',
           setDailyGoalVal: '{n} Einheiten / Tag',
           icsDaily: 'Täglich wiederkehrend',
@@ -6365,11 +6404,11 @@
           setStealthHead: 'Tarnmodus',
           skinAuto: 'Auto',
           skinMessenger: 'Messenger',
-          skinTeams: 'Teams-Chat',
+          skinTeams: 'Teams',
           skinChart: 'Börsen-Chart',
           skinFeed: 'Social-Feed',
           skinReader: 'Artikel',
-          setStealthLaunchLbl: 'Direkt im Stealth-Modus starten',
+          setStealthLaunchLbl: 'Direkt im Tarnmodus starten',
           setStealthLaunchSub: 'Startet getarnt (Zurück: Doppeltipp Kopfzeile oder nach rechts wischen)',
           setSignalsHead: 'Signale & Licht-Fahrstuhl',
           releaseStartBtn: '🌿 Optional: 2-Min.-Kontrast-Lösen (Downtraining)',
@@ -6450,8 +6489,8 @@
           setTestBtn: 'Ton & Licht-Fahrstuhl testen',
           setTestLink: 'Testen ›',
           editPlanLink: 'Ändern ›',
-          setExportBtn: 'Back-up speichern…',
-          setImportBtn: 'Back-up laden…',
+          setExportBtn: 'Backup sichern',
+          setImportBtn: 'Backup laden',
           setUpdateCacheBtn: 'Nach App-Update suchen',
           swNoWorker: 'Kein aktiver Service Worker in dieser Umgebung.',
           swChecking: 'Suche nach Updates…',
@@ -6494,7 +6533,7 @@
             '<div class="help-card"><h4>Empfohlener Rhythmus</h4>' +
             '<p>2–3 kompakte Einheiten pro Tag (je 2–4 Minuten) reichen aus, um eine stabile Routine aufzubauen.</p></div>',
           setDataHead: 'Backup & Daten',
-          setRecalBtn: 'Einstufung / Trainingsplan neu wählen',
+          setRecalBtn: 'Trainingsplan anpassen',
           setResetBtn: 'Trainingsdaten zurücksetzen',
           setResetConfirm: 'Wirklich alles löschen? (Erneut tippen)',
           setResetWarn: 'Alle gespeicherten Sessions und Serien werden unwiderruflich entfernt.',
@@ -6625,7 +6664,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 75;
+      const APP_VERSION = 76;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -8774,28 +8813,84 @@
             : (gMap[w.pattern] || gMap.standard);
         }
 
-        const pathMap = {
-          release: 'M30 54 L46 54 L46 36 L68 36 L68 54 L126 54 L126 41 L148 41 L148 54 L206 54 L206 46 L228 46 L228 54 L314 54',
-          walk: 'M30 54 L58 54 L58 25 L190 25 L190 54 L314 54',
-          soft: 'M30 54 L58 54 L58 32 L190 32 L190 54 L314 54',
-          standard: 'M30 54 L58 54 L58 10 L190 10 L190 54 L314 54',
-          elevator: 'M30 54 L50 54 L50 32 L120 32 L120 10 L198 10 L198 32 L240 32 L240 54 L314 54',
-          elevator4: 'M30 54 L46 54 L46 43 L90 43 L90 32 L134 32 L134 21 L178 21 L178 10 L224 10 L224 32 L258 32 L258 54 L314 54',
-          elevator5: 'M30 54 L42 54 L42 45 L78 45 L78 36 L114 36 L114 27 L150 27 L150 18 L186 18 L186 10 L226 10 L226 36 L258 36 L258 54 L314 54',
-          random4: 'M30 54 L46 54 L46 32 L102 32 L102 10 L160 10 L160 43 L216 43 L216 21 L268 21 L268 54 L314 54',
-          random5: 'M30 54 L46 54 L46 36 L102 36 L102 18 L160 18 L160 45 L216 45 L216 10 L268 10 L268 54 L314 54',
-          wave: 'M30 54 C70 54, 90 10, 144 10 L192 10 C228 10, 248 54, 282 54 L314 54'
-        };
-        document.getElementById('preview-curve-path').setAttribute('d', pathMap[w.pattern] || pathMap.standard);
+        // v76: Time-proportional single-rep tension profile on x=38..350, y=66 (0%) .. 14 (100%)
+        const x0 = 38;
+        const xLead = 50;
+        const xMax = 350;
+        const spanW = xMax - xLead;
+        const y0 = 66;
+        const yTop = 14;
+        const yForPct = (pct) => (y0 - (pct / 100) * (y0 - yTop)).toFixed(1);
+        const cSec = Math.max(1, Number(w.contractSec) || 8);
+        const rSec = Math.max(1, Number(w.restSec) || 6);
+        const totSec = cSec + rSec;
+        const holdW = spanW * (cSec / totSec);
+        const xHoldEnd = xLead + holdW;
+        let pathD = '';
+        let holdMidX = xLead + holdW / 2;
+        let restMidX = xHoldEnd + (xMax - xHoldEnd) / 2;
+
+        if (isRel) {
+          // 2s tap + 12s release (time-proportional 1:6)
+          const rHoldW = spanW * (2 / 14);
+          const rEnd = xLead + rHoldW;
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0 + ' L' + xLead + ' ' + yForPct(40) +
+                  ' L' + rEnd.toFixed(1) + ' ' + yForPct(40) + ' L' + rEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
+          holdMidX = xLead + rHoldW / 2;
+          restMidX = rEnd + (xMax - rEnd) / 2;
+        } else if (w.pattern === 'walk') {
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0 + ' L' + xLead + ' ' + yForPct(65) +
+                  ' L' + xHoldEnd.toFixed(1) + ' ' + yForPct(65) + ' L' + xHoldEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
+        } else if (w.pattern === 'soft') {
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0 + ' L' + xLead + ' ' + yForPct(50) +
+                  ' L' + xHoldEnd.toFixed(1) + ' ' + yForPct(50) + ' L' + xHoldEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
+        } else if (w.pattern === 'wave') {
+          const xUp = xLead + holdW * 0.35;
+          const xPeakEnd = xHoldEnd;
+          const xDown = xHoldEnd + (xMax - xHoldEnd) * 0.32;
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0 +
+                  ' C' + (xLead + holdW * 0.18).toFixed(1) + ' ' + y0 + ', ' + (xUp - holdW * 0.12).toFixed(1) + ' ' + yTop + ', ' + xUp.toFixed(1) + ' ' + yTop +
+                  ' L' + xPeakEnd.toFixed(1) + ' ' + yTop +
+                  ' C' + (xPeakEnd + (xDown - xPeakEnd) * 0.45).toFixed(1) + ' ' + yTop + ', ' + (xDown - (xDown - xPeakEnd) * 0.25).toFixed(1) + ' ' + y0 + ', ' + xDown.toFixed(1) + ' ' + y0 +
+                  ' L' + xMax + ' ' + y0;
+        } else if (w.pattern === 'elevator' || w.pattern === 'elevator4' || w.pattern === 'elevator5') {
+          const rungs = w.pattern === 'elevator' ? [50, 100] : (w.pattern === 'elevator4' ? [25, 50, 75, 100] : [20, 40, 60, 80, 100]);
+          const brakePct = w.pattern === 'elevator5' ? 40 : 50;
+          const stepW = holdW / rungs.length;
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0;
+          rungs.forEach((pct, idx) => {
+            const xs = xLead + idx * stepW;
+            const xe = xs + stepW;
+            const yp = yForPct(pct);
+            pathD += ' L' + xs.toFixed(1) + ' ' + yp + ' L' + xe.toFixed(1) + ' ' + yp;
+          });
+          const brakeW = Math.min((xMax - xHoldEnd) * 0.32, spanW * (2 / totSec));
+          const xBrakeEnd = xHoldEnd + brakeW;
+          pathD += ' L' + xHoldEnd.toFixed(1) + ' ' + yForPct(brakePct) + ' L' + xBrakeEnd.toFixed(1) + ' ' + yForPct(brakePct) +
+                   ' L' + xBrakeEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
+        } else if (w.pattern === 'random4' || w.pattern === 'random5') {
+          const seq = w.pattern === 'random4' ? [50, 100, 25, 75] : [40, 80, 20, 100];
+          const stepW = holdW / seq.length;
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0;
+          seq.forEach((pct, idx) => {
+            const xs = xLead + idx * stepW;
+            const xe = xs + stepW;
+            const yp = yForPct(pct);
+            pathD += ' L' + xs.toFixed(1) + ' ' + yp + ' L' + xe.toFixed(1) + ' ' + yp;
+          });
+          pathD += ' L' + xHoldEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
+        } else {
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0 + ' L' + xLead + ' ' + yTop +
+                  ' L' + xHoldEnd.toFixed(1) + ' ' + yTop + ' L' + xHoldEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
+        }
+        document.getElementById('preview-curve-path').setAttribute('d', pathD);
         const lblG = document.getElementById('preview-curve-labels');
         if (lblG) {
-          const holdLabel = isRel ? '2s' : ((w.contractSec || 8) + 's');
-          const restLabel = isRel ? '11–15s' : ((w.restSec || 6) + 's');
-          const holdX = (w.pattern === 'standard' || w.pattern === 'soft' || w.pattern === 'walk') ? 124 : 156;
-          const restX = (w.pattern === 'standard' || w.pattern === 'soft' || w.pattern === 'walk') ? 252 : 284;
+          const holdLabel = isRel ? '2s' : (cSec + 's');
+          const restLabel = isRel ? '11–15s' : (rSec + 's');
           lblG.innerHTML =
-            '<text x="' + holdX + '" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--primary)">' + holdLabel + '</text>' +
-            '<text x="' + restX + '" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text-muted)">' + restLabel + '</text>';
+            '<text x="' + holdMidX.toFixed(1) + '" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="var(--primary)">' + holdLabel + '</text>' +
+            '<text x="' + restMidX.toFixed(1) + '" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">' + restLabel + '</text>';
         }
 
         const list = document.getElementById('preview-steps-list');
@@ -8941,6 +9036,8 @@
         const onbSep = document.querySelector('.onb-secondary-links .subtle-sep');
         if (onbImpBtn) onbImpBtn.classList.toggle('hidden', !showImportLink);
         if (onbSep) onbSep.classList.toggle('hidden', !showImportLink);
+        const onbSkipBtn = document.getElementById('btn-onb-skip');
+        if (onbSkipBtn) onbSkipBtn.textContent = appState.onboarded ? t('onbCancel') : t('onbSkip');
         document.getElementById('onboarding-overlay').classList.remove('hidden');
         document.getElementById('start-dock').classList.add('hidden');
       }
