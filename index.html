@@ -4099,6 +4099,108 @@
       height: 42px;
       font-size: 13.5px;
     }
+
+    /* v73: Clickable Dashboard Card Kickers (Merged Header Actions) */
+    .program-kicker-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      touch-action: manipulation;
+    }
+    .program-kicker-btn.maintenance {
+      color: var(--accent-streak);
+    }
+    .program-kicker-btn:active { opacity: 0.72; }
+    .card-head-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0 0 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      color: inherit;
+      text-align: left;
+      touch-action: manipulation;
+    }
+    .card-head-btn:active { opacity: 0.75; }
+    .card-head-chev {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      padding-right: 2px;
+    }
+
+    /* v73: Unified Settings Accordion (Header + Body in one seamless card) */
+    .setting-accordion {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .setting-acc-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      touch-action: manipulation;
+    }
+    .setting-acc-head:active { opacity: 0.78; }
+    .setting-acc-body {
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .setting-acc-body .info-note,
+    .setting-acc-body .pill-group {
+      background-color: var(--surface);
+    }
+    .setting-acc-body .pill-opt.active {
+      background-color: var(--surface-soft);
+    }
+    .field-label-strong {
+      font-size: 12.5px;
+      font-weight: 750;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+    .pillar-goal-wrap {
+      background-color: var(--surface-soft);
+      border-radius: 13px;
+      padding: 8px 10px 10px;
+      margin-bottom: 14px;
+    }
+    .pillar-goal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -4174,7 +4276,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v72)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v73)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4217,8 +4319,10 @@
       <div class="hero-divider"></div>
 
       <div class="program-head-clean">
-        <span class="program-kicker" id="dash-mode-chip">Auto-Mix</span>
-        <button class="link-btn" id="btn-open-levels" style="min-height:28px;padding:2px 0;">Programs ›</button>
+        <button class="program-kicker-btn" id="btn-open-levels" type="button">
+          <span id="dash-mode-chip">Auto-Mix</span>
+          <span aria-hidden="true">›</span>
+        </button>
       </div>
 
       <div class="workout-title-row" style="align-items:center;margin-bottom:8px;">
@@ -4238,9 +4342,9 @@
       </div>
     </section>
 
-    <!-- Card 2: Continuity & Milestones -->
+    <!-- Card 2: Continuity (clickable header opens Stats) -->
     <section class="card">
-      <div class="card-head">
+      <button class="card-head-btn" id="btn-open-stats" type="button">
         <div class="card-head-left">
           <div class="card-badge badge-streak">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -4249,8 +4353,8 @@
           </div>
           <span class="card-label" id="lbl-continuity-title">Kontinuität</span>
         </div>
-        <button class="link-btn" id="btn-open-stats">Statistik ›</button>
-      </div>
+        <span class="card-head-chev" aria-hidden="true">›</span>
+      </button>
       <div class="streak-grid">
         <div class="streak-box" id="cont-box-streak">
           <div class="streak-cap">Ziel-Serie</div>
@@ -4512,36 +4616,22 @@
         <button class="sheet-close" data-close="sheet-settings" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
-        <!-- Group 1: Training & Appearance -->
-        <div class="setting-group-label"><span data-i18n="grpGoalTheme">Goal &amp; Appearance</span></div>
+        <!-- Group 1: Appearance & Plan -->
+        <div class="setting-group-label"><span data-i18n="grpAppearance">Appearance</span></div>
         <div class="setting-group-card">
-          <div class="setting-section" style="margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="control-label" data-i18n="setDailyGoalLbl">Daily Goal</span>
-              <span class="control-sub tabular" id="set-daily-goal-sub">3 / day</span>
-            </div>
-            <div class="goal-pill-group" id="set-goal-pills">
-              <button class="goal-pill-opt" data-goal="1">1</button>
-              <button class="goal-pill-opt" data-goal="2">2</button>
-              <button class="goal-pill-opt" data-goal="3">3</button>
-              <button class="goal-pill-opt" data-goal="4">4</button>
-              <button class="goal-pill-opt" data-goal="5">5</button>
-              <button class="goal-pill-opt" data-goal="6">6</button>
-            </div>
-          </div>
-          <div class="control-row" style="padding:8px 0;">
+          <div class="control-row" style="padding:4px 0 10px;">
             <span class="control-label" data-i18n="setRecalBtn">Recalibrate / Change Plan</span>
             <button class="link-btn" id="btn-reopen-onboarding" style="min-height:28px;padding:0;" data-i18n="editPlanLink">Change ›</button>
           </div>
           <div class="setting-section" style="margin-top:10px;margin-bottom:10px;">
-            <div class="control-sub" style="margin-bottom:6px;font-weight:700;" id="lbl-setting-lang" data-i18n="setLangHead">Language / Sprache</div>
+            <div class="field-label-strong" id="lbl-setting-lang" data-i18n="setLangHead">Language / Sprache</div>
             <div class="pill-group" id="lang-profile-group" style="grid-template-columns: 1fr 1fr;margin-bottom:0;">
               <button class="pill-opt" data-lang="en">English (US)</button>
               <button class="pill-opt" data-lang="de">Deutsch</button>
             </div>
           </div>
           <div class="setting-section" style="margin-bottom:0;">
-            <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="setThemeHead">Color Theme</div>
+            <div class="field-label-strong" data-i18n="setThemeHead">Color Theme</div>
             <div class="theme-swatches-row">
               <button class="theme-swatch-btn" data-theme-choice="obsidian" aria-label="Dark Orange">
                 <span class="theme-swatch-fill" style="background: linear-gradient(135deg, #0D1115 48%, #E07A3A 52%);"></span>
@@ -4606,84 +4696,87 @@
           </div>
         </div>
 
-        <!-- Group 3: Stealth Camouflage -->
-        <div class="setting-group-label collapsible" data-collapse-target="set-card-stealth">
-          <span class="setting-heading-row">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-            <span data-i18n="setStealthHead">Stealth Camouflage</span>
-          </span>
-          <span class="setting-group-chev">▾</span>
-        </div>
-        <div class="setting-group-card hidden" id="set-card-stealth">
-          <div class="pill-group" id="stealth-skin-group">
-            <button class="pill-opt" data-skin="auto" data-i18n="skinAuto">Auto</button>
-            <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Teams</button>
-            <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Chat</button>
-            <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
-          </div>
-          <div class="stealth-inline-hint" id="stealth-skin-legend"></div>
-          <div class="stealth-inputs-grid" id="stealth-chat-inputs">
-            <div>
-              <div class="control-sub" data-i18n="setWaNameLbl">Messenger Contact</div>
-              <input type="text" class="stealth-text-input" id="inp-stealth-wa-name" maxlength="24" placeholder="Alex M." />
+        <!-- Accordion 1: Stealth Mode -->
+        <div class="setting-accordion">
+          <button class="setting-acc-head" type="button" data-collapse-target="set-card-stealth">
+            <span class="setting-heading-row">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span data-i18n="setStealthHead">Stealth Mode</span>
+            </span>
+            <span class="setting-group-chev">▾</span>
+          </button>
+          <div class="setting-acc-body hidden" id="set-card-stealth">
+            <div class="pill-group" id="stealth-skin-group">
+              <button class="pill-opt" data-skin="auto" data-i18n="skinAuto">Auto</button>
+              <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Teams</button>
+              <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Chat</button>
+              <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
             </div>
-            <div>
-              <div class="control-sub" data-i18n="setTeamsNameLbl">Teams Chat Title</div>
-              <input type="text" class="stealth-text-input" id="inp-stealth-teams-name" maxlength="24" placeholder="Project Sync" />
+            <div class="stealth-inline-hint" id="stealth-skin-legend"></div>
+            <div class="stealth-inputs-grid" id="stealth-chat-inputs">
+              <div>
+                <div class="field-label-strong" data-i18n="setWaNameLbl">Messenger Contact</div>
+                <input type="text" class="stealth-text-input" id="inp-stealth-wa-name" maxlength="24" placeholder="Alex M." />
+              </div>
+              <div>
+                <div class="field-label-strong" data-i18n="setTeamsNameLbl">Teams Chat Title</div>
+                <input type="text" class="stealth-text-input" id="inp-stealth-teams-name" maxlength="24" placeholder="Project Sync" />
+              </div>
+            </div>
+            <div class="control-row" style="border-bottom:none;padding-bottom:2px;">
+              <div>
+                <div class="control-label" data-i18n="setStealthLaunchLbl">Start Directly in Stealth</div>
+                <div class="control-sub" data-i18n="setStealthLaunchSub">Opens the camouflage view immediately on app launch</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="chk-stealth-launch" />
+                <span class="slider"></span>
+              </label>
             </div>
           </div>
-          <div class="control-row" style="border-bottom:none;padding-bottom:2px;">
-            <div>
-              <div class="control-label" data-i18n="setStealthLaunchLbl">Start Directly in Stealth</div>
-              <div class="control-sub" data-i18n="setStealthLaunchSub">Opens the camouflage view immediately on app launch</div>
+        </div>
+
+        <!-- Accordion 2: Daily Reminders (Daily Recurring only) -->
+        <div class="setting-accordion">
+          <button class="setting-acc-head" type="button" data-collapse-target="set-card-reminders">
+            <span data-i18n="setReminderHead">Daily Reminders</span>
+            <span class="setting-group-chev">▾</span>
+          </button>
+          <div class="setting-acc-body hidden" id="set-card-reminders">
+            <div class="reminder-times-grid">
+              <input type="time" class="reminder-time-inp" id="rem-time-0" value="09:00" aria-label="Reminder 1" />
+              <input type="time" class="reminder-time-inp" id="rem-time-1" value="14:00" aria-label="Reminder 2" />
+              <input type="time" class="reminder-time-inp" id="rem-time-2" value="19:00" aria-label="Reminder 3" />
             </div>
-            <label class="switch">
-              <input type="checkbox" id="chk-stealth-launch" />
-              <span class="slider"></span>
-            </label>
+            <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-ics" data-i18n="setExportIcsBtn">Set Calendar Reminders (.ics)</button>
           </div>
         </div>
 
-        <!-- Group 4: Reminders & Backup/Data -->
-        <div class="setting-group-label collapsible" data-collapse-target="set-card-reminders">
-          <span data-i18n="setReminderHead">Daily Reminders</span>
-          <span class="setting-group-chev">▾</span>
-        </div>
-        <div class="setting-group-card hidden" id="set-card-reminders">
-          <div class="ics-mode-row" id="ics-mode-group">
-            <button class="ics-mode-btn active" data-ics-mode="daily" data-i18n="icsDaily">Daily Recurring</button>
-            <button class="ics-mode-btn" data-ics-mode="today" data-i18n="icsTodayOnly">Today Only</button>
+        <!-- Accordion 3: Backup & Data -->
+        <div class="setting-accordion">
+          <button class="setting-acc-head" type="button" data-collapse-target="set-card-data">
+            <span data-i18n="setDataHead">Backup &amp; Data</span>
+            <span class="setting-group-chev">▾</span>
+          </button>
+          <div class="setting-acc-body hidden" id="set-card-data">
+            <div class="backup-row" style="margin-top:0;">
+              <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file" data-i18n="setExportBtn">Save Backup…</button>
+              <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file" data-i18n="setImportBtn">Load Backup…</button>
+            </div>
+            <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
+            <div class="info-note hidden" id="backup-msg"></div>
+
+            <div class="settings-subtle-row"><button class="subtle-text-link" id="btn-update-cache" data-i18n="setUpdateCacheBtn">Check for App Update</button></div>
+            <div class="info-note hidden" id="sw-update-msg"></div>
+            <button class="btn-danger-full" id="btn-reset" data-i18n="setResetBtn">Reset Training Data</button>
+            <div class="info-note hidden" id="reset-msg"></div>
           </div>
-          <div class="reminder-times-grid">
-            <input type="time" class="reminder-time-inp" id="rem-time-0" value="09:00" aria-label="Reminder 1" />
-            <input type="time" class="reminder-time-inp" id="rem-time-1" value="14:00" aria-label="Reminder 2" />
-            <input type="time" class="reminder-time-inp" id="rem-time-2" value="19:00" aria-label="Reminder 3" />
-          </div>
-          <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-ics" data-i18n="setExportIcsBtn">Add Calendar Reminders (.ics)…</button>
         </div>
 
-        <div class="setting-group-label collapsible" data-collapse-target="set-card-data">
-          <span data-i18n="setDataHead">Backup &amp; Data</span>
-          <span class="setting-group-chev">▾</span>
-        </div>
-        <div class="setting-group-card hidden" id="set-card-data">
-          <div class="backup-row" style="margin-top:0;">
-            <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file" data-i18n="setExportBtn">Save Backup…</button>
-            <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file" data-i18n="setImportBtn">Load Backup…</button>
-          </div>
-          <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
-          <div class="info-note hidden" id="backup-msg"></div>
-
-          <div class="settings-subtle-row"><button class="subtle-text-link" id="btn-update-cache" data-i18n="setUpdateCacheBtn">Refresh App Cache</button></div>
-          <div class="info-note hidden" id="sw-update-msg"></div>
-          <button class="btn-danger-full" id="btn-reset" data-i18n="setResetBtn">Reset Training Data</button>
-          <div class="info-note hidden" id="reset-msg"></div>
-        </div>
-
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v72)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v73)</div>
       </div>
     </div>
   </div>
@@ -5121,7 +5214,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v72)',
+          updateTitle: 'Updated to Vorn 2.0 (v73)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5305,6 +5398,7 @@
           // Settings
           settingsTitle: 'Settings',
           grpGoalTheme: 'Goal & Appearance',
+          grpAppearance: 'Appearance',
           setDailyGoalLbl: 'Daily Goal',
           setDailyGoalVal: '{n} sessions / day',
           icsDaily: 'Daily Recurring',
@@ -5313,7 +5407,7 @@
           icsDesc: 'Discreet daily body-awareness & release break (Vorn).',
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Color Theme',
-          setStealthHead: 'Stealth Camouflage',
+          setStealthHead: 'Stealth Mode',
           skinAuto: 'Auto',
           skinMessenger: 'Messenger',
           skinTeams: 'Teams Chat',
@@ -5383,7 +5477,7 @@
           setTeamsNameLbl: 'Teams Chat Title',
           setReminderHead: 'Daily Reminders',
           setReminderSub: 'Choose up to 3 daily times and export discreet calendar alerts (.ics).',
-          setExportIcsBtn: 'Add Calendar Reminders (.ics)…',
+          setExportIcsBtn: 'Set Calendar Reminders (.ics)',
           soundSoft: 'Soft',
           soundWarm: 'Warm',
           soundClear: 'Clear',
@@ -5403,7 +5497,7 @@
           editPlanLink: 'Change ›',
           setExportBtn: 'Save Backup…',
           setImportBtn: 'Load Backup…',
-          setUpdateCacheBtn: 'Refresh App Cache',
+          setUpdateCacheBtn: 'Check for App Update',
           swNoWorker: 'No active Service Worker in this environment.',
           swChecking: 'Checking for updates…',
           swUpToDate: 'Cache is up to date.',
@@ -5560,7 +5654,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v72) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v73) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5744,6 +5838,7 @@
           // Settings
           settingsTitle: 'Einstellungen',
           grpGoalTheme: 'Ziel & Darstellung',
+          grpAppearance: 'Darstellung',
           setDailyGoalLbl: 'Tagesziel',
           setDailyGoalVal: '{n} Einheiten / Tag',
           icsDaily: 'Täglich wiederkehrend',
@@ -5752,7 +5847,7 @@
           icsDesc: 'Unauffällige Erinnerung für eine kurze Pause & Lockerung (Vorn).',
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Farbthema',
-          setStealthHead: 'Stealth-Tarnung',
+          setStealthHead: 'Tarnmodus',
           skinAuto: 'Auto',
           skinMessenger: 'Messenger',
           skinTeams: 'Teams-Chat',
@@ -5822,7 +5917,7 @@
           setTeamsNameLbl: 'Teams-Chat-Titel',
           setReminderHead: 'Tägliche Erinnerungen',
           setReminderSub: 'Wähle bis zu 3 Uhrzeiten und exportiere unauffällige Kalender-Erinnerungen (.ics).',
-          setExportIcsBtn: 'Kalender-Erinnerungen (.ics) laden…',
+          setExportIcsBtn: 'Kalender-Erinnerungen setzen (.ics)',
           soundSoft: 'Sanft',
           soundWarm: 'Warm',
           soundClear: 'Klar',
@@ -5842,7 +5937,7 @@
           editPlanLink: 'Ändern ›',
           setExportBtn: 'Back-up speichern…',
           setImportBtn: 'Back-up laden…',
-          setUpdateCacheBtn: 'App-Cache aktualisieren',
+          setUpdateCacheBtn: 'Nach App-Update suchen',
           swNoWorker: 'Kein aktiver Service Worker in dieser Umgebung.',
           swChecking: 'Suche nach Updates…',
           swUpToDate: 'Cache ist auf dem neuesten Stand.',
@@ -6015,7 +6110,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 72;
+      const APP_VERSION = 73;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -7603,12 +7698,10 @@
         document.getElementById('hdr-kicker').textContent = t('kicker');
         document.getElementById('hdr-title').textContent = t('welcome');
 
-        document.getElementById('btn-open-levels').textContent = t('programsBtn');
         document.getElementById('lbl-today-short').textContent = t('todayShort');
         document.getElementById('btn-workout-info').textContent = t('details') + ' ›';
         const dailyActEl = document.getElementById('lbl-daily-activity');
         if (dailyActEl) dailyActEl.textContent = t('dailyActivity');
-        document.getElementById('btn-open-stats').textContent = t('statsBtn');
         document.getElementById('btn-discreet').classList.toggle('active', stealthActive);
         document.getElementById('btn-player-discreet').classList.toggle('active', stealthActive);
 
@@ -7642,17 +7735,18 @@
         document.getElementById('dash-sparkline').innerHTML = getSparklineSVG(active.pattern || 'standard');
 
         const modeChip = document.getElementById('dash-mode-chip');
+        const modeBtn = document.getElementById('btn-open-levels');
         if (appState.selectedMode === 'custom') {
           modeChip.textContent = t('customPhase');
-          modeChip.className = 'program-kicker';
+          if (modeBtn) modeBtn.classList.remove('maintenance');
           document.getElementById('dash-workout-sub').textContent = '~' + durText;
         } else if (active.isMix) {
           modeChip.textContent = 'Auto-Mix · ' + (((appState.mixIndex || 0) % PILLAR_ROTATION.length) + 1) + '/3';
-          modeChip.className = 'program-kicker maintenance';
+          if (modeBtn) modeBtn.classList.add('maintenance');
           document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
         } else {
           modeChip.textContent = lang === 'de' ? 'Performance-Fokus' : 'Performance Focus';
-          modeChip.className = 'program-kicker';
+          if (modeBtn) modeBtn.classList.remove('maintenance');
           document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
         }
 
@@ -7934,6 +8028,33 @@
         });
         container.appendChild(intRow);
 
+        // Daily Goal (1–6 sessions/day) lives inside Training Focus
+        const goalWrap = document.createElement('div');
+        goalWrap.className = 'pillar-goal-wrap';
+        const goalHead = document.createElement('div');
+        goalHead.className = 'pillar-goal-head';
+        goalHead.innerHTML =
+          '<span class="level-group-title" style="margin:0;">' + escapeHtml(t('setDailyGoalLbl')) + '</span>' +
+          '<span class="control-sub tabular" style="margin:0;">' + escapeHtml(t('setDailyGoalVal', { n: appState.dailyGoal || 3 })) + '</span>';
+        goalWrap.appendChild(goalHead);
+
+        const goalPills = document.createElement('div');
+        goalPills.className = 'goal-pill-group';
+        [1, 2, 3, 4, 5, 6].forEach((gVal) => {
+          const gb = document.createElement('button');
+          gb.className = 'goal-pill-opt' + ((appState.dailyGoal || 3) === gVal ? ' active' : '');
+          gb.textContent = String(gVal);
+          gb.addEventListener('click', () => {
+            appState.dailyGoal = gVal;
+            saveState();
+            updateDashboard();
+            renderLevelsSheet();
+          });
+          goalPills.appendChild(gb);
+        });
+        goalWrap.appendChild(goalPills);
+        container.appendChild(goalWrap);
+
         const pillarsHead = document.createElement('div');
         pillarsHead.className = 'level-group-title';
         pillarsHead.textContent = lang === 'de' ? 'Performance-Säulen' : 'Performance Pillars';
@@ -8092,14 +8213,7 @@
         document.getElementById('btn-reset').textContent = t('setResetBtn');
         document.getElementById('reset-msg').classList.add('hidden');
 
-        const goalSubEl = document.getElementById('set-daily-goal-sub');
-        if (goalSubEl) goalSubEl.textContent = t('setDailyGoalVal', { n: appState.dailyGoal || 3 });
-        document.querySelectorAll('#set-goal-pills .goal-pill-opt').forEach((b) => {
-          b.classList.toggle('active', Number(b.dataset.goal) === (appState.dailyGoal || 3));
-        });
-        document.querySelectorAll('#ics-mode-group .ics-mode-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.icsMode === icsExportMode);
-        });
+
         const remTimes = Array.isArray(appState.reminderTimes) ? appState.reminderTimes : ['09:00', '14:00', '19:00'];
         [0, 1, 2].forEach((idx) => {
           const inp = document.getElementById('rem-time-' + idx);
@@ -8336,6 +8450,11 @@
         document.querySelectorAll('#onb-lang-group .onb-lang-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.onbLang === curLang);
         });
+        const showImportLink = !appState.onboarded && (appState.totalSessions || 0) === 0;
+        const onbImpBtn = document.getElementById('btn-onb-import');
+        const onbSep = document.querySelector('.onb-secondary-links .subtle-sep');
+        if (onbImpBtn) onbImpBtn.classList.toggle('hidden', !showImportLink);
+        if (onbSep) onbSep.classList.toggle('hidden', !showImportLink);
         document.getElementById('onboarding-overlay').classList.remove('hidden');
         document.getElementById('start-dock').classList.add('hidden');
       }
@@ -9330,8 +9449,7 @@
           }
         }
 
-        const isSunday = new Date().getDay() === 0;
-        const showQuickBackup = !wasRelease && (isSunday || (appState.totalSessions > 0 && appState.totalSessions % 10 === 0));
+        const showQuickBackup = !wasRelease;
         document.getElementById('btn-complete-backup').classList.toggle('hidden', !showQuickBackup);
         const repBtn = document.getElementById('btn-complete-repeat');
         if (repBtn) repBtn.classList.toggle('hidden', wasRelease);
@@ -10881,12 +10999,12 @@
           });
         });
 
-        document.querySelectorAll('.setting-group-label.collapsible').forEach((hdr) => {
+        document.querySelectorAll('.setting-acc-head').forEach((hdr) => {
           hdr.addEventListener('click', () => {
             const targetId = hdr.dataset.collapseTarget;
-            const card = targetId ? document.getElementById(targetId) : null;
-            if (!card) return;
-            const isHidden = card.classList.toggle('hidden');
+            const bodyEl = targetId ? document.getElementById(targetId) : null;
+            if (!bodyEl) return;
+            const isHidden = bodyEl.classList.toggle('hidden');
             const chev = hdr.querySelector('.setting-group-chev');
             if (chev) chev.textContent = isHidden ? '▾' : '▴';
           });
@@ -10929,14 +11047,7 @@
           openSheet('sheet-help');
         });
 
-        document.querySelectorAll('#set-goal-pills .goal-pill-opt').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            appState.dailyGoal = Math.max(1, Math.min(6, Number(btn.dataset.goal) || 3));
-            saveState();
-            updateDashboard();
-            renderSettingsSheet();
-          });
-        });
+
 
         document.getElementById('btn-open-stats').addEventListener('click', () => {
           renderStatsSheet();
@@ -11130,8 +11241,6 @@
             document.querySelectorAll('.goal-opt').forEach((b) => {
               b.classList.toggle('active', Number(b.dataset.goal) === appState.dailyGoal);
             });
-            const gSub = document.getElementById('set-daily-goal-sub');
-            if (gSub) gSub.textContent = t('setDailyGoalVal', { n: appState.dailyGoal });
           });
         });
 
@@ -11254,14 +11363,7 @@
           }
         });
 
-        document.querySelectorAll('#ics-mode-group .ics-mode-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            icsExportMode = btn.dataset.icsMode === 'today' ? 'today' : 'daily';
-            document.querySelectorAll('#ics-mode-group .ics-mode-btn').forEach((b) => {
-              b.classList.toggle('active', b === btn);
-            });
-          });
-        });
+
 
         document.getElementById('btn-export-ics').addEventListener('click', () => {
           const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -11281,12 +11383,12 @@
           slots.forEach((tStr, idx) => {
             const ev = [
               'BEGIN:VEVENT',
-              'UID:vorn-reminder-' + idx + '-' + ymd + '-' + icsExportMode + '@vorn.app',
+              'UID:vorn-reminder-' + idx + '-' + ymd + '-daily@vorn.app',
               'DTSTAMP:' + dtStamp,
               'DTSTART:' + ymd + 'T' + tStr,
               'DURATION:PT5M'
             ];
-            if (icsExportMode === 'daily') ev.push('RRULE:FREQ=DAILY');
+            ev.push('RRULE:FREQ=DAILY');
             ev.push('SUMMARY:' + summary, 'DESCRIPTION:' + desc, 'END:VEVENT');
             lines.push.apply(lines, ev);
           });
