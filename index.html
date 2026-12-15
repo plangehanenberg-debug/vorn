@@ -4697,6 +4697,40 @@
     .complete-sub { font-size: var(--fs-body); }
     .overall-meta { font-size: var(--fs-meta); }
     .ctrl-btn { font-size: var(--fs-body); }
+
+    /* v75: 2-Tile Continuity Grid, Flush Baseline & Nowrap Joker Pill */
+    .streak-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-2);
+    }
+    .streak-box {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      justify-items: center;
+      align-items: center;
+      min-height: 94px;
+      padding: var(--sp-2) var(--sp-2);
+    }
+    .joker-badge {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 3px 9px;
+      line-height: 1.2;
+    }
+
+    /* v75: Symmetrically Centered Player Header (94px | 1fr | 94px) */
+    .player-top {
+      display: grid;
+      grid-template-columns: 94px 1fr 94px;
+      align-items: center;
+      gap: 6px;
+    }
+    .player-top > #btn-player-close {
+      justify-self: start;
+    }
+    .player-top-right {
+      justify-self: end;
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -4772,7 +4806,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v74)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v75)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4843,14 +4877,9 @@
       </button>
       <div class="streak-grid">
         <div class="streak-box" id="cont-box-streak">
-          <div class="streak-cap">Ziel-Serie</div>
+          <div class="streak-cap">Serie</div>
           <div class="streak-val tabular" id="cont-val-streak">0</div>
           <div class="joker-badge empty" id="cont-joker-badge">0 Joker</div>
-        </div>
-        <div class="streak-box" id="cont-box-week">
-          <div class="streak-cap">Diese Woche</div>
-          <div class="streak-val tabular" id="cont-val-week">0/7</div>
-          <div class="streak-unit" id="cont-sub-week">Tage aktiv</div>
         </div>
         <div class="streak-box" id="cont-box-total">
           <div class="streak-cap">Aktive Tage</div>
@@ -5045,7 +5074,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-avg-week">0.0</div>
-            <div class="stat-lbl" data-i18n="statAvgLbl">Avg / day (28d)</div>
+            <div class="stat-lbl" data-i18n="statAvgLbl">Avg / active day</div>
           </div>
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-best-streak">0</div>
@@ -5262,7 +5291,7 @@
           </div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v74)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v75)</div>
       </div>
     </div>
   </div>
@@ -5700,7 +5729,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v74)',
+          updateTitle: 'Updated to Vorn 2.0 (v75)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5721,7 +5750,7 @@
           customPhase: 'Custom Protocol',
           stealthPhase: 'Focus Track',
           continuityTitle: 'Consistency',
-          goalStreak: 'Goal Streak',
+          goalStreak: 'Streak',
           thisWeek: 'This Week',
           activeDays: 'Active Days',
           daysActive: 'days active',
@@ -5879,7 +5908,7 @@
           // Stats
           statsSheetTitle: 'Statistics',
           statTotalLbl: 'Total',
-          statAvgLbl: 'Avg / day (28d)',
+          statAvgLbl: 'Avg / active day',
           statBestLbl: 'Best streak',
           // Settings
           settingsTitle: 'Settings',
@@ -6140,7 +6169,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v74) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v75) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -6161,7 +6190,7 @@
           customPhase: 'Eigene Übung',
           stealthPhase: 'Fokus-Pfad',
           continuityTitle: 'Kontinuität',
-          goalStreak: 'Ziel-Serie',
+          goalStreak: 'Serie',
           thisWeek: 'Diese Woche',
           activeDays: 'Aktive Tage',
           daysActive: 'Tage aktiv',
@@ -6211,10 +6240,10 @@
           tabBuild: 'Aufbau (1–10)',
           tabPillars: 'Fokus & Mix',
           pillarMixTitle: 'Auto-Mix (Empfohlen)',
-          pillarMixDesc: 'Rotiert automatisch durch Steifigkeit, Kontrolle & Explosivität.',
-          pillarRigidityTitle: 'Steifigkeit & Halt',
+          pillarMixDesc: 'Rotiert automatisch durch Härte, Kontrolle & Explosivität.',
+          pillarRigidityTitle: 'Härte & Halt',
           pillarRigidityDesc: 'Maximalkraft & lange Haltephasen für stabile Festigkeit.',
-          pillarControlTitle: 'Erregungs-Kontrolle',
+          pillarControlTitle: 'Kontrolle & Timing',
           pillarControlDesc: 'Fahrstuhl & Welle zur präzisen Steuerung von Erregung & Timing.',
           pillarExplosiveTitle: 'Explosivität & Tempo',
           pillarExplosiveDesc: 'Step Roulette & schnelle Pulse für kraftvolle Kontraktionen.',
@@ -6319,7 +6348,7 @@
           // Stats
           statsSheetTitle: 'Statistik',
           statTotalLbl: 'Gesamt',
-          statAvgLbl: 'Ø / Tag (28 Tage)',
+          statAvgLbl: 'Ø / aktiver Tag',
           statBestLbl: 'Beste Serie',
           // Settings
           settingsTitle: 'Einstellungen',
@@ -6596,7 +6625,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 74;
+      const APP_VERSION = 75;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -8193,8 +8222,6 @@
         const contTitleEl = document.getElementById('lbl-continuity-title');
         if (contTitleEl) contTitleEl.textContent = t('continuityTitle');
         document.querySelector('#cont-box-streak .streak-cap').textContent = t('goalStreak');
-        document.querySelector('#cont-box-week .streak-cap').textContent = t('thisWeek');
-        document.getElementById('cont-sub-week').textContent = t('daysActive');
         document.querySelector('#cont-box-total .streak-cap').textContent = t('activeDays');
 
         document.querySelector('.onb-kicker').textContent = t('onbKicker');
@@ -8272,10 +8299,6 @@
           : t('jokerRule');
         jokerBadge.classList.toggle('empty', streakInfo.jokers === 0);
         document.getElementById('cont-box-streak').classList.toggle('achieved', streakInfo.goalMetToday);
-
-        const weekActive = getThisWeekActiveDays();
-        document.getElementById('cont-val-week').textContent = weekActive + '/7';
-        document.getElementById('cont-box-week').classList.toggle('achieved', weekActive >= 5);
 
         const totalInfo = getTotalActiveDaysAndMilestone();
         document.getElementById('cont-val-total').textContent = totalInfo.activeDays;
@@ -8373,32 +8396,10 @@
         const relSuffix = selRelease > 0
           ? (' · 🌿 ' + (getLang() === 'de' ? (selRelease + '× gelöst') : (selRelease + '× release')))
           : '';
-        const oldestDate = new Date(today);
-        oldestDate.setDate(today.getDate() - 6);
-        const oldestKey = formatDateKey(oldestDate);
-        const canPrev = selectedChartDateKey > oldestKey;
-        const canNext = selectedChartDateKey < todayKey;
         const capEl = document.getElementById('day-detail-caption');
         capEl.innerHTML =
-          '<span class="day-nav-wrap">' +
-          '<button type="button" class="day-nav-btn" id="btn-chart-prev"' + (canPrev ? '' : ' disabled') + ' aria-label="Previous day">‹</button>' +
           '<span>' + labelPrefix + '</span>' +
-          '<button type="button" class="day-nav-btn" id="btn-chart-next"' + (canNext ? '' : ' disabled') + ' aria-label="Next day">›</button>' +
-          '</span><span>' + unitTxt + jokerSuffix + relSuffix + '</span>';
-        const prevBtn = document.getElementById('btn-chart-prev');
-        const nextBtn = document.getElementById('btn-chart-next');
-        if (prevBtn) prevBtn.addEventListener('click', () => {
-          const dShift = new Date(selectedDateObj);
-          dShift.setDate(dShift.getDate() - 1);
-          const kShift = formatDateKey(dShift);
-          if (kShift >= oldestKey) { selectedChartDateKey = kShift; renderWeekChart(); }
-        });
-        if (nextBtn) nextBtn.addEventListener('click', () => {
-          const dShift = new Date(selectedDateObj);
-          dShift.setDate(dShift.getDate() + 1);
-          const kShift = formatDateKey(dShift);
-          if (kShift <= todayKey) { selectedChartDateKey = kShift; renderWeekChart(); }
-        });
+          '<span>' + unitTxt + jokerSuffix + relSuffix + '</span>';
       }
 
       /* =========================================================
@@ -9094,7 +9095,10 @@
         const hmBarInit = document.getElementById('hm-detail-bar');
         if (hmBarInit) hmBarInit.classList.add('hidden');
 
-        document.getElementById('stat-avg-week').textContent = isDe ? (sum28 / 28).toFixed(1).replace('.', ',') : (sum28 / 28).toFixed(1);
+        const activeKeysAll = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0);
+        const activeSumAll = activeKeysAll.reduce((acc, k) => acc + (appState.history[k] || 0), 0);
+        const avgActive = activeKeysAll.length > 0 ? (activeSumAll / activeKeysAll.length) : 0;
+        document.getElementById('stat-avg-week').textContent = isDe ? avgActive.toFixed(1).replace('.', ',') : avgActive.toFixed(1);
         document.getElementById('stat-best-streak').textContent = getBestStreak(1);
 
         const pc = appState.postureCounts || { sit: 0, stand: 0, walk: 0 };
@@ -9226,8 +9230,8 @@
             const bx = xPos.toFixed(1);
             const pillW = Math.max(38, badgeText.length * 5.6 + 10);
             mHtml +=
-              '<line x1="' + bx + '" y1="15" x2="' + bx + '" y2="67" stroke="' + colorVar + '" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.88" />' +
-              '<polygon points="' + bx + ',62.5 ' + (xPos + 3.5).toFixed(1) + ',66 ' + bx + ',69.5 ' + (xPos - 3.5).toFixed(1) + ',66" fill="' + colorVar + '" stroke="var(--surface)" stroke-width="1" />' +
+              '<line x1="' + bx + '" y1="15" x2="' + bx + '" y2="84" stroke="' + colorVar + '" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.88" />' +
+              '<polygon points="' + bx + ',80.5 ' + (xPos + 3.5).toFixed(1) + ',84 ' + bx + ',87.5 ' + (xPos - 3.5).toFixed(1) + ',84" fill="' + colorVar + '" stroke="var(--surface)" stroke-width="1" />' +
               '<rect x="' + (xPos - 2).toFixed(1) + '" y="1" width="' + pillW.toFixed(1) + '" height="13" rx="4.5" fill="' + colorVar + '" fill-opacity="0.18" stroke="' + colorVar + '" stroke-width="0.9" stroke-opacity="0.65" />' +
               '<text x="' + (xPos + pillW / 2 - 2).toFixed(1) + '" y="10.2" text-anchor="middle" font-size="7.6" font-weight="800" letter-spacing="0.03em" fill="' + colorVar + '">' + badgeText + '</text>';
           };
@@ -9235,21 +9239,21 @@
           if (pulseStartX !== null && pulseEndX !== null) {
             const bandW = Math.max(4, pulseEndX - pulseStartX);
             mHtml +=
-              '<rect x="' + pulseStartX.toFixed(1) + '" y="17" width="' + bandW.toFixed(1) + '" height="49" rx="4" fill="var(--phase-pulse)" fill-opacity="0.08" />';
+              '<rect x="' + pulseStartX.toFixed(1) + '" y="17" width="' + bandW.toFixed(1) + '" height="67" rx="4" fill="var(--phase-pulse)" fill-opacity="0.08" />';
             addTransitionMarker(pulseStartX, t('graphPulseBadge'), 'var(--phase-pulse)');
           }
 
           setTransitions.forEach((tr) => {
             const sw = Math.max(2, tr.xEnd - tr.xStart);
             mHtml +=
-              '<rect x="' + tr.xStart.toFixed(1) + '" y="17" width="' + sw.toFixed(1) + '" height="49" rx="4" fill="var(--phase-rest)" fill-opacity="0.08" />';
+              '<rect x="' + tr.xStart.toFixed(1) + '" y="17" width="' + sw.toFixed(1) + '" height="67" rx="4" fill="var(--phase-rest)" fill-opacity="0.08" />';
             addTransitionMarker(tr.xStart, t('graphSetBadge', { n: tr.nextSet }), 'var(--phase-rest)');
           });
 
           if (releaseFinalStartX !== null && releaseFinalEndX !== null) {
             const rw = Math.max(4, releaseFinalEndX - releaseFinalStartX);
             mHtml +=
-              '<rect x="' + releaseFinalStartX.toFixed(1) + '" y="17" width="' + rw.toFixed(1) + '" height="49" rx="4" fill="var(--phase-rest)" fill-opacity="0.09" />';
+              '<rect x="' + releaseFinalStartX.toFixed(1) + '" y="17" width="' + rw.toFixed(1) + '" height="67" rx="4" fill="var(--phase-rest)" fill-opacity="0.09" />';
             addTransitionMarker(releaseFinalStartX, t('graphSettleBadge'), 'var(--phase-rest)');
           }
 
@@ -9672,6 +9676,16 @@
         }
       }
 
+      function updatePlayerMuteIcon() {
+        const btn = document.getElementById('btn-player-mute');
+        if (!btn) return;
+        btn.classList.toggle('active', playerMuted);
+        btn.setAttribute('aria-pressed', playerMuted ? 'true' : 'false');
+        btn.innerHTML = playerMuted
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.32"/><line x1="3" y1="3" x2="21" y2="21"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      }
+
       function startWorkout() {
         try {
         setAudioSessionPlayback();
@@ -9757,7 +9771,7 @@
             pushStealthChatStepMessage(curSkin, playerSteps[0], 0, true);
           }
         }
-        document.getElementById('btn-player-mute').classList.toggle('active', playerMuted);
+        updatePlayerMuteIcon();
         document.getElementById('btn-player-discreet').classList.toggle('active', stealthActive);
 
         updateDockVisibility();
@@ -12076,7 +12090,7 @@
 
         document.getElementById('btn-player-mute').addEventListener('click', () => {
           playerMuted = !playerMuted;
-          document.getElementById('btn-player-mute').classList.toggle('active', playerMuted);
+          updatePlayerMuteIcon();
           if (workoutAudio) {
             workoutAudio.muted = playerMuted;
           }
