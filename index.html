@@ -4201,6 +4201,502 @@
       justify-content: space-between;
       margin-bottom: 6px;
     }
+
+    /* =========================================================
+       v74: UNIFIED VORN 2.0 DESIGN SYSTEM (ALL WINDOWS)
+       - 4-Step Type Scale: 24px KPI | 18px Title | 14px Body | 12px Meta | 11px Overline
+       - 8-pt Spacing Grid: 16px outer/card | 12px block gaps | 8px inner gaps
+       - Consistent 1px Borders & 16px / 12px Radii everywhere
+       ========================================================= */
+    :root {
+      --fs-kpi: 24px;
+      --fs-title: 18px;
+      --fs-body: 14px;
+      --fs-meta: 12px;
+      --fs-overline: 11px;
+      --sp-1: 8px;
+      --sp-2: 12px;
+      --sp-3: 16px;
+      --rad-sheet: 20px;
+      --rad-card: 16px;
+      --rad-inner: 12px;
+    }
+
+    /* App Shell & Header */
+    .app-shell {
+      padding: calc(24px + env(safe-area-inset-top)) var(--sp-3) calc(92px + env(safe-area-inset-bottom));
+    }
+    .app-header {
+      margin-bottom: var(--sp-2);
+      gap: var(--sp-1);
+    }
+    .header-kicker {
+      font-size: var(--fs-overline);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      margin-bottom: 2px;
+    }
+    .header-title {
+      font-size: var(--fs-title);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .header-actions { gap: var(--sp-1); }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+    }
+
+    /* Cards & Dividers */
+    .card {
+      border-radius: var(--rad-card);
+      border: 1px solid var(--border);
+      padding: var(--sp-3);
+      margin-bottom: var(--sp-2);
+    }
+    .hero-top { gap: var(--sp-3); }
+    .hero-ring-num {
+      font-size: var(--fs-kpi);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .goal-text {
+      font-size: var(--fs-title);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 4px !important;
+    }
+    .hero-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: var(--sp-3) 0 var(--sp-2);
+    }
+
+    /* Unified Full-Width Section Nav Header (Trainingsplan & Kontinuität) */
+    .section-nav-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      margin: 0 0 var(--sp-1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-1);
+      cursor: pointer;
+      color: var(--primary);
+      text-align: left;
+      touch-action: manipulation;
+    }
+    .section-nav-head.maintenance {
+      color: var(--accent-streak);
+    }
+    .section-nav-head:active { opacity: 0.72; }
+    .section-nav-label {
+      font-size: var(--fs-overline);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: inherit;
+    }
+    .section-nav-chev {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      color: inherit;
+    }
+
+    /* Active Program Block */
+    .workout-title-row {
+      margin-bottom: var(--sp-1) !important;
+      gap: var(--sp-2);
+    }
+    .workout-title-clean {
+      font-size: var(--fs-title);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .program-meta-clean {
+      margin-top: 0;
+      gap: var(--sp-1);
+    }
+    .workout-sub, #dash-workout-sub {
+      font-size: var(--fs-meta);
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .details-link-clean, .link-btn {
+      font-size: var(--fs-meta);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 3-Chip Quick Bar (Stehen / Gehen / Lösen) */
+    .dash-quick-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-1);
+      margin-top: var(--sp-2);
+      padding-top: var(--sp-2);
+      border-top: 1px solid var(--border);
+    }
+    .dash-quick-chip {
+      border: 1px solid var(--border);
+      border-radius: var(--rad-inner);
+      padding: 9px 6px;
+      font-size: var(--fs-meta);
+      font-weight: 700;
+    }
+    .dash-quick-chip.is-release {
+      border: 1px solid rgba(74, 144, 184, 0.32);
+    }
+
+    /* Continuity Tiles — Flush Top & Bottom Alignment */
+    .streak-grid {
+      gap: var(--sp-1);
+      align-items: stretch;
+    }
+    .streak-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 92px;
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: var(--sp-2) var(--sp-1);
+    }
+    .streak-box.achieved {
+      border: 1px solid var(--accent-streak);
+    }
+    .streak-cap {
+      font-size: var(--fs-overline);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+    .streak-val {
+      font-size: var(--fs-kpi);
+      font-weight: 850;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+    .streak-unit {
+      font-size: var(--fs-meta);
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0;
+      min-height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .joker-badge {
+      margin-top: 0;
+      padding: 2px 8px;
+      min-height: 20px;
+      font-size: var(--fs-overline);
+      font-weight: 700;
+    }
+
+    /* Bottom Sheets (Training Focus, Preview, Statistics, Settings, Help) */
+    .sheet {
+      border-radius: var(--rad-sheet) var(--rad-sheet) 0 0;
+      padding: var(--sp-1) var(--sp-3) calc(24px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+    }
+    .sheet-header { margin-bottom: var(--sp-2); }
+    .sheet-title {
+      font-size: var(--fs-title);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .sheet-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+    }
+    .tabs {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: 4px;
+      margin-bottom: var(--sp-3);
+    }
+    .tab-btn {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 9px;
+    }
+
+    /* Unified Overlines inside Sheets */
+    .level-group-title,
+    .setting-heading,
+    .setting-group-label {
+      font-size: var(--fs-overline);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .level-group-title { margin: var(--sp-3) 2px var(--sp-1); }
+    .setting-heading {
+      color: var(--primary);
+      margin: var(--sp-3) 2px var(--sp-1);
+    }
+    .setting-group-label { margin: var(--sp-3) 2px var(--sp-1); }
+
+    /* Training Focus & Custom Builder */
+    .pillar-intensity-row,
+    .pillar-goal-wrap,
+    .mode-pills-grid {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      margin-bottom: var(--sp-2);
+    }
+    .pillar-goal-wrap { padding: var(--sp-2); }
+    .pillar-int-btn,
+    .mode-pill {
+      font-size: var(--fs-meta);
+      font-weight: 700;
+    }
+    .level-item {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: var(--sp-2) var(--sp-3);
+      margin-bottom: var(--sp-1);
+    }
+    .level-item.selected {
+      border: 1px solid var(--primary);
+      background-color: var(--primary-tint);
+    }
+    .level-name { font-size: var(--fs-body); font-weight: 750; }
+    .level-desc { font-size: var(--fs-meta); line-height: 1.4; }
+    .level-dur {
+      font-size: var(--fs-overline);
+      font-weight: 750;
+      border: 1px solid var(--border);
+    }
+    .control-row { padding: var(--sp-2) 0; }
+    .control-label { font-size: var(--fs-body); font-weight: 650; }
+    .control-sub { font-size: var(--fs-meta); }
+    .stepper {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+    }
+    .step-val { font-size: var(--fs-body); }
+    .custom-summary {
+      border-radius: var(--rad-inner);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: var(--sp-2) var(--sp-3);
+      margin: var(--sp-2) 0;
+      font-size: var(--fs-body);
+    }
+
+    /* Unified Primary / Secondary / Danger Full Buttons */
+    .btn-primary-full,
+    .btn-secondary-full,
+    .btn-danger-full {
+      border-radius: var(--rad-inner);
+      font-size: var(--fs-body);
+      font-weight: 750;
+    }
+    .btn-primary-full { height: 48px; }
+    .btn-secondary-full,
+    .btn-danger-full { height: 44px; margin-top: var(--sp-1); }
+
+    /* Session Preview Sheet */
+    .preview-goal-box {
+      font-size: var(--fs-meta);
+      margin: 0 0 var(--sp-2);
+    }
+    .preview-curve-box {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: var(--sp-2);
+      margin-bottom: var(--sp-2);
+    }
+    .preview-steps-list {
+      gap: var(--sp-1);
+      margin-bottom: var(--sp-2);
+    }
+    .preview-step-row {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: 10px var(--sp-2);
+      font-size: var(--fs-body);
+      font-weight: 600;
+    }
+    .tech-tip-box {
+      border-radius: var(--rad-inner);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: var(--sp-2) var(--sp-3);
+      font-size: var(--fs-meta);
+      margin-bottom: var(--sp-3);
+    }
+
+    /* Statistics Sheet */
+    .stat-grid-3 {
+      gap: var(--sp-1);
+      margin-bottom: var(--sp-2);
+    }
+    .stat-grid-3 .stat-card {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: var(--sp-2) var(--sp-1);
+    }
+    .stat-grid-3 .stat-num {
+      font-size: var(--fs-kpi);
+      font-weight: 850;
+    }
+    .stat-grid-3 .stat-lbl {
+      font-size: var(--fs-overline);
+      font-weight: 600;
+    }
+    .stat-balance-row {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: 10px var(--sp-2);
+      margin-bottom: var(--sp-2) !important;
+      font-size: var(--fs-meta);
+    }
+    .heatmap-wrap {
+      border-radius: var(--rad-card);
+      border: 1px solid var(--border);
+      padding: var(--sp-2);
+      margin-bottom: var(--sp-2);
+    }
+
+    /* Settings Sheet & Accordions */
+    .setting-group-card,
+    .setting-accordion {
+      border-radius: var(--rad-card);
+      border: 1px solid var(--border);
+      margin-bottom: var(--sp-2);
+    }
+    .setting-group-card { padding: var(--sp-2) var(--sp-3); }
+    .setting-accordion { margin-top: 0; }
+    .setting-acc-head {
+      padding: var(--sp-3);
+      font-size: var(--fs-overline);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+    }
+    .setting-acc-body {
+      padding: var(--sp-2) var(--sp-3) var(--sp-3);
+    }
+    .field-label-strong {
+      font-size: var(--fs-meta);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pill-group,
+    .goal-pill-group {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+    }
+    .pill-opt { font-size: var(--fs-meta); font-weight: 700; }
+    .stealth-text-input,
+    .reminder-time-inp {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      font-size: var(--fs-body);
+    }
+
+    /* Help Sheet */
+    .help-card {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: var(--sp-3);
+      margin-bottom: var(--sp-2);
+      font-size: var(--fs-meta);
+    }
+    .help-card h4 { font-size: var(--fs-body); margin-bottom: 6px; }
+
+    /* Onboarding Overlay */
+    #onboarding-overlay {
+      padding: calc(20px + env(safe-area-inset-top)) var(--sp-3) calc(28px + env(safe-area-inset-bottom));
+    }
+    .onb-kicker {
+      font-size: var(--fs-overline);
+      letter-spacing: 0.07em;
+    }
+    .onb-title {
+      font-size: var(--fs-kpi);
+      font-weight: 850;
+      margin-bottom: 6px;
+    }
+    .onb-sub {
+      font-size: var(--fs-meta);
+      margin-bottom: var(--sp-2);
+    }
+    .onb-opt {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      padding: var(--sp-2) var(--sp-3);
+      margin-bottom: var(--sp-1);
+    }
+    .onb-opt.selected {
+      border: 1px solid var(--primary);
+      background-color: var(--primary-tint);
+    }
+    .onb-opt-title { font-size: var(--fs-body); font-weight: 750; }
+    .onb-opt-desc { font-size: var(--fs-meta); }
+    .onb-rhythm-row {
+      gap: var(--sp-1);
+      margin: 6px 0 var(--sp-2);
+    }
+    .onb-rhythm-btn {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      height: 44px;
+      font-size: var(--fs-body);
+      font-weight: 700;
+    }
+    .onb-rhythm-btn.selected {
+      border: 1px solid var(--primary);
+    }
+
+    /* Player Overlay */
+    #player-overlay {
+      padding: calc(16px + env(safe-area-inset-top)) var(--sp-3) calc(20px + env(safe-area-inset-bottom));
+    }
+    .player-level { font-size: var(--fs-body); font-weight: 800; }
+    .player-step-info { font-size: var(--fs-meta); }
+    .player-cue { font-size: var(--fs-body); margin-top: var(--sp-2); }
+    .profile-graph-card {
+      border-radius: var(--rad-card);
+      border: 1px solid var(--border);
+      padding: var(--sp-2);
+      margin-top: var(--sp-2);
+    }
+    .feedback-card {
+      border-radius: var(--rad-card);
+      border: 1px solid var(--border);
+      padding: var(--sp-3);
+      margin-bottom: var(--sp-2);
+    }
+    .feedback-title { font-size: var(--fs-body); }
+    .fb-btn {
+      border-radius: var(--rad-inner);
+      border: 1px solid var(--border);
+      font-size: var(--fs-meta);
+    }
+    .fb-btn.selected { border: 1px solid var(--primary); }
+    .release-offer-card {
+      border-radius: var(--rad-card);
+      padding: var(--sp-2) var(--sp-3);
+      margin-bottom: var(--sp-2);
+    }
+    .complete-title { font-size: var(--fs-kpi); }
+    .complete-sub { font-size: var(--fs-body); }
+    .overall-meta { font-size: var(--fs-meta); }
+    .ctrl-btn { font-size: var(--fs-body); }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -4276,7 +4772,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v73)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v74)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4307,7 +4803,6 @@
           </svg>
           <div class="hero-ring-center">
             <div class="hero-ring-num tabular" id="dash-goal-count">0/3</div>
-            <div class="hero-ring-lbl" id="lbl-today-short">Today</div>
           </div>
         </div>
         <div class="hero-info">
@@ -4318,12 +4813,10 @@
 
       <div class="hero-divider"></div>
 
-      <div class="program-head-clean">
-        <button class="program-kicker-btn" id="btn-open-levels" type="button">
-          <span id="dash-mode-chip">Auto-Mix</span>
-          <span aria-hidden="true">›</span>
-        </button>
-      </div>
+      <button class="section-nav-head" id="btn-open-levels" type="button">
+        <span class="section-nav-label" id="dash-mode-chip">Auto-Mix</span>
+        <span class="section-nav-chev" aria-hidden="true">›</span>
+      </button>
 
       <div class="workout-title-row" style="align-items:center;margin-bottom:8px;">
         <h2 class="workout-title-clean" id="dash-workout-title">Edge Control</h2>
@@ -4338,22 +4831,15 @@
       <div class="dash-quick-bar">
         <button class="dash-quick-chip" id="btn-dash-stand">🧍 Stehen</button>
         <button class="dash-quick-chip" id="btn-dash-walk">🚶 Gehen</button>
-        <button class="dash-quick-chip is-release" id="btn-hero-release">🌿 2 Min. Lösen</button>
+        <button class="dash-quick-chip is-release" id="btn-hero-release">🌿 Lösen</button>
       </div>
     </section>
 
-    <!-- Card 2: Continuity (clickable header opens Stats) -->
+    <!-- Card 2: Continuity (unified section header opens Stats) -->
     <section class="card">
-      <button class="card-head-btn" id="btn-open-stats" type="button">
-        <div class="card-head-left">
-          <div class="card-badge badge-streak">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-            </svg>
-          </div>
-          <span class="card-label" id="lbl-continuity-title">Kontinuität</span>
-        </div>
-        <span class="card-head-chev" aria-hidden="true">›</span>
+      <button class="section-nav-head" id="btn-open-stats" type="button" style="margin-bottom:12px;">
+        <span class="section-nav-label" id="lbl-continuity-title">Kontinuität</span>
+        <span class="section-nav-chev" aria-hidden="true">›</span>
       </button>
       <div class="streak-grid">
         <div class="streak-box" id="cont-box-streak">
@@ -4776,7 +5262,7 @@
           </div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v73)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v74)</div>
       </div>
     </div>
   </div>
@@ -5214,7 +5700,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v73)',
+          updateTitle: 'Updated to Vorn 2.0 (v74)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5453,7 +5939,7 @@
           relOfferNoTimerBtn: '✓ Done without timer',
           relLoggedBadge: '✓ Logged as released for today',
           relDoneSub: '2-min contrast release complete — resting tone restored.',
-          heroRelPill: '🌿 2-Min Release',
+          heroRelPill: '🌿 Release',
           heroRelDone: '🌿 Released ✓',
           transferSectionTitle: 'Daily Transfer (Stand & Walk)',
           standCardTitle: 'Standing (Active Focus)',
@@ -5654,7 +6140,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v73) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v74) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5893,7 +6379,7 @@
           relOfferNoTimerBtn: '✓ Ohne Timer erledigt',
           relLoggedBadge: '✓ Für heute als gelöst vermerkt',
           relDoneSub: '2-Min.-Kontrast-Lösen abgeschlossen – der Beckenboden ist wieder auf Ruhetonus.',
-          heroRelPill: '🌿 2 Min. Lösen',
+          heroRelPill: '🌿 Lösen',
           heroRelDone: '🌿 Gelöst ✓',
           transferSectionTitle: 'Alltags-Transfer (Stehen & Gehen)',
           standCardTitle: 'Stehen (Aktiver Fokus)',
@@ -6110,7 +6596,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 73;
+      const APP_VERSION = 74;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -7698,7 +8184,6 @@
         document.getElementById('hdr-kicker').textContent = t('kicker');
         document.getElementById('hdr-title').textContent = t('welcome');
 
-        document.getElementById('lbl-today-short').textContent = t('todayShort');
         document.getElementById('btn-workout-info').textContent = t('details') + ' ›';
         const dailyActEl = document.getElementById('lbl-daily-activity');
         if (dailyActEl) dailyActEl.textContent = t('dailyActivity');
@@ -7745,7 +8230,7 @@
           if (modeBtn) modeBtn.classList.add('maintenance');
           document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
         } else {
-          modeChip.textContent = lang === 'de' ? 'Performance-Fokus' : 'Performance Focus';
+          modeChip.textContent = lang === 'de' ? 'Trainingsplan' : 'Training Plan';
           if (modeBtn) modeBtn.classList.remove('maintenance');
           document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
         }
