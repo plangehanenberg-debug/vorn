@@ -4768,6 +4768,12 @@
       height: auto;
       display: block;
     }
+
+    /* v77: Symmetric 2-Chip Quick Bar (Stand | Walk) */
+    .dash-quick-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-2);
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -4843,7 +4849,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v76)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v77)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -4902,7 +4908,6 @@
       <div class="dash-quick-bar">
         <button class="dash-quick-chip" id="btn-dash-stand">🧍 Stehen</button>
         <button class="dash-quick-chip" id="btn-dash-walk">🚶 Gehen</button>
-        <button class="dash-quick-chip is-release" id="btn-hero-release">🌿 Lösen</button>
       </div>
     </section>
 
@@ -5119,7 +5124,7 @@
           </div>
         </div>
         <div class="stat-balance-row tabular" id="stat-combined-balance" style="background-color:var(--surface-soft);border-color:var(--border);color:var(--text-main);justify-content:center;gap:14px;margin-bottom:14px;">
-          <span id="stat-combined-val">🌿 0 · 🧍 0 · 🚶 0</span>
+          <span id="stat-combined-val">🧍 0 · 🚶 0</span>
         </div>
 
         <div class="setting-heading" id="lbl-daily-activity">Sessions per Day (7 Days)</div>
@@ -5328,7 +5333,7 @@
           </div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v76)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v77)</div>
       </div>
     </div>
   </div>
@@ -5606,15 +5611,6 @@
           </div>
         </div>
 
-        <div class="release-offer-card hidden" id="release-offer-box">
-          <div class="release-offer-title" id="release-offer-title">Tagesziel erreicht – optionales Lösen?</div>
-          <div class="release-offer-sub" id="release-offer-sub">2 Min. Bauchatmung &amp; bewusstes Loslassen beugen Verspannungen vor – oder einfach überspringen.</div>
-          <div class="release-offer-actions">
-            <button class="release-offer-btn primary" id="btn-offer-start-release">▶ 2 Min. mit Timer</button>
-            <button class="release-offer-btn secondary" id="btn-offer-log-release">✓ Ohne Timer erledigt</button>
-          </div>
-        </div>
-
         <button class="btn-primary-full" id="btn-complete-done">Zurück zur Übersicht</button>
         <button class="btn-secondary-full" id="btn-complete-repeat">Noch eine Einheit starten</button>
         <button class="complete-backup-link hidden" id="btn-complete-backup">Backup in „Dateien“ sichern</button>
@@ -5766,7 +5762,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v76)',
+          updateTitle: 'Updated to Vorn 2.0 (v77)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5852,7 +5848,20 @@
           intDownPrompt: '2× intense — ease intensity to {lvl}?',
           intAdjustedUp: 'Intensity increased to {lvl}.',
           intAdjustedDown: 'Intensity eased to {lvl}.',
-          intMaxNote: 'Strong! Already at maximum intensity.',
+          intMaxNote: 'Strong! Already at maximum intensity (+4).',
+          intOverloadUpPrompt: '2× easy in a row — boost stimulus to {lvl}?',
+          fbOverloadBtn: 'Boost',
+          gravityImpulseHint: 'Strong! Ready to test your next session standing?',
+          gravityImpulseBtn: '🧍 Stand',
+          varClassic: 'Classic',
+          varPyramid: 'Pyramid',
+          varTwoSet: '2-Set Focus',
+          varElevator: 'Elevator',
+          varWave: 'Wave',
+          varPeakFocus: 'Peak Focus',
+          varStepRoulette: 'Step Roulette',
+          varPowerPulse: 'Power Pulses',
+          varIntervalMix: 'Interval Mix',
           intMinNote: 'No rush — already at the gentlest intensity.',
           tabMaint: 'Rotation',
           tabCustom: 'Custom',
@@ -5920,7 +5929,8 @@
             elevator5: 'Fine 20% steps — keep breathing steadily.',
             random4: 'Follow the side rails — controlled step-downs build control.',
             random5: 'Hit each target smoothly without tensing your abs.',
-            wave: 'Build smoothly, breathe at the peak, release evenly.'
+            wave: 'Build smoothly, breathe at the peak, release evenly.',
+            pyramid: 'Scale your hold up to the peak and back down — keep breathing steadily.'
           },
           tipStealth: 'Focus: Breathe calmly and steadily in through your nose and exhale softly.',
           // Onboarding
@@ -6207,7 +6217,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v76) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v77) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -6293,7 +6303,20 @@
           intDownPrompt: '2× sehr intensiv – Intensität auf {lvl} senken?',
           intAdjustedUp: 'Intensität auf {lvl} erhöht.',
           intAdjustedDown: 'Intensität auf {lvl} gesenkt.',
-          intMaxNote: 'Stark! Du trainierst bereits auf maximaler Intensität.',
+          intMaxNote: 'Stark! Du trainierst bereits auf maximalem Reiz (+4).',
+          intOverloadUpPrompt: '2× in Folge leicht – Reiz auf {lvl} steigern?',
+          fbOverloadBtn: 'Reiz steigern',
+          gravityImpulseHint: 'Stark! Für mehr Reiz die nächste Einheit direkt im Stehen testen?',
+          gravityImpulseBtn: '🧍 Stehen',
+          varClassic: 'Klassik',
+          varPyramid: 'Pyramide',
+          varTwoSet: '2-Satz-Fokus',
+          varElevator: 'Fahrstuhl',
+          varWave: 'Welle',
+          varPeakFocus: 'Gipfel-Fokus',
+          varStepRoulette: 'Step Roulette',
+          varPowerPulse: 'Power-Pulse',
+          varIntervalMix: 'Intervall-Mix',
           intMinNote: 'Kein Druck – du bist bereits auf der sanftesten Stufe.',
           tabMaint: 'Rotation',
           tabCustom: 'Eigene Übung',
@@ -6361,7 +6384,8 @@
             elevator5: 'Feine 20-%-Schritte – ruhig weiteratmen.',
             random4: 'Dem Licht-Fahrstuhl folgen – kontrolliertes Absenken schult Präzision.',
             random5: 'Zielstufen präzise ansteuern – Bauch bleibt locker.',
-            wave: 'Fließend aufbauen, oben weiteratmen, sanft abbauen.'
+            wave: 'Fließend aufbauen, oben weiteratmen, sanft abbauen.',
+            pyramid: 'Haltezeiten bis zum Gipfel steigern und wieder abbauen – ruhig weiteratmen.'
           },
           tipStealth: 'Fokus: Ruhig und gleichmäßig durch die Nase ein- und entspannt ausatmen.',
           // Onboarding
@@ -6664,7 +6688,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 76;
+      const APP_VERSION = 77;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6683,7 +6707,9 @@
         selectedMode: 'pillar',
         selectedPillar: 'mix',
         intensityLevel: 2,
+        overloadLevel: 0,
         mixIndex: 0,
+        pillarVariantIndex: { rigidity: 0, control: 0, explosive: 0 },
         selectedLevelId: 4,
         customWorkout: {
           title: 'Eigene Übung',
@@ -6806,6 +6832,8 @@
             merged.selectedPillar = 'mix';
           }
           merged.intensityLevel = Math.max(1, Math.min(3, Number(merged.intensityLevel) || 2));
+          merged.overloadLevel = merged.intensityLevel === 3 ? Math.max(0, Math.min(4, Number(parsed.overloadLevel) || 0)) : 0;
+          merged.pillarVariantIndex = Object.assign({ rigidity: 0, control: 0, explosive: 0 }, parsed.pillarVariantIndex || {});
           if (merged.theme === 'carbon') merged.theme = 'obsidian';
           if (merged.soundProfile === 'warm') merged.soundProfile = 'soft';
           if (merged.stealthSkin === 'chart' || merged.stealthSkin === 'feed') merged.stealthSkin = 'auto';
@@ -7149,51 +7177,126 @@
 
       const PILLAR_ROTATION = ['rigidity', 'control', 'explosive'];
 
-      function getIntensityLabel(lvl) {
+      function getIntensityLabel(lvl, overload) {
         if (lvl === 1) return t('intLight');
-        if (lvl === 3) return t('intIntense');
+        if (lvl === 3) {
+          const ov = Math.max(0, Math.min(4, Number(overload) || 0));
+          return ov > 0 ? (t('intIntense') + ' +' + ov) : t('intIntense');
+        }
         return t('intRegular');
       }
 
-      function buildPillarWorkout(pillarKey, intensity) {
+      function buildPillarWorkout(pillarKey, intensity, overload, variantIdx) {
         const iLvl = Math.max(1, Math.min(3, Number(intensity) || 2));
+        const ov = iLvl === 3 ? Math.max(0, Math.min(4, Number(overload) || 0)) : 0;
+        const vIdx = ((Number(variantIdx) || 0) % 3 + 3) % 3;
+
         if (pillarKey === 'rigidity') {
-          const cfg = iLvl === 1
-            ? { pattern: 'soft', contractSec: 6, restSec: 6, reps: 8, sets: 1, pulses: 4 }
-            : (iLvl === 2
-              ? { pattern: 'standard', contractSec: 8, restSec: 7, reps: 8, sets: 1, pulses: 6 }
-              : { pattern: 'standard', contractSec: 10, restSec: 8, reps: 10, sets: 1, pulses: 10 });
+          let cfg;
+          if (vIdx === 1) {
+            // Variant B: Pyramide
+            const seq = iLvl === 1
+              ? [4, 6, 8, 8, 6, 4]
+              : (iLvl === 2
+                ? [5, 7, 10, 10, 7, 5]
+                : [6 + ov, 8 + ov, 12 + 2 * ov, 12 + 2 * ov, 8 + ov, 6 + ov]);
+            cfg = {
+              variantName: t('varPyramid'),
+              pattern: 'pyramid',
+              holdSeq: seq,
+              contractSec: Math.max.apply(null, seq),
+              restSec: iLvl === 1 ? 6 : 7,
+              reps: seq.length,
+              sets: 1,
+              pulses: iLvl === 1 ? 4 : (iLvl === 2 ? 6 : 10 + 2 * ov)
+            };
+          } else if (vIdx === 2) {
+            // Variant C: 2-Satz-Fokus
+            cfg = iLvl === 1
+              ? { variantName: t('varTwoSet'), pattern: 'soft', contractSec: 6, restSec: 6, reps: 5, sets: 2, setRestSec: 12, pulses: 4 }
+              : (iLvl === 2
+                ? { variantName: t('varTwoSet'), pattern: 'standard', contractSec: 8, restSec: 6, reps: 5, sets: 2, setRestSec: 12, pulses: 6 }
+                : { variantName: t('varTwoSet'), pattern: 'standard', contractSec: 10 + 2 * ov, restSec: 7, reps: 6, sets: 2, setRestSec: 12, pulses: 10 + 2 * ov });
+          } else {
+            // Variant A: Klassik
+            cfg = iLvl === 1
+              ? { variantName: t('varClassic'), pattern: 'soft', contractSec: 6, restSec: 6, reps: 8, sets: 1, pulses: 4 }
+              : (iLvl === 2
+                ? { variantName: t('varClassic'), pattern: 'standard', contractSec: 8, restSec: 7, reps: 8, sets: 1, pulses: 6 }
+                : { variantName: t('varClassic'), pattern: 'standard', contractSec: 10 + 2 * ov, restSec: 8, reps: 10, sets: 1, pulses: 10 + 2 * ov });
+          }
           return Object.assign({
             id: 'rigidity',
             pillar: 'rigidity',
+            variantIndex: vIdx,
             title: t('pillarRigidityTitle'),
             tagline: t('pillarRigidityDesc'),
             downSec: 3, setRestSec: 12, pulseSec: 1
           }, cfg);
         }
+
         if (pillarKey === 'explosive') {
-          const cfg = iLvl === 1
-            ? { pattern: 'random4', contractSec: 8, restSec: 6, reps: 5, sets: 1, pulses: 8 }
-            : (iLvl === 2
-              ? { pattern: 'random4', contractSec: 8, restSec: 6, reps: 6, sets: 1, pulses: 10 }
-              : { pattern: 'random5', contractSec: 10, restSec: 6, reps: 6, sets: 1, pulses: 14 });
+          let cfg;
+          if (vIdx === 1) {
+            // Variant B: Power-Pulse (kürzere 6s-Holds + intensiviertes Puls-Finish +4 Pulse)
+            cfg = iLvl === 1
+              ? { variantName: t('varPowerPulse'), pattern: 'standard', contractSec: 6, restSec: 5, reps: 5, sets: 1, pulses: 12 }
+              : (iLvl === 2
+                ? { variantName: t('varPowerPulse'), pattern: 'random4', contractSec: 6, restSec: 5, reps: 5, sets: 1, pulses: 14 }
+                : { variantName: t('varPowerPulse'), pattern: 'random5', contractSec: 6 + ov, restSec: 5, reps: 5, sets: 1, pulses: 18 + 2 * ov });
+          } else if (vIdx === 2) {
+            // Variant C: Intervall-Mix (2 knackige Runden Step Roulette mit verkürzter Pause)
+            cfg = iLvl === 1
+              ? { variantName: t('varIntervalMix'), pattern: 'random4', contractSec: 8, restSec: 5, reps: 3, sets: 2, setRestSec: 10, pulses: 8 }
+              : (iLvl === 2
+                ? { variantName: t('varIntervalMix'), pattern: 'random4', contractSec: 8, restSec: 4, reps: 4, sets: 2, setRestSec: 10, pulses: 10 }
+                : { variantName: t('varIntervalMix'), pattern: 'random5', contractSec: 10 + 2 * ov, restSec: 4, reps: 4, sets: 2, setRestSec: 10, pulses: 14 + 2 * ov });
+          } else {
+            // Variant A: Step Roulette
+            cfg = iLvl === 1
+              ? { variantName: t('varStepRoulette'), pattern: 'random4', contractSec: 8, restSec: 6, reps: 5, sets: 1, pulses: 8 }
+              : (iLvl === 2
+                ? { variantName: t('varStepRoulette'), pattern: 'random4', contractSec: 8, restSec: 6, reps: 6, sets: 1, pulses: 10 }
+                : { variantName: t('varStepRoulette'), pattern: 'random5', contractSec: 10 + 2 * ov, restSec: 6, reps: 6, sets: 1, pulses: 14 + 2 * ov });
+          }
           return Object.assign({
             id: 'explosive',
             pillar: 'explosive',
+            variantIndex: vIdx,
             title: t('pillarExplosiveTitle'),
             tagline: t('pillarExplosiveDesc'),
             downSec: 3, setRestSec: 12, pulseSec: 1
           }, cfg);
         }
-        const useWave = (appState.totalSessions || 0) % 2 === 1 && iLvl === 2;
-        const cfg = iLvl === 1
-          ? { pattern: 'elevator', contractSec: 6, restSec: 6, reps: 8, sets: 1, pulses: 4 }
-          : (iLvl === 2
-            ? { pattern: useWave ? 'wave' : 'elevator4', contractSec: 8, restSec: 6, reps: 6, sets: 1, pulses: 6 }
-            : { pattern: 'elevator5', contractSec: 10, restSec: 6, reps: 6, sets: 1, pulses: 8 });
+
+        // Kontrolle & Timing ('control')
+        let cfg;
+        if (vIdx === 1) {
+          // Variant B: Welle
+          cfg = iLvl === 1
+            ? { variantName: t('varWave'), pattern: 'wave', contractSec: 6, restSec: 6, reps: 7, sets: 1, pulses: 4 }
+            : (iLvl === 2
+              ? { variantName: t('varWave'), pattern: 'wave', contractSec: 8, restSec: 6, reps: 7, sets: 1, pulses: 6 }
+              : { variantName: t('varWave'), pattern: 'wave', contractSec: 10 + 2 * ov, restSec: 7, reps: 7, sets: 1, pulses: 8 + 2 * ov });
+        } else if (vIdx === 2) {
+          // Variant C: Gipfel-Fokus (verlängerte 100-%-Haltephase & Bremse)
+          cfg = iLvl === 1
+            ? { variantName: t('varPeakFocus'), pattern: 'elevator', stageFocus: 1, contractSec: 6, restSec: 6, reps: 7, sets: 1, pulses: 4 }
+            : (iLvl === 2
+              ? { variantName: t('varPeakFocus'), pattern: 'elevator4', stageFocus: 1, contractSec: 8, restSec: 6, reps: 6, sets: 1, pulses: 6 }
+              : { variantName: t('varPeakFocus'), pattern: 'elevator5', stageFocus: 1, contractSec: 10 + 2 * ov, restSec: 6, reps: 6, sets: 1, pulses: 8 + 2 * ov });
+        } else {
+          // Variant A: Fahrstuhl
+          cfg = iLvl === 1
+            ? { variantName: t('varElevator'), pattern: 'elevator', contractSec: 6, restSec: 6, reps: 8, sets: 1, pulses: 4 }
+            : (iLvl === 2
+              ? { variantName: t('varElevator'), pattern: 'elevator4', contractSec: 8, restSec: 6, reps: 6, sets: 1, pulses: 6 }
+              : { variantName: t('varElevator'), pattern: 'elevator5', contractSec: 10 + 2 * ov, restSec: 6, reps: 6, sets: 1, pulses: 8 + 2 * ov });
+        }
         return Object.assign({
           id: 'control',
           pillar: 'control',
+          variantIndex: vIdx,
           title: t('pillarControlTitle'),
           tagline: t('pillarControlDesc'),
           downSec: 3, setRestSec: 12, pulseSec: 1
@@ -7220,11 +7323,15 @@
           }, cw);
         }
         const isMix = (appState.selectedPillar || 'mix') === 'mix';
+        const mixSlot = ((appState.mixIndex || 0) % 9 + 9) % 9;
         const activePillar = isMix
-          ? PILLAR_ROTATION[(appState.mixIndex || 0) % PILLAR_ROTATION.length]
+          ? PILLAR_ROTATION[mixSlot % PILLAR_ROTATION.length]
           : appState.selectedPillar;
-        const w = buildPillarWorkout(activePillar, appState.intensityLevel || 2);
+        const vMap = appState.pillarVariantIndex || { rigidity: 0, control: 0, explosive: 0 };
+        const variantIdx = isMix ? Math.floor(mixSlot / 3) % 3 : ((vMap[activePillar] || 0) % 3);
+        const w = buildPillarWorkout(activePillar, appState.intensityLevel || 2, appState.overloadLevel || 0, variantIdx);
         w.isMix = isMix;
+        w.mixSlot = mixSlot;
         return w;
       }
 
@@ -7293,6 +7400,8 @@
           pathD = 'M2 15 L5 15 L5 6 L11 6 L11 11.5 L17 11.5 L17 3.5 L23 3.5 L23 9 L29 9 L29 15 L38 15';
         } else if (pattern === 'wave') {
           pathD = 'M2 15 C6 15, 8 4, 12 4 C16 4, 18 15, 21 15 C24 15, 26 4, 30 4 C34 4, 35 15, 38 15';
+        } else if (pattern === 'pyramid') {
+          pathD = 'M2 15 L5 15 L5 10 L9 10 L9 15 L12 15 L12 7 L17 7 L17 15 L20 15 L20 3.5 L27 3.5 L27 15 L30 15 L30 9 L35 9 L35 15 L38 15';
         }
         return '<svg width="40" height="18" viewBox="0 0 40 18" fill="none"><path d="' + pathD + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       }
@@ -7631,6 +7740,24 @@
                 stealthCue: t('pRestStealthCue'),
                 durationMs: fullRestMs, meta: meta
               });
+            } else if (pattern === 'pyramid' && Array.isArray(w.holdSeq) && w.holdSeq.length) {
+              const repHoldSec = w.holdSeq[(r - 1) % w.holdSeq.length] || w.contractSec;
+              steps.push({
+                type: 'contract', level: 1.0, ramp: false,
+                coreBadge: repHoldSec + 's · ' + t('pHoldBadge'),
+                label: '100 %', stealthLabel: t('pHoldBadge'),
+                cue: t('pHoldCue'),
+                stealthCue: t('pSoftStealthCue'),
+                durationMs: repHoldSec * 1000, meta: meta
+              });
+              steps.push({
+                type: 'rest', level: 0, ramp: false,
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
+                durationMs: w.restSec * 1000, meta: meta
+              });
             } else {
               steps.push({
                 type: 'contract', level: 1.0, ramp: false,
@@ -7764,8 +7891,14 @@
         } else if (activeQuickLevelId) {
           const qKey = String(activeQuickLevelId);
           appState.levelCompletions[qKey] = (appState.levelCompletions[qKey] || 0) + 1;
-        } else if (appState.selectedMode === 'pillar' && (appState.selectedPillar || 'mix') === 'mix') {
-          appState.mixIndex = ((appState.mixIndex || 0) + 1) % PILLAR_ROTATION.length;
+        } else if (appState.selectedMode === 'pillar') {
+          if ((appState.selectedPillar || 'mix') === 'mix') {
+            appState.mixIndex = ((appState.mixIndex || 0) + 1) % 9;
+          } else {
+            const pKey = appState.selectedPillar;
+            appState.pillarVariantIndex = Object.assign({ rigidity: 0, control: 0, explosive: 0 }, appState.pillarVariantIndex || {});
+            appState.pillarVariantIndex[pKey] = ((appState.pillarVariantIndex[pKey] || 0) + 1) % 3;
+          }
         } else {
           const activeKey = appState.selectedMode === 'custom' ? 'custom' : String(appState.selectedLevelId);
           appState.levelCompletions[activeKey] = (appState.levelCompletions[activeKey] || 0) + 1;
@@ -8292,13 +8425,17 @@
           if (modeBtn) modeBtn.classList.remove('maintenance');
           document.getElementById('dash-workout-sub').textContent = '~' + durText;
         } else if (active.isMix) {
-          modeChip.textContent = 'Auto-Mix · ' + (((appState.mixIndex || 0) % PILLAR_ROTATION.length) + 1) + '/3';
+          modeChip.textContent = 'Auto-Mix · ' + ((((appState.mixIndex || 0) % 9 + 9) % 9) + 1) + '/9';
           if (modeBtn) modeBtn.classList.add('maintenance');
-          document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
+          const intLbl = getIntensityLabel(appState.intensityLevel || 2, appState.overloadLevel || 0);
+          const vPart = active.variantName ? (' · ' + active.variantName) : '';
+          document.getElementById('dash-workout-sub').textContent = intLbl + vPart + ' · ~' + durText;
         } else {
           modeChip.textContent = lang === 'de' ? 'Trainingsplan' : 'Training Plan';
           if (modeBtn) modeBtn.classList.remove('maintenance');
-          document.getElementById('dash-workout-sub').textContent = getIntensityLabel(appState.intensityLevel || 2) + ' · ~' + durText;
+          const intLbl = getIntensityLabel(appState.intensityLevel || 2, appState.overloadLevel || 0);
+          const vPart = active.variantName ? (' · ' + active.variantName) : '';
+          document.getElementById('dash-workout-sub').textContent = intLbl + vPart + ' · ~' + durText;
         }
 
         const todayCount = appState.history[getTodayKey()] || 0;
@@ -8309,7 +8446,7 @@
           : (remaining === 1 ? t('sessionsLeftOne') : t('sessionsLeftMany', { n: remaining }));
         document.getElementById('dash-goal-count').textContent = todayCount + '/' + goal;
         document.getElementById('dash-hero-sub').textContent = remaining === 0
-          ? (lang === 'de' ? 'Tagesziel erledigt · optional 2 Min. Lösen' : 'Daily goal done · optional 2-Min Release')
+          ? (lang === 'de' ? 'Tagesziel für heute erledigt' : 'Daily target complete for today')
           : (lang === 'de' ? 'Heute locker über den Tag verteilen' : 'Space out calmly through your day');
 
         const heroCirc = 2 * Math.PI * 38;
@@ -8323,12 +8460,6 @@
         if (dashStandBtn) dashStandBtn.textContent = t('standBtnShort');
         const dashWalkBtn = document.getElementById('btn-dash-walk');
         if (dashWalkBtn) dashWalkBtn.textContent = t('walkBtnShort');
-        const releasedToday = (appState.releaseHistory && appState.releaseHistory[getTodayKey()]) || 0;
-        const heroRelBtn = document.getElementById('btn-hero-release');
-        if (heroRelBtn) {
-          heroRelBtn.classList.toggle('done', releasedToday > 0);
-          heroRelBtn.textContent = releasedToday > 0 ? t('heroRelDone') : t('heroRelPill');
-        }
 
         const streakInfo = getGoalStreakWithJokers();
         document.getElementById('cont-val-streak').textContent = streakInfo.streak;
@@ -8375,8 +8506,7 @@
       }
 
       function getDayGimmickHtml(count, hasRelease, isJokerDay) {
-        if (isJokerDay) return '<span>🛡</span>' + (hasRelease ? '<span>🌿</span>' : '');
-        return hasRelease ? '<span>🌿</span>' : '';
+        return isJokerDay ? '<span>🛡</span>' : '';
       }
 
       function renderWeekChart(precomputedStreakInfo) {
@@ -8432,13 +8562,10 @@
           : dayNames[selectedDateObj.getDay()] + ', ' + dateFmt;
         const unitTxt = selCount === 1 ? t('unitOne') : t('unitMany', { n: selCount });
         const jokerSuffix = selIsJoker ? (' · ' + t('jokerUsedDay')) : '';
-        const relSuffix = selRelease > 0
-          ? (' · 🌿 ' + (getLang() === 'de' ? (selRelease + '× gelöst') : (selRelease + '× release')))
-          : '';
         const capEl = document.getElementById('day-detail-caption');
         capEl.innerHTML =
           '<span>' + labelPrefix + '</span>' +
-          '<span>' + unitTxt + jokerSuffix + relSuffix + '</span>';
+          '<span>' + unitTxt + jokerSuffix + '</span>';
       }
 
       /* =========================================================
@@ -8541,9 +8668,10 @@
         [1, 2, 3].forEach((lvl) => {
           const b = document.createElement('button');
           b.className = 'pillar-int-btn' + ((appState.intensityLevel || 2) === lvl ? ' active' : '');
-          b.textContent = getIntensityLabel(lvl);
+          b.textContent = getIntensityLabel(lvl, lvl === 3 ? (appState.overloadLevel || 0) : 0);
           b.addEventListener('click', () => {
             appState.intensityLevel = lvl;
+            if (lvl < 3) appState.overloadLevel = 0;
             appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
@@ -8585,11 +8713,15 @@
         pillarsHead.textContent = lang === 'de' ? 'Performance-Säulen' : 'Performance Pillars';
         container.appendChild(pillarsHead);
 
+        const vMapSheet = appState.pillarVariantIndex || { rigidity: 0, control: 0, explosive: 0 };
+        const mixSlotSheet = ((appState.mixIndex || 0) % 9 + 9) % 9;
+        const curIntSheet = appState.intensityLevel || 2;
+        const curOvSheet = appState.overloadLevel || 0;
         const pillarList = [
-          { key: 'mix', title: t('pillarMixTitle'), desc: t('pillarMixDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout(PILLAR_ROTATION[(appState.mixIndex || 0) % 3], appState.intensityLevel || 2))) },
-          { key: 'rigidity', title: t('pillarRigidityTitle'), desc: t('pillarRigidityDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('rigidity', appState.intensityLevel || 2))) },
-          { key: 'control', title: t('pillarControlTitle'), desc: t('pillarControlDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('control', appState.intensityLevel || 2))) },
-          { key: 'explosive', title: t('pillarExplosiveTitle'), desc: t('pillarExplosiveDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('explosive', appState.intensityLevel || 2))) }
+          { key: 'mix', title: t('pillarMixTitle'), desc: t('pillarMixDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout(PILLAR_ROTATION[mixSlotSheet % 3], curIntSheet, curOvSheet, Math.floor(mixSlotSheet / 3) % 3))) },
+          { key: 'rigidity', title: t('pillarRigidityTitle'), desc: t('pillarRigidityDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('rigidity', curIntSheet, curOvSheet, vMapSheet.rigidity || 0))) },
+          { key: 'control', title: t('pillarControlTitle'), desc: t('pillarControlDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('control', curIntSheet, curOvSheet, vMapSheet.control || 0))) },
+          { key: 'explosive', title: t('pillarExplosiveTitle'), desc: t('pillarExplosiveDesc'), dur: formatMinutes(estimateDurationSec(buildPillarWorkout('explosive', curIntSheet, curOvSheet, vMapSheet.explosive || 0))) }
         ];
 
         pillarList.forEach((p) => {
@@ -8659,16 +8791,6 @@
         });
         container.appendChild(walkCard);
 
-        const relBtn = document.createElement('button');
-        relBtn.className = 'btn-secondary-full';
-        relBtn.style.marginTop = '12px';
-        relBtn.textContent = t('releaseStartBtn');
-        relBtn.addEventListener('click', () => {
-          closeSheet('sheet-levels');
-          renderPreviewSheet('release');
-          openSheet('sheet-preview');
-        });
-        container.appendChild(relBtn);
       }
 
       function renderCustomBuilder() {
@@ -8779,7 +8901,8 @@
         const titlePrefix = isStand
           ? ('🧍 ' + t('standPrefix') + ' · ')
           : (isWalk ? '🚶 ' : '');
-        document.getElementById('preview-title').textContent = titlePrefix + cleanName;
+        const varSuffix = (!isRel && !isWalk && w.variantName) ? (' · ' + w.variantName) : '';
+        document.getElementById('preview-title').textContent = titlePrefix + cleanName + varSuffix;
 
         const goalMapDe = {
           release: 'Löst gezielt Restspannung über absteigende Kontraste (40 → 10 %) und führt den Beckenboden zurück in den ruhigen Ruhetonus.',
@@ -8791,7 +8914,8 @@
           random4: 'Fordert schnelle Anpassung an wechselnde Zielstufen (25–100 %) mit Schwerpunkt im Hochlastbereich.',
           random5: 'Experten-Steuerung unter wechselnden Reizen (20–100 %) – kombiniert hohe Last mit explosiver Reaktivität.',
           walk: 'Alltags-Transfer im Gehen (Audio-Fokus): 10× sanftes 65-%-Anheben im Schritt + 6 Pulse – ideal mit Kopfhörern ohne Display.',
-          wave: 'Trainiert fließenden Spannungsaufbau, ruhige Atmung am Gipfel und gleichmäßiges Lösen.'
+          wave: 'Trainiert fließenden Spannungsaufbau, ruhige Atmung am Gipfel und gleichmäßiges Lösen.',
+          pyramid: 'Steigert die Haltezeit stufenweise bis zum Peak und baut sie kontrolliert wieder ab – für maximale Ausdauer und Fokus.'
         };
         const goalMapEn = {
           release: 'Releases residual tension via descending contrast (40 → 10%) and restores a calm resting tone.',
@@ -8803,7 +8927,8 @@
           random4: 'Challenges rapid adaptation to changing targets (25–100%) with high-load bias.',
           random5: 'Expert control under shifting targets (20–100%) combining high load and explosive reactivity.',
           walk: 'Everyday walking transfer (audio-only): 10× 65% lift in stride + 6 pulses — ideal with headphones, no screen needed.',
-          wave: 'Trains smooth tension ramp-up, steady peak breathing, and even release.'
+          wave: 'Trains smooth tension ramp-up, steady peak breathing, and even release.',
+          pyramid: 'Builds hold duration up to a peak and steps back down — challenging stamina and sustained rigidity.'
         };
         const goalEl = document.getElementById('preview-goal-box');
         if (goalEl) {
@@ -8879,6 +9004,20 @@
             pathD += ' L' + xs.toFixed(1) + ' ' + yp + ' L' + xe.toFixed(1) + ' ' + yp;
           });
           pathD += ' L' + xHoldEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
+        } else if (w.pattern === 'pyramid' && Array.isArray(w.holdSeq) && w.holdSeq.length) {
+          const seq = w.holdSeq;
+          const totalPyrSec = seq.reduce((a, b) => a + b + rSec, 0);
+          let curX = xLead;
+          pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0;
+          seq.forEach((hSec) => {
+            const hw = spanW * (hSec / totalPyrSec);
+            const rw = spanW * (rSec / totalPyrSec);
+            pathD += ' L' + curX.toFixed(1) + ' ' + yTop + ' L' + (curX + hw).toFixed(1) + ' ' + yTop +
+                     ' L' + (curX + hw).toFixed(1) + ' ' + y0 + ' L' + (curX + hw + rw).toFixed(1) + ' ' + y0;
+            curX += hw + rw;
+          });
+          holdMidX = xLead + spanW * 0.5;
+          restMidX = -1;
         } else {
           pathD = 'M' + x0 + ' ' + y0 + ' L' + xLead + ' ' + y0 + ' L' + xLead + ' ' + yTop +
                   ' L' + xHoldEnd.toFixed(1) + ' ' + yTop + ' L' + xHoldEnd.toFixed(1) + ' ' + y0 + ' L' + xMax + ' ' + y0;
@@ -8886,11 +9025,17 @@
         document.getElementById('preview-curve-path').setAttribute('d', pathD);
         const lblG = document.getElementById('preview-curve-labels');
         if (lblG) {
-          const holdLabel = isRel ? '2s' : (cSec + 's');
-          const restLabel = isRel ? '11–15s' : (rSec + 's');
-          lblG.innerHTML =
-            '<text x="' + holdMidX.toFixed(1) + '" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="var(--primary)">' + holdLabel + '</text>' +
-            '<text x="' + restMidX.toFixed(1) + '" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">' + restLabel + '</text>';
+          if (w.pattern === 'pyramid' && Array.isArray(w.holdSeq) && w.holdSeq.length) {
+            const pyrTxt = w.holdSeq.join(' → ') + 's';
+            lblG.innerHTML =
+              '<text x="' + holdMidX.toFixed(1) + '" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="var(--primary)">' + pyrTxt + '</text>';
+          } else {
+            const holdLabel = isRel ? '2s' : (cSec + 's');
+            const restLabel = isRel ? '11–15s' : (rSec + 's');
+            lblG.innerHTML =
+              '<text x="' + holdMidX.toFixed(1) + '" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="var(--primary)">' + holdLabel + '</text>' +
+              '<text x="' + restMidX.toFixed(1) + '" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">' + restLabel + '</text>';
+          }
         }
 
         const list = document.getElementById('preview-steps-list');
@@ -8909,7 +9054,10 @@
           const setsText = w.sets > 1
             ? (isDe ? (w.sets + ' Sätze à ' + w.reps + ' Wdh.') : (w.sets + ' sets × ' + w.reps + ' reps'))
             : (isDe ? (w.reps + ' Wiederholungen') : (w.reps + ' repetitions'));
-          const mainDesc = setsText + ' (' + w.contractSec + 's ' + (isDe ? 'Spannung' : 'hold') + ' · ' + w.restSec + 's ' + (isDe ? 'Lösen' : 'rest') + ')';
+          const holdDescStr = (w.pattern === 'pyramid' && Array.isArray(w.holdSeq))
+            ? (w.holdSeq.join('→') + 's')
+            : (w.contractSec + 's ' + (isDe ? 'Spannung' : 'hold'));
+          const mainDesc = setsText + ' (' + holdDescStr + ' · ' + w.restSec + 's ' + (isDe ? 'Lösen' : 'rest') + ')';
           const pulseDesc = (w.pulses > 0 ? t('previewStep3Pulses', { p: w.pulses }) : t('previewStep3None')) + ' · ~' + durTotal;
           list.innerHTML =
             '<div class="preview-step-row"><span class="preview-step-num">1</span><span>' + step1Desc + '</span></div>' +
@@ -8946,17 +9094,6 @@
 
         if (lastCompletedQuickLevelId) {
           adviceTxt.textContent = effort === 'hard' ? t('fbMaintHard') : t('fbQuickOk');
-          if (effort === 'hard') {
-            const offerBox = document.getElementById('release-offer-box');
-            if (offerBox) {
-              document.getElementById('release-offer-title').textContent = t('relOfferHardTitle');
-              document.getElementById('release-offer-sub').textContent = t('relOfferSub');
-              document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
-              document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
-              document.getElementById('btn-offer-log-release').disabled = false;
-              offerBox.classList.remove('hidden');
-            }
-          }
           saveState();
           updateDashboard();
           return;
@@ -8970,41 +9107,44 @@
           appState.effortStreak = { type: effort, count: 1 };
         }
 
-        if (appState.selectedMode === 'maintenance') {
-          adviceTxt.textContent = effort === 'hard' ? t('fbMaintHard') : t('fbMaintOk');
-          saveState();
-          return;
-        }
-
         const curInt = Math.max(1, Math.min(3, Number(appState.intensityLevel) || 2));
+        const curOv = curInt === 3 ? Math.max(0, Math.min(4, Number(appState.overloadLevel) || 0)) : 0;
+        const canSuggestStand = lastCompletedPostureSession !== 'stand';
+
         if (effort === 'easy') {
           if (appState.effortStreak.count >= 2 && curInt < 3) {
-            adviceTxt.textContent = t('intUpPrompt', { lvl: getIntensityLabel(curInt + 1) });
+            adviceTxt.textContent = t('intUpPrompt', { lvl: getIntensityLabel(curInt + 1, 0) });
             actionBtn.textContent = t('fbEasyBtn');
             actionBtn.classList.remove('hidden');
             pendingFeedbackAction = 'intUp';
+          } else if (appState.effortStreak.count >= 2 && curInt === 3 && curOv < 4) {
+            adviceTxt.textContent = t('intOverloadUpPrompt', { lvl: getIntensityLabel(3, curOv + 1) });
+            actionBtn.textContent = t('fbOverloadBtn');
+            actionBtn.classList.remove('hidden');
+            pendingFeedbackAction = 'ovUp';
+          } else if (curInt === 3 && canSuggestStand) {
+            adviceTxt.textContent = t('gravityImpulseHint');
+            actionBtn.textContent = t('gravityImpulseBtn');
+            actionBtn.classList.remove('hidden');
+            pendingFeedbackAction = 'tryStand';
           } else {
-            adviceTxt.textContent = curInt >= 3 ? t('intMaxNote') : t('fbGood');
+            adviceTxt.textContent = (curInt === 3 && curOv >= 4) ? t('intMaxNote') : t('fbGood');
           }
         } else if (effort === 'good') {
           adviceTxt.textContent = t('fbGood');
         } else if (effort === 'hard') {
-          if (appState.effortStreak.count >= 2 && curInt > 1) {
-            adviceTxt.textContent = t('intDownPrompt', { lvl: getIntensityLabel(curInt - 1) });
+          if (appState.effortStreak.count >= 2 && curInt === 3 && curOv > 0) {
+            adviceTxt.textContent = t('intDownPrompt', { lvl: getIntensityLabel(3, curOv - 1) });
+            actionBtn.textContent = t('fbHardBtn');
+            actionBtn.classList.remove('hidden');
+            pendingFeedbackAction = 'ovDown';
+          } else if (appState.effortStreak.count >= 2 && curInt > 1) {
+            adviceTxt.textContent = t('intDownPrompt', { lvl: getIntensityLabel(curInt - 1, 0) });
             actionBtn.textContent = t('fbHardBtn');
             actionBtn.classList.remove('hidden');
             pendingFeedbackAction = 'intDown';
           } else {
             adviceTxt.textContent = curInt <= 1 ? t('intMinNote') : t('fbHard1x');
-          }
-          const offerBox = document.getElementById('release-offer-box');
-          if (offerBox) {
-            document.getElementById('release-offer-title').textContent = t('relOfferHardTitle');
-            document.getElementById('release-offer-sub').textContent = t('relOfferSub');
-            document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
-            document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
-            document.getElementById('btn-offer-log-release').disabled = false;
-            offerBox.classList.remove('hidden');
           }
         }
         saveState();
@@ -9093,8 +9233,7 @@
         const isJoker = !!jokerMap[dateKey];
         const unitTxt = count === 1 ? t('unitOne') : t('unitMany', { n: count });
         const jokerTxt = isJoker ? (' · ' + t('jokerUsedDay')) : '';
-        const relTxt = rel > 0 ? (' · 🌿 ' + rel + '×') : '';
-        bar.innerHTML = '<span>' + prefix + '</span><span>' + unitTxt + jokerTxt + relTxt + '</span>';
+        bar.innerHTML = '<span>' + prefix + '</span><span>' + unitTxt + jokerTxt + '</span>';
       }
 
       function renderStatsSheet() {
@@ -9202,8 +9341,8 @@
         const combEl = document.getElementById('stat-combined-val');
         if (combEl) {
           combEl.textContent = isDe
-            ? ('🌿 ' + (appState.totalReleases || 0) + '× Lösen · 🧍 ' + (pc.stand || 0) + '× Stehen · 🚶 ' + (pc.walk || 0) + '× Gehen')
-            : ('🌿 ' + (appState.totalReleases || 0) + ' Release · 🧍 ' + (pc.stand || 0) + ' Stand · 🚶 ' + (pc.walk || 0) + ' Walk');
+            ? ('🧍 ' + (pc.stand || 0) + '× Stehen · 🚶 ' + (pc.walk || 0) + '× Gehen')
+            : ('🧍 ' + (pc.stand || 0) + ' Stand · 🚶 ' + (pc.walk || 0) + ' Walk');
         }
         document.getElementById('lbl-heatmap-heading').textContent = t('heatmapHeading');
         renderWeekChart();
@@ -10022,28 +10161,9 @@
         document.getElementById('complete-feedback-card').classList.toggle('hidden', wasRelease);
         document.getElementById('player-complete-view').classList.remove('hidden');
 
-        const offerBox = document.getElementById('release-offer-box');
-        if (wasRelease) {
-          document.getElementById('complete-sub').textContent = t('relDoneSub');
-          if (offerBox) offerBox.classList.add('hidden');
-        } else {
-          const todayDone = appState.history[todayKey] || 0;
-          document.getElementById('complete-sub').textContent =
-            t('doneSub', { done: todayDone, goal: appState.dailyGoal });
-          const goalReached = todayDone >= (appState.dailyGoal || 1);
-          if (offerBox) {
-            if (goalReached) {
-              document.getElementById('release-offer-title').textContent = t('relOfferGoalTitle');
-              document.getElementById('release-offer-sub').textContent = t('relOfferSub');
-              document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
-              document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
-              document.getElementById('btn-offer-log-release').disabled = false;
-              offerBox.classList.remove('hidden');
-            } else {
-              offerBox.classList.add('hidden');
-            }
-          }
-        }
+        const todayDone = appState.history[todayKey] || 0;
+        document.getElementById('complete-sub').textContent =
+          t('doneSub', { done: todayDone, goal: appState.dailyGoal });
 
         const showQuickBackup = !wasRelease;
         document.getElementById('btn-complete-backup').classList.toggle('hidden', !showQuickBackup);
@@ -11257,14 +11377,6 @@
           { skin: 'messenger', av: getInitials(waName, 'AM'), bg: '#2B5876', name: waName, time: '14:18', msg: isDe ? 'Top, bringe ich mit. Bis gleich!' : 'Got it — see you shortly!' },
           { skin: 'reader', av: 'J14', bg: '#2E7D6F', name: isDe ? 'Journal · Ausgabe 14' : 'Journal · Issue 14', time: '4 Min.', msg: isDe ? 'Stille Materialien in modernen Arbeitsräumen' : 'Quiet Materials in Modern Workspaces' }
         ];
-        const relRowHtml =
-          '<div class="fake-list-row" id="fake-list-start-release" style="margin-top:6px;">' +
-            '<div class="fake-list-av" style="background:#5E839E;">2m</div>' +
-            '<div class="fake-list-body">' +
-              '<div class="fake-list-top"><span class="fake-list-name">' + (isDe ? 'Kurzer Abgleich (2 Min.)' : 'Quick Reset (2 min)') + '</span><span class="fake-list-time">' + (isDe ? 'Lösen' : 'Reset') + '</span></div>' +
-              '<div class="fake-list-msg">' + (isDe ? 'Kontrast-Lösen · 40 → 30 → 20 → 10 %' : 'Contrast release · 40 → 30 → 20 → 10%') + '</div>' +
-            '</div>' +
-          '</div>';
         listEl.innerHTML =
           '<div class="fake-list-search">' + (isDe ? '🔍 Suchen oder Chat wechseln…' : '🔍 Search or switch view…') + '</div>' +
           rows.map((r) =>
@@ -11275,8 +11387,7 @@
                 '<div class="fake-list-msg">' + r.msg + '</div>' +
               '</div>' +
             '</div>'
-          ).join('') +
-          relRowHtml;
+          ).join('');
         listEl.querySelectorAll('[data-pick-skin]').forEach((row) => {
           row.addEventListener('click', () => {
             stealthSessionOverrideSkin = row.dataset.pickSkin;
@@ -11290,13 +11401,6 @@
             if (isWorkoutRunning() && !isPaused) syncWorkoutFromWallClock();
           });
         });
-        const relRow = document.getElementById('fake-list-start-release');
-        if (relRow) {
-          relRow.addEventListener('click', () => {
-            listEl.classList.add('hidden');
-            startReleaseSession();
-          });
-        }
         listEl.classList.remove('hidden');
       }
 
@@ -11684,25 +11788,7 @@
         document.getElementById('tab-levels').addEventListener('click', () => switchLevelTab('levels'));
         document.getElementById('tab-custom').addEventListener('click', () => switchLevelTab('custom'));
 
-        document.getElementById('btn-hero-release').addEventListener('click', () => {
-          renderPreviewSheet('release');
-          openSheet('sheet-preview');
-        });
 
-        document.getElementById('btn-offer-start-release').addEventListener('click', () => {
-          startReleaseSession();
-        });
-
-        document.getElementById('btn-offer-log-release').addEventListener('click', () => {
-          recordReleaseCompletion();
-          const btn = document.getElementById('btn-offer-log-release');
-          btn.textContent = t('relLoggedBadge');
-          btn.disabled = true;
-          setTimeout(() => {
-            const offerBox = document.getElementById('release-offer-box');
-            if (offerBox) offerBox.classList.add('hidden');
-          }, 950);
-        });
 
 
 
@@ -11712,20 +11798,46 @@
 
         document.getElementById('btn-fb-action').addEventListener('click', () => {
           const curInt = Math.max(1, Math.min(3, Number(appState.intensityLevel) || 2));
+          const curOv = curInt === 3 ? Math.max(0, Math.min(4, Number(appState.overloadLevel) || 0)) : 0;
+          const actBtn = document.getElementById('btn-fb-action');
+          const advTxt = document.getElementById('fb-advice-text');
           if (pendingFeedbackAction === 'intUp' && curInt < 3) {
             appState.intensityLevel = curInt + 1;
+            appState.overloadLevel = 0;
             appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
-            document.getElementById('fb-advice-text').textContent = t('intAdjustedUp', { lvl: getIntensityLabel(appState.intensityLevel) });
-            document.getElementById('btn-fb-action').classList.add('hidden');
+            advTxt.textContent = t('intAdjustedUp', { lvl: getIntensityLabel(appState.intensityLevel, 0) });
+            actBtn.classList.add('hidden');
+          } else if (pendingFeedbackAction === 'ovUp' && curInt === 3 && curOv < 4) {
+            appState.overloadLevel = curOv + 1;
+            appState.effortStreak = { type: null, count: 0 };
+            saveState();
+            updateDashboard();
+            advTxt.textContent = t('intAdjustedUp', { lvl: getIntensityLabel(3, appState.overloadLevel) });
+            if (lastCompletedPostureSession !== 'stand') {
+              actBtn.textContent = t('gravityImpulseBtn');
+              pendingFeedbackAction = 'tryStand';
+            } else {
+              actBtn.classList.add('hidden');
+            }
+          } else if (pendingFeedbackAction === 'ovDown' && curInt === 3 && curOv > 0) {
+            appState.overloadLevel = curOv - 1;
+            appState.effortStreak = { type: null, count: 0 };
+            saveState();
+            updateDashboard();
+            advTxt.textContent = t('intAdjustedDown', { lvl: getIntensityLabel(3, appState.overloadLevel) });
+            actBtn.classList.add('hidden');
           } else if (pendingFeedbackAction === 'intDown' && curInt > 1) {
             appState.intensityLevel = curInt - 1;
+            appState.overloadLevel = 0;
             appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
-            document.getElementById('fb-advice-text').textContent = t('intAdjustedDown', { lvl: getIntensityLabel(appState.intensityLevel) });
-            document.getElementById('btn-fb-action').classList.add('hidden');
+            advTxt.textContent = t('intAdjustedDown', { lvl: getIntensityLabel(appState.intensityLevel, 0) });
+            actBtn.classList.add('hidden');
+          } else if (pendingFeedbackAction === 'tryStand') {
+            startStandSession();
           }
         });
 
@@ -11755,6 +11867,7 @@
           appState.selectedMode = 'pillar';
           appState.selectedPillar = onbSelectedPillar;
           appState.intensityLevel = onbSelectedInt;
+          if (onbSelectedInt < 3) appState.overloadLevel = 0;
           closeOnboarding();
         });
 
