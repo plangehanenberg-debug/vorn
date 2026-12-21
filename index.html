@@ -4774,6 +4774,74 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--sp-2);
     }
+
+    /* v78: Filled Joker Visuals (7-Day Chart & 12-Week Heatmap) */
+    .day-col.joker-saved .day-bar-wrap {
+      position: relative;
+      border-color: var(--accent-streak);
+      background-color: var(--accent-streak);
+      box-shadow: 0 0 8px rgba(90, 163, 184, 0.28);
+      align-items: center;
+      justify-content: center;
+    }
+    .day-col.joker-saved .day-bar {
+      display: none;
+    }
+    .day-joker-inner {
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+    }
+    .hm-cell.is-joker {
+      background-color: var(--accent-streak);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      opacity: 0.92;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hm-cell.is-joker::after {
+      content: "🛡";
+      font-size: 9px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+    }
+    .hm-dot.is-joker {
+      background-color: var(--accent-streak);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* v78: Guaranteed Centering for "Serie" & "Aktive Tage" Tiles */
+    .streak-grid {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-2);
+      justify-items: stretch;
+      align-items: stretch;
+    }
+    .streak-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+      min-height: 94px;
+      padding: var(--sp-2) var(--sp-2);
+    }
+    .streak-box > .streak-cap,
+    .streak-box > .streak-val,
+    .streak-box > .streak-unit,
+    .streak-box > .joker-badge {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -4849,7 +4917,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v77)</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to Vorn 2.0 (v78)</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -5333,7 +5401,7 @@
           </div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v77)</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn 2.0 (v78)</div>
       </div>
     </div>
   </div>
@@ -5762,7 +5830,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to Vorn 2.0 (v77)',
+          updateTitle: 'Updated to Vorn 2.0 (v78)',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -6217,7 +6285,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf Vorn 2.0 (v77) aktualisiert',
+          updateTitle: 'Auf Vorn 2.0 (v78) aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -6688,7 +6756,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 77;
+      const APP_VERSION = 78;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -8506,7 +8574,7 @@
       }
 
       function getDayGimmickHtml(count, hasRelease, isJokerDay) {
-        return isJokerDay ? '<span>🛡</span>' : '';
+        return '';
       }
 
       function renderWeekChart(precomputedStreakInfo) {
@@ -8540,9 +8608,12 @@
             (isJokerDay ? ' joker-saved' : '') +
             (isSelected ? ' selected' : '');
           const gim = getDayGimmickHtml(count, hasRelease, isJokerDay);
+          const barInnerHtml = isJokerDay
+            ? '<span class="day-joker-inner" aria-label="Joker">🛡</span>'
+            : '<div class="day-bar" style="height:' + heightPct + '%"></div>';
           col.innerHTML =
             '<div class="day-gimmick">' + gim + '</div>' +
-            '<div class="day-bar-wrap"><div class="day-bar" style="height:' + heightPct + '%"></div></div>' +
+            '<div class="day-bar-wrap">' + barInnerHtml + '</div>' +
             '<span class="day-lbl">' + dayNames[d.getDay()] + '</span>';
           col.addEventListener('click', () => {
             selectedChartDateKey = key;
